@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="宏观与商品市场周报档案库。按年份和周次浏览，并跨周搜索新闻、行情展望和事件日历。">
+<title>市场周报档案库</title>
+<style>
+:root{color-scheme:light;--paper:#f6f5ef;--surface:#fffefa;--ink:#172f29;--mute:#56655e;--green:#173d31;--line:#d9dfd6;--soft:#e9efe6;--lime:#ddedaf;--amber:#925119;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input{font:inherit}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #357353;outline-offset:3px}
+.wrap{width:min(1184px,calc(100% - 72px));margin:auto}
+.mast{background:var(--surface);border-bottom:1px solid var(--line)}
+.mast-actions,.issue-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+button.share{background:var(--surface)}
+button.share:disabled{opacity:.55;cursor:default}
+.archive-nav{background:var(--surface);border-bottom:1px solid var(--line)}
+.issue-picker{min-height:62px;gap:8px 14px}
+.issue-picker label,.share-panel label{font-size:.875rem;color:var(--mute);font-weight:650}
+select{font:inherit;color:var(--ink);border:1px solid #cbd5ca;border-radius:7px;background:var(--surface);padding:7px 10px;min-height:37px}
+.issue-picker select{margin-left:4px}
+.search-line select{font-size:.875rem;flex:none}
+.share-panel{display:grid;gap:5px;max-width:660px;padding:0 0 13px}
+.share-panel input{padding:8px 10px;min-height:37px;font-size:.875rem}
+.share-panel p,.route-notice{margin:0;font-size:.875rem;color:var(--mute)}
+.route-notice{padding-bottom:12px}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-size:.9375rem;font-weight:750}
+.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--green)}
+.mark i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--lime)}
+.share{color:var(--ink);text-decoration:none;border:1px solid #c9d3c8;border-radius:7px;padding:7px 13px;font-size:.875rem;font-weight:650;white-space:nowrap}
+.share:hover{background:var(--soft)}
+.hero{background:var(--green);color:#fffefa;overflow:hidden}
+.hero .wrap{min-height:226px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:38px}
+.hero small{font-size:.875rem;font-weight:650;color:var(--lime);letter-spacing:.09em}
+h1{margin:8px 0;font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-size:clamp(2.55rem,6vw,4.65rem);letter-spacing:-.06em;line-height:1.09}
+.hero p{margin:13px 0 0;color:#e0e9db;font-size:.9375rem}
+.hero-meta{border-left:1px solid #678475;padding-left:24px;flex:none}
+.hero-meta span{display:block;color:var(--lime);font-size:.875rem;margin-bottom:7px}
+.hero-meta strong{display:block;font:600 .9375rem/1.6 var(--mono);letter-spacing:-.03em}
+.layout{display:grid;grid-template-columns:206px minmax(0,1fr);gap:36px;padding-block:32px 60px}
+.sidebar{border-right:1px solid var(--line);padding-right:18px}
+.sidebar h2,.bar h2{margin:0;font-size:1.05rem;letter-spacing:.025em}
+.sidebar h2{padding:3px 10px 11px}
+.category-list{display:grid;gap:4px}
+.category{width:100%;border:0;padding:9px 10px;text-align:left;display:flex;justify-content:space-between;gap:4px;align-items:center;border-radius:7px;background:transparent;color:var(--ink);font-size:.9375rem}
+.category span:last-child{font:normal .8125rem var(--mono);color:var(--mute)}
+.category:hover,.category[aria-pressed="true"]{background:var(--soft)}
+.category[aria-pressed="true"]{font-weight:750;box-shadow:inset 3px 0 #477758}
+.legend{margin:24px 0 0;padding:15px 10px 0;border-top:1px solid var(--line);font-size:.875rem;color:var(--mute)}
+.legend div{display:flex;gap:9px;margin-bottom:5px}
+.stars{color:var(--amber);letter-spacing:.07em;white-space:nowrap;font-size:.9375rem}
+.search-line{display:flex;gap:9px;align-items:stretch}
+.search{position:relative;display:block;min-width:0;flex:1}
+.search::before{content:"";position:absolute;top:15px;left:15px;width:12px;height:12px;border:1.5px solid #53665c;border-radius:50%;pointer-events:none}
+.search::after{content:"";position:absolute;left:27px;top:28px;width:6px;height:1.5px;background:#53665c;transform:rotate(45deg);pointer-events:none}
+input{display:block;width:100%;min-height:47px;padding:10px 14px 10px 42px;background:var(--surface);border:1px solid #cbd5ca;border-radius:8px;color:var(--ink)}
+input::placeholder{color:#5d6c64}
+.reset{border:1px solid #cbd5ca;border-radius:8px;background:var(--surface);padding:0 13px;color:var(--green);font-size:.875rem;white-space:nowrap}
+.reset:not(:disabled):hover{background:var(--soft)}
+.reset:disabled{opacity:.54;cursor:default}
+.filters{display:grid;gap:12px;padding:17px 0 19px;border-bottom:1px solid var(--line)}
+.filter-row{display:flex;align-items:baseline;gap:10px}
+.filter-label{flex:0 0 34px;color:var(--mute);font-weight:650;font-size:.875rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.tag{border:1px solid #d4ded2;background:var(--surface);border-radius:999px;color:var(--ink);padding:4px 10px;font-size:.875rem}
+.chip:hover,.tag:hover{background:var(--soft)}
+.chip[aria-pressed="true"],.tag[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:54px}
+.count{font-size:.875rem;color:var(--mute)}
+.results{display:grid;gap:9px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.entry:hover{border-color:#9db3a3}
+.entry summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:10px;align-items:center;cursor:pointer;list-style:none;padding:14px 16px 13px}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary:focus-visible{outline-offset:-3px}
+.entry .meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:.8125rem;color:var(--mute)}
+.entry time{font-family:var(--mono)}
+.entry h3{font-size:1.08rem;line-height:1.35;margin:4px 0 0;font-weight:740}
+.expand{justify-self:end;width:20px;height:20px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:.875rem}
+.entry[open] .expand::before{content:"−"}
+.entry:not([open]) .expand::before{content:"+"}
+.entry-body{padding:0 16px 14px}
+.entry-body p{margin:0 0 10px;font-size:.9375rem;color:#30483d}
+.entry-tags{display:flex;flex-wrap:wrap;gap:6px}
+.entry-tags .tag{padding:2px 9px;font-size:.8125rem}
+.entry-source{margin-top:10px;font-size:.8125rem;color:var(--mute)}
+.entry-source{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:baseline}
+.overview{margin-top:15px;padding:11px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-size:.875rem}
+.overview summary{font-weight:750;cursor:pointer}
+.overview p{margin:6px 0 0}
+.overview-note{color:var(--mute)}
+.entry-source a{color:#24543c;text-underline-offset:3px}
+.empty{padding:27px 16px;border:1px dashed #b2c1b2;border-radius:9px;text-align:center;color:var(--mute)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:790px){.wrap{width:calc(100% - 40px)}.layout{grid-template-columns:158px minmax(0,1fr);gap:20px}.sidebar{padding-right:10px}}
+@media(max-width:610px){.wrap{width:calc(100% - 28px)}.mast .wrap{min-height:55px}.hero .wrap{min-height:0;padding-block:24px;display:block}.hero-meta{border-left:0;padding-left:0;margin-top:17px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.hero-meta span{margin:0}.hero-meta strong{font-size:.8125rem}.hero p{font-size:.875rem}.layout{display:block;padding-block:20px 40px}.sidebar{border:0;padding:0 0 14px}.sidebar h2{padding:0 0 7px;font-size:.9375rem}.category-list{display:flex;flex-wrap:wrap;gap:5px}.category{width:auto;border:1px solid var(--line);padding:5px 8px;gap:5px;font-size:.875rem}.category[aria-pressed="true"]{box-shadow:none;border-color:#829f89}.legend{display:none}.entry summary{padding:12px}.entry-body{padding-inline:12px}.filters{gap:9px}.filter-row{gap:6px}.chip{padding:3px 8px}}
+@media(max-width:520px){.search-line{display:grid;grid-template-columns:1fr auto}.search{grid-row:1;grid-column:1/-1}.search-line select{justify-self:start}.reset{min-height:37px}.issue-picker{padding-block:8px}.mast-actions{gap:5px}.mast-actions .share{padding-inline:8px}}
+@media(max-width:360px){.wrap{width:calc(100% - 20px)}input{font-size:.875rem}.filter-label{flex-basis:30px}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i></span>宏观与商品</div>
+    <div class="mast-actions">
+      <button id="share" type="button" class="share" aria-expanded="false" aria-controls="share-panel">本期链接</button>
+      <a id="download" class="share" href="index.html" download="市场周报档案库.html">下载 HTML</a>
+    </div>
+  </div>
+</header>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <small id="issue-kicker">市场周报档案库</small>
+      <h1 id="title">市场周报</h1>
+      <p>一周新闻复盘与下周行情展望</p>
+    </div>
+    <div class="hero-meta">
+      <span>北京时间</span>
+      <strong id="issue-dates"></strong>
+    </div>
+  </div>
+</section>
+<div class="archive-nav">
+  <div class="wrap">
+    <div class="issue-picker" aria-label="选择周报期次">
+      <label>年份 <select id="issue-year"></select></label>
+      <label>周次 <select id="issue-week"></select></label>
+      <button id="latest" type="button" class="share">回到最新一期</button>
+    </div>
+    <div id="share-panel" class="share-panel" hidden>
+      <label for="share-url">本期链接</label>
+      <input id="share-url" type="text" readonly>
+      <p id="share-status" role="status"></p>
+    </div>
+    <p id="route-notice" class="route-notice" role="status" hidden></p>
+  </div>
+</div>
+<noscript><p class="wrap">请启用 JavaScript，以浏览和检索周报档案。</p></noscript>
+<main class="wrap layout">
+  <aside class="sidebar" aria-labelledby="categories-title">
+    <h2 id="categories-title">板块</h2>
+    <div id="categories" class="category-list" role="group" aria-label="按板块筛选"></div>
+    <div class="legend" aria-label="星级说明">
+      <div><span class="stars" aria-hidden="true">★★★</span>重点</div>
+      <div><span class="stars" aria-hidden="true">★★☆</span>关注</div>
+      <div><span class="stars" aria-hidden="true">★☆☆</span>常规</div>
+    </div>
+  </aside>
+  <section aria-labelledby="results-title">
+    <div class="search-line">
+      <select id="scope" aria-label="搜索范围">
+        <option value="issue">本期</option>
+        <option value="archive">全部周报</option>
+      </select>
+      <label class="search">
+        <span class="sr-only">搜索周报</span>
+        <input id="query" type="search" placeholder="搜索品种、事件或来源" autocomplete="off">
+      </label>
+      <button id="reset" type="button" class="reset">清除筛选</button>
+    </div>
+    <details id="overview" class="overview" open>
+      <summary>本期要点与口径</summary>
+      <p><strong>本周</strong> <span id="overview-review"></span></p>
+      <p><strong>下周</strong> <span id="overview-outlook"></span></p>
+      <p id="overview-note" class="overview-note"></p>
+      <div id="overview-sources" class="entry-source" aria-label="本期要点来源"></div>
+    </details>
+    <div class="filters">
+      <div class="filter-row"><span class="filter-label">类型</span><div id="types" class="chips" role="group" aria-label="按类型筛选"></div></div>
+      <div class="filter-row"><span class="filter-label">品种</span><div id="tags" class="chips" role="group" aria-label="按品种与主题筛选"></div></div>
+      <div class="filter-row"><span class="filter-label">星级</span><div id="ratings" class="chips" role="group" aria-label="按星级筛选"></div></div>
+    </div>
+    <div class="bar"><h2 id="results-title">周报条目</h2><span class="count" id="count" role="status"></span></div>
+    <div id="results" class="results"></div>
+    <div id="empty" class="empty" hidden>没有匹配条目。可缩短关键词或清除部分筛选。</div>
+  </section>
+</main>
+
+<!-- 发布新一期时，在数组追加完整一期。id 使用 ISO 周次 YYYY-Www，entries 为该期条目。首页按 id 取最新一期。 -->
+<script type="application/json" id="brief-data">
+[
+  {
+    "id": "2026-W50",
+    "reviewDates": "12.07–12.11",
+    "outlookDates": "12.14–12.18",
+    "review": "美联储上调明年利率路径，国内中央经济工作会议明确扩内需方向。周五国内金银、原油和有色普跌。",
+    "outlook": "原油和铜铝基准偏弱，金银波动仍可能较大。若美元与实际利率回落、国内现货升水走强且交易所库存转降，再上调工业品反弹持续性的判断。",
+    "note": "国内盘面以 12 月 11 日日盘收盘为主。海外周度涨跌采用 12 月 11 日发布的快照，周五盘中报价另标。本期为首期。",
+    "sources": [
+      {
+        "label": "美联储",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+      },
+      {
+        "label": "中央经济工作会议通稿",
+        "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_518cfa59344044b3beb6d41c9a716a13.html"
+      },
+      {
+        "label": "新华财经",
+        "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+      }
+    ],
+    "entries": [
+      {
+        "date": "2026-12-10",
+        "type": "新闻复盘",
+        "category": "国际宏观",
+        "rating": 3,
+        "title": "美联储加息，2027 年利率中值上修",
+        "impact": "美元、美债、贵金属及跨板块风险偏好",
+        "tags": [
+          "美国宏观",
+          "贵金属"
+        ],
+        "summary": "北京时间 12 月 10 日，美联储加息 25 个基点至 4.00%–4.25%。点阵图将 2027 年底政策利率中值由 4.1% 上调至 4.6%。加息本身已有预期，重点观察后续数据能否维持偏紧的利率定价。海外周度快照美元指数报 105.70，周升 0.63%。",
+        "sources": [
+          {
+            "label": "美联储 · FOMC 决议",
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          },
+          {
+            "label": "美联储 · 经济预测与点阵图",
+            "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+          },
+          {
+            "label": "海外周度快照 · Bloomberg 数据",
+            "url": "https://www.bixmalaysia.com/CMSPages/GetFile.aspx?guid=3f6270d4-e4d6-48c9-a234-f53a6bd0010b#page=1"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "type": "新闻复盘",
+        "category": "国际宏观",
+        "rating": 3,
+        "title": "美国总 CPI 降温，核心价格仍上涨",
+        "impact": "美元、美债、黄金、白银",
+        "tags": [
+          "美国宏观",
+          "贵金属"
+        ],
+        "summary": "美国 11 月 CPI 环比 −0.1%、同比 +3.7%，核心 CPI 环比 +0.2%、同比 +2.9%。汽油价格回落压低总指数。下周用 PPI 和零售销售判断价格压力与需求是否同时放缓。",
+        "sources": [
+          {
+            "label": "美国劳工统计局 · CPI",
+            "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+          },
+          {
+            "label": "美国劳工统计局 · 12 月发布日程",
+            "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+          },
+          {
+            "label": "美国人口普查局 · 零售销售发布时间表",
+            "url": "https://www.census.gov/retail/release_schedule.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "type": "新闻复盘",
+        "category": "国际宏观",
+        "rating": 2,
+        "title": "加拿大央行加息，澳洲联储维持利率",
+        "impact": "加元、澳元及各自利率市场",
+        "tags": [
+          "其他央行"
+        ],
+        "summary": "加拿大央行加息 25 个基点至 2.75%。澳洲联储 12 月 8 日维持 4.85%，并指出通胀压力仍较广泛。下周跨市场焦点转向欧洲、英国和日本。",
+        "sources": [
+          {
+            "label": "加拿大央行 · 利率决议",
+            "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+          },
+          {
+            "label": "澳洲联储 · 利率决议",
+            "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "type": "新闻复盘",
+        "category": "国际宏观",
+        "rating": 2,
+        "title": "亚丁湾油轮遇袭，观察实际运输损失",
+        "impact": "原油、成品油航运",
+        "tags": [
+          "地缘政治",
+          "原油"
+        ],
+        "summary": "12 月 11 日，美联社援引英国海事监测消息报道一艘油轮遇袭。IEA 同日估计，受中东和俄罗斯能源设施遇袭等因素影响，11 月全球石油供应环比减少约 230 万桶/日。下周关注装船、通航及运费是否进一步受扰。",
+        "sources": [
+          {
+            "label": "美联社 · 亚丁湾油轮事件",
+            "url": "https://apnews.com/article/mideast-december-11-2026-f03f37209ff8d72b30ebb10b2fc0210a"
+          },
+          {
+            "label": "IEA · 12 月石油月报",
+            "url": "https://www.iea.org/reports/oil-market-report-december-2026?language=zh"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "type": "新闻复盘",
+        "category": "国内政策",
+        "rating": 3,
+        "title": "中央经济工作会议明确扩内需方向",
+        "impact": "国内需求、铜铝、汽车产业链",
+        "tags": [
+          "国内需求",
+          "有色金属",
+          "碳酸锂"
+        ],
+        "summary": "会议提出实施更加积极有效的财政政策和适度宽松的货币政策，优化消费品以旧换新，推进重大工程，并继续推动房地产去库存。商品端关注项目资金、实际开工和以旧换新细则，短期先用 11 月工业、投资和地产数据判断需求。",
+        "sources": [
+          {
+            "label": "商务部 · 中央经济工作会议通稿",
+            "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_518cfa59344044b3beb6d41c9a716a13.html"
+          },
+          {
+            "label": "国家统计局 · 发布日程",
+            "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "type": "新闻复盘",
+        "category": "国内政策",
+        "rating": 2,
+        "title": "工业品出厂价格同比仍高，环比回落",
+        "impact": "国内需求、工业品成本",
+        "tags": [
+          "国内需求",
+          "原油",
+          "有色金属"
+        ],
+        "summary": "11 月 CPI 同比 +0.6%，核心 CPI 同比 +0.8%。PPI 同比 +5.3%、环比 −0.3%。燃料动力类购进价格同比 +21.8%，有色金属材料及电线类 +12.6%。上游购进成本同比涨幅较大，工业品近期出厂价格边际走弱。",
+        "sources": [
+          {
+            "label": "国家统计局 · CPI 与 PPI 解读",
+            "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html"
+          },
+          {
+            "label": "国家统计局 · PPI 原表",
+            "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261209_1966049.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "type": "新闻复盘",
+        "category": "能化",
+        "rating": 3,
+        "title": "原油周度走低，美国商业原油连续五周累库",
+        "impact": "布伦特、WTI、成品油",
+        "tags": [
+          "原油",
+          "地缘政治"
+        ],
+        "summary": "海外周度快照中，布伦特 90.18 美元/桶，周跌 2.97%，WTI 81.97 美元/桶，周跌 2.90%。布伦特周五盘中一度报 85.71 美元/桶。截至 12 月 4 日当周，美国商业原油库存增加 236.1 万桶，汽油和馏分油也同步累库。",
+        "sources": [
+          {
+            "label": "海外周度快照 · Bloomberg 数据",
+            "url": "https://www.bixmalaysia.com/CMSPages/GetFile.aspx?guid=3f6270d4-e4d6-48c9-a234-f53a6bd0010b#page=1"
+          },
+          {
+            "label": "美联社 · 周五盘中油价",
+            "url": "https://apnews.com/article/c7c4583ff8491399ed73805531756146"
+          },
+          {
+            "label": "EIA · 美国石油库存表",
+            "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "type": "新闻复盘",
+        "category": "能化",
+        "rating": 2,
+        "title": "沪胶周五走低，上期所天然橡胶库存增加",
+        "impact": "天然橡胶、20 号胶",
+        "tags": [
+          "橡胶"
+        ],
+        "summary": "RU2705 周五收 19,990 元/吨，较前结算价跌 0.42%。上期所天然橡胶库存周增 1,763 吨。交易所库存和青岛样本库存采用不同统计口径，需分别跟踪。",
+        "sources": [
+          {
+            "label": "上期所 · 期货日周行情",
+            "url": "https://www.shfe.cn/reports/tradedata/dailyandweeklydata/?query_params=kx"
+          },
+          {
+            "label": "财联社 · 转引上期所库存",
+            "url": "https://api3.cls.cn/share/subject/1501?os=CailianpressWeb&sv=828"
+          },
+          {
+            "label": "隆众资讯 · 天然橡胶数据",
+            "url": "https://rubb.oilchem.net/rubber/Naturalrubber.shtml"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "type": "新闻复盘",
+        "category": "金属",
+        "rating": 3,
+        "title": "美元周度走强，沪金沪银周五回落",
+        "impact": "黄金、白银",
+        "tags": [
+          "贵金属",
+          "美国宏观"
+        ],
+        "summary": "海外黄金周度快照报 3,722.20 美元/盎司，周跌 0.58%。国内周五跌幅较大，沪金跌超 3%，沪银跌超 6%。同期海外周度快照显示美元指数上涨 0.63%。",
+        "sources": [
+          {
+            "label": "海外周度快照 · Bloomberg 数据",
+            "url": "https://www.bixmalaysia.com/CMSPages/GetFile.aspx?guid=3f6270d4-e4d6-48c9-a234-f53a6bd0010b#page=1"
+          },
+          {
+            "label": "新华财经 · 国内商品收盘",
+            "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+          },
+          {
+            "label": "FRED · 美国 10 年期实际利率",
+            "url": "https://fred.stlouisfed.org/series/DFII10"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "type": "新闻复盘",
+        "category": "金属",
+        "rating": 3,
+        "title": "铜铝下跌，境内库存回升",
+        "impact": "铜、铝、锌、镍、锡",
+        "tags": [
+          "有色金属"
+        ],
+        "summary": "海外快照中，铜周跌 2.48%、铝周跌 2.96%。周五沪铜跌超 1%、沪铝跌超 2%。上期所铜、铝库存分别周增 10,057 吨、6,481 吨，锌、镍、锡去库。LME 铝近月借贷规则调整于 12 月 11 日生效。",
+        "sources": [
+          {
+            "label": "海外周度快照 · Bloomberg 数据",
+            "url": "https://www.bixmalaysia.com/CMSPages/GetFile.aspx?guid=3f6270d4-e4d6-48c9-a234-f53a6bd0010b#page=1"
+          },
+          {
+            "label": "新华财经 · 国内商品收盘",
+            "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+          },
+          {
+            "label": "财联社 · 转引上期所库存",
+            "url": "https://api3.cls.cn/share/subject/1501?os=CailianpressWeb&sv=828"
+          },
+          {
+            "label": "LME · 铝近月借贷规则公告",
+            "url": "https://www.lme.com/-/media/files/news/notices/2026/12/general-updates-26-296-lme-aluminium--amendment-to-front-month-lending-rules.pdf#page=1"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "type": "新闻复盘",
+        "category": "新能源",
+        "rating": 2,
+        "title": "碳酸锂样本库存去化，注册仓单增加",
+        "impact": "碳酸锂现货、LC2701、LC2705",
+        "tags": [
+          "碳酸锂"
+        ],
+        "summary": "12 月 10 日 LC2701 收 85,420 元/吨，LC2705 收 83,100 元/吨。光大期货跟踪的周度样本库存减少 2,414 吨至 11.26 万吨。广期所注册仓单由 12 月 4 日的 9,183 手升至 12 月 10 日的 13,098 手。",
+        "sources": [
+          {
+            "label": "光大期货 · 有色日报（新浪财经）",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3395164.shtml"
+          },
+          {
+            "label": "新华财经 · 12 月 4 日广期所仓单报道检索",
+            "url": "https://search.cnfin.com/news?q=%E5%B7%A5%E4%B8%9A%E7%A1%85"
+          },
+          {
+            "label": "同花顺 · 12 月 10 日广期所仓单",
+            "url": "https://news.10jqka.com.cn/20261210/c682754700.shtml"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "type": "新闻复盘",
+        "category": "农产品",
+        "rating": 3,
+        "title": "美豆期末库存预测持平，马棕库存创新高",
+        "impact": "大豆、豆粕、豆油、棕榈油",
+        "tags": [
+          "油脂油料"
+        ],
+        "summary": "USDA 上调美豆出口预测、下调压榨预测，2026/27 年度期末库存预测维持 3 亿蒲式耳。MPOB 报告显示，马来西亚 11 月棕榈油产量环比降约 12.7%，出口降约 16.4%，库存升 2.17% 至 370 万吨，创纪录。国内豆粕周五跌超 1%。",
+        "sources": [
+          {
+            "label": "USDA · 12 月 WASDE",
+            "url": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates/2026-12-10"
+          },
+          {
+            "label": "马新社 · 转引 MPOB 库存报告",
+            "url": "https://web26.bernama.com/en/news.php?id=2646651"
+          },
+          {
+            "label": "新华财经 · 国内商品收盘",
+            "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "type": "新闻复盘",
+        "category": "农产品",
+        "rating": 2,
+        "title": "玉米产量同比增加，猪蛋期货周五反弹",
+        "impact": "玉米、生猪、鸡蛋",
+        "tags": [
+          "农副产品"
+        ],
+        "summary": "国内 2026 年玉米产量约 3.10 亿吨，同比增长 2.9%。本周玉米期货先跌后修复，部分产区加工企业收购价仍下调。周五生猪和鸡蛋期货均涨超 1%，12 月 10 日卓创样本全国蛋价报 3.66 元/斤，日跌 0.09 元。",
+        "sources": [
+          {
+            "label": "国家统计局 · 2026 年粮食生产解读",
+            "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261211_1966058.html"
+          },
+          {
+            "label": "光大期货 · 农产品日报（新浪财经）",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3392190.shtml"
+          },
+          {
+            "label": "新华财经 · 国内商品收盘",
+            "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "type": "行情展望",
+        "category": "能化",
+        "rating": 3,
+        "title": "原油 · 宽幅震荡，重心偏弱",
+        "impact": "布伦特、WTI、成品油",
+        "tags": [
+          "原油",
+          "地缘政治"
+        ],
+        "summary": "若美国原油与成品油继续累库，弱势较易延续。若出口或装船量明显受扰、近月价差同步走强，重新评估供应风险。",
+        "sources": [
+          {
+            "label": "EIA · 美国石油库存表",
+            "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
+          },
+          {
+            "label": "EIA · 周报发布时间表",
+            "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+          },
+          {
+            "label": "美联社 · 亚丁湾油轮事件",
+            "url": "https://apnews.com/article/mideast-december-11-2026-f03f37209ff8d72b30ebb10b2fc0210a"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "type": "行情展望",
+        "category": "能化",
+        "rating": 2,
+        "title": "天然橡胶 · 震荡，关注青岛库存和轮胎开工",
+        "impact": "天然橡胶、20 号胶",
+        "tags": [
+          "橡胶"
+        ],
+        "summary": "若青岛库存继续去化、轮胎开工稳住，胶价偏强。若到港增加、青岛转为累库，同时轮胎开工回落，转向偏弱判断。",
+        "sources": [
+          {
+            "label": "财联社 · 转引上期所库存",
+            "url": "https://api3.cls.cn/share/subject/1501?os=CailianpressWeb&sv=828"
+          },
+          {
+            "label": "隆众资讯 · 天然橡胶数据",
+            "url": "https://rubb.oilchem.net/rubber/Naturalrubber.shtml"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "type": "行情展望",
+        "category": "金属",
+        "rating": 3,
+        "title": "金银 · 高波动，反弹先看实际利率",
+        "impact": "黄金、白银",
+        "tags": [
+          "贵金属",
+          "美国宏观"
+        ],
+        "summary": "若美元和实际利率共同走高，金银仍承压。若两者回落，同时金银收复周五部分跌幅，再上调判断。",
+        "sources": [
+          {
+            "label": "FRED · 美国 10 年期实际利率",
+            "url": "https://fred.stlouisfed.org/series/DFII10"
+          },
+          {
+            "label": "海外周度快照 · Bloomberg 数据",
+            "url": "https://www.bixmalaysia.com/CMSPages/GetFile.aspx?guid=3f6270d4-e4d6-48c9-a234-f53a6bd0010b#page=1"
+          },
+          {
+            "label": "新华财经 · 国内商品收盘",
+            "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "type": "行情展望",
+        "category": "金属",
+        "rating": 3,
+        "title": "铜铝 · 震荡偏弱，观察库存和现货",
+        "impact": "铜、铝及其他有色金属",
+        "tags": [
+          "有色金属",
+          "国内需求"
+        ],
+        "summary": "若国内数据改善、现货升水走强且库存转降，上调判断。若库存继续增加，政策预期对现货的支撑仍有限。铝另看 LME 近月价差。",
+        "sources": [
+          {
+            "label": "国家统计局 · 发布日程",
+            "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/"
+          },
+          {
+            "label": "财联社 · 转引上期所库存",
+            "url": "https://api3.cls.cn/share/subject/1501?os=CailianpressWeb&sv=828"
+          },
+          {
+            "label": "LME · 铝近月借贷规则公告",
+            "url": "https://www.lme.com/-/media/files/news/notices/2026/12/general-updates-26-296-lme-aluminium--amendment-to-front-month-lending-rules.pdf#page=1"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "type": "行情展望",
+        "category": "新能源",
+        "rating": 2,
+        "title": "碳酸锂 · 区间震荡，仓单与现货共同验证",
+        "impact": "碳酸锂、近月与远月合约",
+        "tags": [
+          "碳酸锂"
+        ],
+        "summary": "若现货成交改善、样本库存继续下降且仓单停止增长，价格更容易向上突破。若仓单继续增加、现货走弱，近月压力加大。",
+        "sources": [
+          {
+            "label": "光大期货 · 有色日报（新浪财经）",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3395164.shtml"
+          },
+          {
+            "label": "同花顺 · 12 月 10 日广期所仓单",
+            "url": "https://news.10jqka.com.cn/20261210/c682754700.shtml"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "type": "行情展望",
+        "category": "农产品",
+        "rating": 3,
+        "title": "油脂油料 · 豆粕看南美天气，棕榈油看出口",
+        "impact": "大豆、豆粕、豆油、棕榈油",
+        "tags": [
+          "油脂油料"
+        ],
+        "summary": "南美天气平稳且国内油厂库存偏高时，豆粕反弹空间受限。若马棕油减产延续且出口改善，上调棕榈油判断。",
+        "sources": [
+          {
+            "label": "USDA · 12 月 WASDE",
+            "url": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates/2026-12-10"
+          },
+          {
+            "label": "马新社 · 转引 MPOB 库存报告",
+            "url": "https://web26.bernama.com/en/news.php?id=2646651"
+          },
+          {
+            "label": "光大期货 · 农产品日报（新浪财经）",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3392190.shtml"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "type": "行情展望",
+        "category": "农产品",
+        "rating": 2,
+        "title": "农副产品 · 玉米偏弱，猪蛋关注现货跟进",
+        "impact": "玉米、生猪、鸡蛋",
+        "tags": [
+          "农副产品"
+        ],
+        "summary": "玉米基准偏弱震荡，关注基层售粮和深加工到货。生猪看出栏、屠宰采购及现货能否跟涨。鸡蛋看节前备货、产区报价与销区走货。",
+        "sources": [
+          {
+            "label": "国家统计局 · 2026 年粮食生产解读",
+            "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261211_1966058.html"
+          },
+          {
+            "label": "光大期货 · 农产品日报（新浪财经）",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3392190.shtml"
+          },
+          {
+            "label": "新华财经 · 国内商品收盘",
+            "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "type": "事件日历",
+        "category": "国内政策",
+        "rating": 3,
+        "title": "12 月 15 日 10:00｜中国 11 月经济数据",
+        "impact": "国内工业品、铜铝",
+        "tags": [
+          "国内需求",
+          "有色金属"
+        ],
+        "summary": "北京时间。关注工业生产、投资、房地产和社会消费品零售总额，重点看工业与地产是否同步改善。",
+        "sources": [
+          {
+            "label": "国家统计局 · 发布日程",
+            "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "type": "事件日历",
+        "category": "国际宏观",
+        "rating": 3,
+        "title": "12 月 15–16 日 21:30｜美国 PPI 与零售销售",
+        "impact": "美元、美债、贵金属",
+        "tags": [
+          "美国宏观",
+          "贵金属"
+        ],
+        "summary": "北京时间。15 日发布美国 11 月 PPI，16 日发布 11 月零售销售。两项都偏强时，留意利率预期是否继续上移。",
+        "sources": [
+          {
+            "label": "美国劳工统计局 · 12 月发布日程",
+            "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+          },
+          {
+            "label": "美国人口普查局 · 零售销售发布时间表",
+            "url": "https://www.census.gov/retail/release_schedule.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "type": "事件日历",
+        "category": "能化",
+        "rating": 3,
+        "title": "12 月 16 日 23:30｜EIA 美国石油库存",
+        "impact": "原油、成品油",
+        "tags": [
+          "原油"
+        ],
+        "summary": "北京时间。联看商业原油、汽油和馏分油，判断上周同步累库是否延续。",
+        "sources": [
+          {
+            "label": "EIA · 周报发布时间表",
+            "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+          },
+          {
+            "label": "EIA · 美国石油库存表",
+            "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "type": "事件日历",
+        "category": "国际宏观",
+        "rating": 3,
+        "title": "12 月 17–18 日｜英国、欧洲、日本央行决议",
+        "impact": "主要货币汇率、利率、贵金属",
+        "tags": [
+          "其他央行",
+          "贵金属"
+        ],
+        "summary": "北京时间 17 日 20:00 英国央行、21:15 欧洲央行公布决议。18 日关注日本央行。观察政策措辞是否改变后续利率路径预期。",
+        "sources": [
+          {
+            "label": "英国央行 · 当周日程",
+            "url": "https://www.bankofengland.co.uk/events/upcoming-events"
+          },
+          {
+            "label": "欧洲央行 · 当周日程",
+            "url": "https://www.ecb.europa.eu/press/calendars/weekly/html/index.uk.html"
+          },
+          {
+            "label": "日本央行 · 货币政策会议日程",
+            "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+          }
+        ]
+      }
+    ]
+  }
+]
+</script>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const home = new URL(window.location.href);
+home.hash = "";
+byId("download").href = home.href;
+const issues = JSON.parse(byId("brief-data").textContent).sort((a, b) => b.id.localeCompare(a.id));
+const issueById = new Map(issues.map(issue => [issue.id, issue]));
+const latestIssue = issues[0];
+const years = [...new Set(issues.map(issue => issue.id.slice(0, 4)))];
+const categories = ["全部板块", "国际宏观", "国内政策", "能化", "金属", "新能源", "农产品"];
+const preferredTags = ["美国宏观", "地缘政治", "其他央行", "国内需求", "原油", "橡胶", "贵金属", "有色金属", "碳酸锂", "油脂油料", "农副产品"];
+const entries = issues.flatMap(issue => issue.entries.map(entry => ({...entry, issueId:issue.id})));
+const usedTags = new Set(entries.flatMap(entry => entry.tags));
+const tags = [...new Set([...preferredTags.filter(tag => usedTags.has(tag)), ...usedTags])];
+const types = ["全部", "新闻复盘", "行情展望", "事件日历"];
+const ratingLabels = {3:"重点", 2:"关注", 1:"常规"};
+const freshFilters = () => ({category:categories[0], type:types[0], rating:0, tags:new Set()});
+let filters = freshFilters();
+let currentIssue = latestIssue;
+const query = byId("query");
+const reset = byId("reset");
+const results = byId("results");
+const yearPicker = byId("issue-year");
+const weekPicker = byId("issue-week");
+const scope = byId("scope");
+const searchEntries = entries.sort((a, b) => {
+  const issueOrder = b.issueId.localeCompare(a.issueId);
+  if (issueOrder) return issueOrder;
+  const sectionOrder = types.indexOf(a.type) - types.indexOf(b.type);
+  if (sectionOrder) return sectionOrder;
+  if (a.type === "事件日历") return a.date.localeCompare(b.date);
+  return b.rating - a.rating || b.date.localeCompare(a.date);
+});
+
+function create(tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value !== undefined) element.textContent = value;
+  return element;
+}
+
+function stars(rating) {
+  return "★".repeat(rating) + "☆".repeat(3 - rating);
+}
+
+const controls = [];
+function addFilter(group, className, label, selected, change) {
+  const button = create("button", className, label);
+  button.type = "button";
+  button.addEventListener("click", () => {
+    change();
+    update();
+  });
+  controls.push({button, selected});
+  document.getElementById(group).append(button);
+  return button;
+}
+
+const categoryCounts = new Map();
+for (const category of categories) {
+  const button = addFilter("categories", "category", undefined, () => filters.category === category, () => { filters.category = category; });
+  const count = create("span");
+  button.append(create("span", "", category), count);
+  categoryCounts.set(category, count);
+}
+for (const type of types) {
+  addFilter("types", "chip", type, () => filters.type === type, () => { filters.type = type; });
+}
+for (const tag of tags) {
+  addFilter("tags", "chip", tag, () => filters.tags.has(tag), () => toggleTag(tag));
+}
+for (const rating of [0, 3, 2, 1]) {
+  const label = rating ? stars(rating) : "全部";
+  const button = addFilter("ratings", "chip", label, () => filters.rating === rating, () => { filters.rating = rating; });
+  if (rating) button.setAttribute("aria-label", rating + " 星，" + ratingLabels[rating]);
+}
+
+function toggleTag(tag) {
+  if (filters.tags.has(tag)) filters.tags.delete(tag);
+  else filters.tags.add(tag);
+}
+
+function renderEntry(entry) {
+  const card = create("details", "entry");
+  const summary = create("summary");
+  const heading = create("div");
+  const meta = create("div", "meta");
+  const grade = create("span", "stars", stars(entry.rating));
+  grade.setAttribute("aria-label", entry.rating + " 星，" + ratingLabels[entry.rating]);
+  const date = create("time", "", entry.date.slice(5).replace("-", "."));
+  date.dateTime = entry.date;
+  const issueLabel = create("span", "issue-label", labelIssue(entry.issueId));
+  meta.append(grade, issueLabel, date, create("span", "", entry.category), create("span", "", entry.type));
+  heading.append(meta, create("h3", "", entry.title));
+  const expand = create("span", "expand");
+  expand.setAttribute("aria-hidden", "true");
+  summary.append(heading, expand);
+
+  const body = create("div", "entry-body");
+  const impact = create("p");
+  impact.append(create("strong", "", "影响范围　"), entry.impact);
+  const entryTags = create("div", "entry-tags");
+  const source = create("div", "entry-source");
+  source.append(create("strong", "", "来源"));
+  for (const citation of entry.sources) {
+    const link = create("a", "", citation.label);
+    link.href = citation.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    source.append(link);
+  }
+  for (const tag of entry.tags) {
+    const button = create("button", "tag", tag);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(filters.tags.has(tag)));
+    button.addEventListener("click", () => {
+      toggleTag(tag);
+      update();
+      document.querySelector(`#tags button:nth-child(${tags.indexOf(tag) + 1})`)?.focus({preventScroll:true});
+    });
+    entryTags.append(button);
+  }
+  body.append(impact, create("p", "", entry.summary), entryTags, source);
+  card.append(summary, body);
+
+  const haystack = [entry.issueId, labelIssue(entry.issueId), entry.title, entry.impact, entry.category, entry.type, entry.summary, ...entry.sources.map(source => source.label), ...entry.tags].join(" ").normalize("NFKC").toLowerCase();
+  return {card, entry, haystack, issueLabel};
+}
+
+const renderedEntries = searchEntries.map(renderEntry);
+renderedEntries.forEach(({card}) => results.append(card));
+
+function update() {
+  const terms = query.value.normalize("NFKC").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const allIssues = scope.value === "archive";
+  const categoryTotals = new Map();
+  let inScope = 0;
+  let visible = 0;
+  for (const {card, entry, haystack, issueLabel} of renderedEntries) {
+    const included = allIssues || entry.issueId === currentIssue.id;
+    if (included) {
+      inScope++;
+      categoryTotals.set(entry.category, (categoryTotals.get(entry.category) || 0) + 1);
+    }
+    issueLabel.hidden = !allIssues;
+    const matches = included && (filters.category === categories[0] || entry.category === filters.category)
+      && (filters.type === types[0] || entry.type === filters.type)
+      && (!filters.rating || entry.rating === filters.rating)
+      && (!filters.tags.size || entry.tags.some(tag => filters.tags.has(tag)))
+      && terms.every(term => haystack.includes(term));
+    card.hidden = !matches;
+    if (matches) visible++;
+    card.querySelectorAll(".tag").forEach(button => button.setAttribute("aria-pressed", String(filters.tags.has(button.textContent))));
+  }
+  for (const {button, selected} of controls) button.setAttribute("aria-pressed", String(selected()));
+  for (const [category, label] of categoryCounts) {
+    label.textContent = category === categories[0] ? inScope : categoryTotals.get(category) || 0;
+  }
+  byId("results-title").textContent = allIssues ? "跨周检索" : "本期条目";
+  byId("overview").hidden = allIssues;
+  byId("count").textContent = visible + " / " + inScope + " 条";
+  document.getElementById("empty").hidden = visible !== 0;
+  reset.disabled = !terms.length && !filters.rating && !filters.tags.size
+    && filters.category === categories[0] && filters.type === types[0];
+}
+
+function labelIssue(id) {
+  const [year, week] = id.split("-W");
+  return year + " · 第 " + Number(week) + " 周";
+}
+
+function createOption(label, value) {
+  const option = create("option", "", label);
+  option.value = value;
+  return option;
+}
+
+function readRoute() {
+  const id = window.location.hash.slice(1);
+  currentIssue = issueById.get(id) || latestIssue;
+  const fallback = Boolean(id && !issueById.has(id));
+  byId("route-notice").textContent = fallback ? "该期尚未收录，已显示最新一期。" : "";
+  byId("route-notice").hidden = !fallback;
+  yearPicker.value = currentIssue.id.slice(0, 4);
+  const inYear = issues.filter(issue => issue.id.startsWith(yearPicker.value + "-W"));
+  weekPicker.replaceChildren(...inYear.map(issue => createOption("第 " + Number(issue.id.slice(-2)) + " 周", issue.id)));
+  weekPicker.value = currentIssue.id;
+
+  const label = labelIssue(currentIssue.id);
+  document.title = "市场周报档案库 · " + label;
+  byId("issue-kicker").textContent = label + (currentIssue === latestIssue ? " · 最新一期" : "");
+  byId("issue-dates").textContent = currentIssue.reviewDates + " 复盘　" + currentIssue.outlookDates + " 展望";
+  byId("overview-review").textContent = currentIssue.review;
+  byId("overview-outlook").textContent = currentIssue.outlook;
+  byId("overview-note").textContent = currentIssue.note;
+  byId("overview-sources").replaceChildren(...currentIssue.sources.map(source => {
+    const link = create("a", "", source.label);
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }));
+  byId("latest").disabled = !id && scope.value === "issue";
+  byId("share-panel").hidden = true;
+  byId("share").setAttribute("aria-expanded", "false");
+  update();
+}
+
+function selectIssue(id) {
+  scope.value = "issue";
+  const hash = id ? "#" + id : "";
+  if (window.location.hash === hash) readRoute();
+  else window.location.hash = hash;
+}
+
+yearPicker.replaceChildren(...years.map(year => createOption(year + " 年", year)));
+yearPicker.addEventListener("change", () => selectIssue(issues.find(issue => issue.id.startsWith(yearPicker.value + "-W")).id));
+weekPicker.addEventListener("change", () => selectIssue(weekPicker.value));
+byId("latest").addEventListener("click", () => selectIssue(""));
+window.addEventListener("hashchange", readRoute);
+scope.addEventListener("change", () => {
+  byId("latest").disabled = !window.location.hash && scope.value === "issue";
+  update();
+});
+byId("share").addEventListener("click", async () => {
+  const field = byId("share-url");
+  const status = byId("share-status");
+  const issueUrl = new URL(home.href);
+  issueUrl.hash = currentIssue.id;
+  byId("share-panel").hidden = false;
+  byId("share").setAttribute("aria-expanded", "true");
+  field.value = issueUrl.href;
+  if (home.protocol === "file:") {
+    field.hidden = true;
+    status.textContent = "本地预览请转发下载的 HTML。发布后，这里会提供可分享的本期网址。";
+    return;
+  }
+  field.hidden = false;
+  field.focus();
+  field.select();
+  status.textContent = "可复制上方本期网址。";
+  if (!navigator.clipboard?.writeText) return;
+  try {
+    await navigator.clipboard.writeText(issueUrl.href);
+    if (field.value === issueUrl.href) status.textContent = "已复制本期链接。";
+  } catch {
+    // The selected field remains available if the browser disallows clipboard access.
+  }
+});
+query.addEventListener("input", update);
+reset.addEventListener("click", () => {
+  query.value = "";
+  filters = freshFilters();
+  update();
+  query.focus();
+});
+readRoute();
+</script>
+</body>
+</html>
