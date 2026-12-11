@@ -42,17 +42,7 @@ h1{margin:8px 0;font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-
 .hero-meta{border-left:1px solid #678475;padding-left:24px;flex:none}
 .hero-meta span{display:block;color:var(--lime);font-size:.875rem;margin-bottom:7px}
 .hero-meta strong{display:block;font:600 .9375rem/1.6 var(--mono);letter-spacing:-.03em}
-.layout{display:grid;grid-template-columns:206px minmax(0,1fr);gap:36px;padding-block:32px 60px}
-.sidebar{border-right:1px solid var(--line);padding-right:18px}
-.sidebar h2,.bar h2{margin:0;font-size:1.05rem;letter-spacing:.025em}
-.sidebar h2{padding:3px 10px 11px}
-.category-list{display:grid;gap:4px}
-.category{width:100%;border:0;padding:9px 10px;text-align:left;display:flex;justify-content:space-between;gap:4px;align-items:center;border-radius:7px;background:transparent;color:var(--ink);font-size:.9375rem}
-.category span:last-child{font:normal .8125rem var(--mono);color:var(--mute)}
-.category:hover,.category[aria-pressed="true"]{background:var(--soft)}
-.category[aria-pressed="true"]{font-weight:750;box-shadow:inset 3px 0 #477758}
-.legend{margin:24px 0 0;padding:15px 10px 0;border-top:1px solid var(--line);font-size:.875rem;color:var(--mute)}
-.legend div{display:flex;gap:9px;margin-bottom:5px}
+.layout{max-width:1024px;padding-block:28px 60px}
 .stars{color:var(--amber);letter-spacing:.07em;white-space:nowrap;font-size:.9375rem}
 .search-line{display:flex;gap:9px;align-items:stretch}
 .search{position:relative;display:block;min-width:0;flex:1}
@@ -71,6 +61,7 @@ input::placeholder{color:#5d6c64}
 .chip:hover,.tag:hover{background:var(--soft)}
 .chip[aria-pressed="true"],.tag[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:54px}
+.bar h2{margin:0;font-size:1.05rem}
 .count{font-size:.875rem;color:var(--mute)}
 .results{display:grid;gap:9px}
 .entry{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
@@ -103,8 +94,8 @@ input::placeholder{color:#5d6c64}
 .empty{padding:27px 16px;border:1px dashed #b2c1b2;border-radius:9px;text-align:center;color:var(--mute)}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:790px){.wrap{width:calc(100% - 40px)}.layout{grid-template-columns:158px minmax(0,1fr);gap:20px}.sidebar{padding-right:10px}}
-@media(max-width:610px){.wrap{width:calc(100% - 28px)}.mast .wrap{min-height:55px}.hero .wrap{min-height:0;padding-block:24px;display:block}.hero-meta{border-left:0;padding-left:0;margin-top:17px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.hero-meta span{margin:0}.hero-meta strong{font-size:.8125rem}.hero p{font-size:.875rem}.layout{display:block;padding-block:20px 40px}.sidebar{border:0;padding:0 0 14px}.sidebar h2{padding:0 0 7px;font-size:.9375rem}.category-list{display:flex;flex-wrap:wrap;gap:5px}.category{width:auto;border:1px solid var(--line);padding:5px 8px;gap:5px;font-size:.875rem}.category[aria-pressed="true"]{box-shadow:none;border-color:#829f89}.legend{display:none}.entry summary{padding:12px}.entry-body{padding-inline:12px}.filters{gap:9px}.filter-row{gap:6px}.chip{padding:3px 8px}}
+@media(max-width:790px){.wrap{width:calc(100% - 40px)}}
+@media(max-width:610px){.wrap{width:calc(100% - 28px)}.mast .wrap{min-height:55px}.hero .wrap{min-height:0;padding-block:24px;display:block}.hero-meta{border-left:0;padding-left:0;margin-top:17px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.hero-meta span{margin:0}.hero-meta strong{font-size:.8125rem}.hero p{font-size:.875rem}.layout{display:block;padding-block:20px 40px}.entry summary{padding:12px}.entry-body{padding-inline:12px}.filters{gap:9px}.filter-row{gap:6px}.chip{padding:3px 8px}}
 @media(max-width:520px){.search-line{display:grid;grid-template-columns:1fr auto}.search{grid-row:1;grid-column:1/-1}.search-line select{justify-self:start}.reset{min-height:37px}.issue-picker{padding-block:8px}.mast-actions{gap:5px}.mast-actions .share{padding-inline:8px}}
 @media(max-width:360px){.wrap{width:calc(100% - 20px)}input{font-size:.875rem}.filter-label{flex-basis:30px}}
 </style>
@@ -124,7 +115,7 @@ input::placeholder{color:#5d6c64}
     <div>
       <small id="issue-kicker">市场周报档案库</small>
       <h1 id="title">市场周报</h1>
-      <p>一周新闻复盘与下周行情展望</p>
+      <p>上周新闻复盘与本周行情展望</p>
     </div>
     <div class="hero-meta">
       <span>北京时间</span>
@@ -149,15 +140,6 @@ input::placeholder{color:#5d6c64}
 </div>
 <noscript><p class="wrap">请启用 JavaScript，以浏览和检索周报档案。</p></noscript>
 <main class="wrap layout">
-  <aside class="sidebar" aria-labelledby="categories-title">
-    <h2 id="categories-title">板块</h2>
-    <div id="categories" class="category-list" role="group" aria-label="按板块筛选"></div>
-    <div class="legend" aria-label="星级说明">
-      <div><span class="stars" aria-hidden="true">★★★</span>重点</div>
-      <div><span class="stars" aria-hidden="true">★★☆</span>关注</div>
-      <div><span class="stars" aria-hidden="true">★☆☆</span>常规</div>
-    </div>
-  </aside>
   <section aria-labelledby="results-title">
     <div class="search-line">
       <select id="scope" aria-label="搜索范围">
@@ -172,14 +154,14 @@ input::placeholder{color:#5d6c64}
     </div>
     <details id="overview" class="overview" open>
       <summary>本期要点与口径</summary>
-      <p><strong>本周</strong> <span id="overview-review"></span></p>
-      <p><strong>下周</strong> <span id="overview-outlook"></span></p>
+      <p><strong>上周回顾</strong> <span id="overview-review"></span></p>
+      <p><strong>本周展望</strong> <span id="overview-outlook"></span></p>
       <p id="overview-note" class="overview-note"></p>
       <div id="overview-sources" class="entry-source" aria-label="本期要点来源"></div>
     </details>
     <div class="filters">
       <div class="filter-row"><span class="filter-label">类型</span><div id="types" class="chips" role="group" aria-label="按类型筛选"></div></div>
-      <div class="filter-row"><span class="filter-label">品种</span><div id="tags" class="chips" role="group" aria-label="按品种与主题筛选"></div></div>
+      <div class="filter-row"><span class="filter-label">主题</span><div id="tags" class="chips" role="group" aria-label="按主题与品种筛选"></div></div>
       <div class="filter-row"><span class="filter-label">星级</span><div id="ratings" class="chips" role="group" aria-label="按星级筛选"></div></div>
     </div>
     <div class="bar"><h2 id="results-title">周报条目</h2><span class="count" id="count" role="status"></span></div>
@@ -193,11 +175,11 @@ input::placeholder{color:#5d6c64}
 [
   {
     "id": "2026-W50",
-    "reviewDates": "12.07–12.11",
+    "reviewDates": "12.07–12.13",
     "outlookDates": "12.14–12.18",
-    "review": "美联储上调明年利率路径，国内中央经济工作会议明确扩内需方向。周五国内金银、原油和有色普跌。",
+    "review": "美联储上修 2027 年底利率中值，中央经济工作会议部署扩内需。美国原油与成品油同步累库，青岛天胶小幅去库而全国累库。黑色链条上，高炉复产带动铁水回升，螺纹表需转降。",
     "outlook": "原油和铜铝基准偏弱，金银波动仍可能较大。若美元与实际利率回落、国内现货升水走强且交易所库存转降，再上调工业品反弹持续性的判断。",
-    "note": "国内盘面以 12 月 11 日日盘收盘为主。海外周度涨跌采用 12 月 11 日发布的快照，周五盘中报价另标。本期为首期。",
+    "note": "会议口径为北京时间 12 月 14 日。回顾期为 12 月 7 日 00:00 至 12 月 13 日 24:00，行情展望为 12 月 14–18 日。当前为会前初版，已纳入的新闻截至 12 月 11 日，12 月 12–13 日的周末信息于 14 日 11:30 起复核。国内行情采用 12 月 11 日日盘收盘，海外快照与周五盘中报价分别标注。",
     "sources": [
       {
         "label": "美联储",
@@ -216,15 +198,15 @@ input::placeholder{color:#5d6c64}
       {
         "date": "2026-12-10",
         "type": "新闻复盘",
-        "category": "国际宏观",
+        "category": "国际宏观大事",
         "rating": 3,
         "title": "美联储加息，2027 年利率中值上修",
         "impact": "美元、美债、贵金属及跨板块风险偏好",
         "tags": [
-          "美国宏观",
+          "国际宏观大事",
           "贵金属"
         ],
-        "summary": "北京时间 12 月 10 日，美联储加息 25 个基点至 4.00%–4.25%。点阵图将 2027 年底政策利率中值由 4.1% 上调至 4.6%。加息本身已有预期，重点观察后续数据能否维持偏紧的利率定价。海外周度快照美元指数报 105.70，周升 0.63%。",
+        "summary": "北京时间 12 月 10 日，美联储加息 25 个基点至 4.00%–4.25%。点阵图将 2027 年底政策利率中值由 4.1% 上调至 4.6%。加息本身已有预期，重点观察后续数据能否维持偏紧的利率定价。",
         "sources": [
           {
             "label": "美联储 · FOMC 决议",
@@ -266,20 +248,23 @@ input::placeholder{color:#5d6c64}
             "label": "发布会逐字稿与会议材料",
             "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm"
           }
+        ],
+        "keywords": [
+          "美国宏观"
         ]
       },
       {
         "date": "2026-12-10",
         "type": "新闻复盘",
-        "category": "国际宏观",
+        "category": "国际宏观大事",
         "rating": 3,
         "title": "美国总 CPI 降温，核心价格仍上涨",
         "impact": "美元、美债、黄金、白银",
         "tags": [
-          "美国宏观",
+          "国际宏观大事",
           "贵金属"
         ],
-        "summary": "美国 11 月 CPI 环比 −0.1%、同比 +3.7%，核心 CPI 环比 +0.2%、同比 +2.9%。汽油价格回落压低总指数。下周用 PPI 和零售销售判断价格压力与需求是否同时放缓。",
+        "summary": "美国 11 月 CPI 环比 −0.1%、同比 +3.7%，核心 CPI 环比 +0.2%、同比 +2.9%。汽油价格回落压低总指数。本周用 PPI 和零售销售判断价格压力与需求是否同时放缓。",
         "sources": [
           {
             "label": "美国劳工统计局 · CPI",
@@ -309,19 +294,22 @@ input::placeholder{color:#5d6c64}
             "label": "美国 CPI 公告与完整数据表",
             "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
           }
+        ],
+        "keywords": [
+          "美国宏观"
         ]
       },
       {
         "date": "2026-12-09",
         "type": "新闻复盘",
-        "category": "国际宏观",
+        "category": "国际宏观大事",
         "rating": 2,
         "title": "加拿大央行加息，澳洲联储维持利率",
         "impact": "加元、澳元及各自利率市场",
         "tags": [
-          "其他央行"
+          "国际宏观大事"
         ],
-        "summary": "加拿大央行加息 25 个基点至 2.75%。澳洲联储 12 月 8 日维持 4.85%，并指出通胀压力仍较广泛。下周跨市场焦点转向欧洲、英国和日本。",
+        "summary": "加拿大央行加息 25 个基点至 2.75%。澳洲联储 12 月 8 日维持 4.85%，并指出通胀压力仍较广泛。本周跨市场焦点转向欧洲、英国和日本。",
         "sources": [
           {
             "label": "加拿大央行 · 利率决议",
@@ -351,20 +339,23 @@ input::placeholder{color:#5d6c64}
             "label": "澳洲联储决议全文",
             "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
           }
+        ],
+        "keywords": [
+          "其他央行"
         ]
       },
       {
         "date": "2026-12-11",
         "type": "新闻复盘",
-        "category": "国际宏观",
+        "category": "国际宏观大事",
         "rating": 2,
         "title": "亚丁湾油轮遇袭，观察实际运输损失",
         "impact": "原油、成品油航运",
         "tags": [
-          "地缘政治",
+          "国际宏观大事",
           "原油"
         ],
-        "summary": "12 月 11 日，美联社援引英国海事监测消息报道一艘油轮遇袭。IEA 同日估计，受中东和俄罗斯能源设施遇袭等因素影响，11 月全球石油供应环比减少约 230 万桶/日。下周关注装船、通航及运费是否进一步受扰。",
+        "summary": "12 月 11 日，美联社援引英国海事监测消息报道一艘油轮遇袭。IEA 同日估计，受中东和俄罗斯能源设施遇袭等因素影响，11 月全球石油供应环比减少约 230 万桶/日。本周关注装船、通航及运费是否进一步受扰。",
         "sources": [
           {
             "label": "美联社 · 亚丁湾油轮事件",
@@ -394,6 +385,9 @@ input::placeholder{color:#5d6c64}
             "label": "IEA 月报摘要",
             "url": "https://www.iea.org/reports/oil-market-report-december-2026?language=zh"
           }
+        ],
+        "keywords": [
+          "地缘政治"
         ]
       },
       {
@@ -404,9 +398,10 @@ input::placeholder{color:#5d6c64}
         "title": "中央经济工作会议明确扩内需方向",
         "impact": "国内需求、铜铝、汽车产业链",
         "tags": [
-          "国内需求",
+          "国内政策",
           "有色金属",
-          "碳酸锂"
+          "新能源",
+          "黑色金属"
         ],
         "summary": "会议提出实施更加积极有效的财政政策和适度宽松的货币政策，优化消费品以旧换新，推进重大工程，并继续推动房地产去库存。商品端关注项目资金、实际开工和以旧换新细则，短期先用 11 月工业、投资和地产数据判断需求。",
         "sources": [
@@ -437,7 +432,7 @@ input::placeholder{color:#5d6c64}
             "text": "重大工程先看项目清单、资金到位和实物开工，电网配套进入采购后才逐步传到铜铝订单。以旧换新先看适用范围、补贴规则和汽车家电销量，再看排产与原料采购。地产去库存先看销售和库存周期，建设端用新开工和施工数据验证。"
           },
           {
-            "label": "下周怎么验证",
+            "label": "本周怎么验证",
             "text": "先用 12 月 15 日工业、固定资产投资、房地产和社零数据确认需求底色，再跟踪资金下达、项目开工和现货升贴水。11 月数据早于本次会议，适合用作后续比较的基线。"
           }
         ],
@@ -446,6 +441,10 @@ input::placeholder{color:#5d6c64}
             "label": "中央经济工作会议通稿全文",
             "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_518cfa59344044b3beb6d41c9a716a13.html"
           }
+        ],
+        "keywords": [
+          "国内需求",
+          "碳酸锂"
         ]
       },
       {
@@ -456,7 +455,7 @@ input::placeholder{color:#5d6c64}
         "title": "工业品出厂价格同比仍高，环比回落",
         "impact": "国内需求、工业品成本",
         "tags": [
-          "国内需求",
+          "国内政策",
           "原油",
           "有色金属"
         ],
@@ -490,6 +489,9 @@ input::placeholder{color:#5d6c64}
             "label": "PPI 完整数据表",
             "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261209_1966049.html"
           }
+        ],
+        "keywords": [
+          "国内需求"
         ]
       },
       {
@@ -497,13 +499,13 @@ input::placeholder{color:#5d6c64}
         "type": "新闻复盘",
         "category": "能化",
         "rating": 3,
-        "title": "原油周度走低，美国商业原油连续五周累库",
+        "title": "美国商业原油连增五周，汽油和馏分油同步累库",
         "impact": "布伦特、WTI、成品油",
         "tags": [
           "原油",
-          "地缘政治"
+          "国际宏观大事"
         ],
-        "summary": "海外周度快照中，布伦特 90.18 美元/桶，周跌 2.97%，WTI 81.97 美元/桶，周跌 2.90%。布伦特周五盘中一度报 85.71 美元/桶。截至 12 月 4 日当周，美国商业原油库存增加 236.1 万桶，汽油和馏分油也同步累库。",
+        "summary": "截至 12 月 4 日当周，美国商业原油增 236.1 万桶至 4.246 亿桶，汽油增 441.5 万桶，馏分油增 589.4 万桶。库存同时堆积在原油和成品油两端。",
         "sources": [
           {
             "label": "海外周度快照 · Bloomberg 数据",
@@ -516,23 +518,38 @@ input::placeholder{color:#5d6c64}
           {
             "label": "EIA · 美国石油库存表",
             "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
+          },
+          {
+            "label": "EIA · 石油周报",
+            "url": "https://www.eia.gov/petroleum/supply/weekly/"
           }
         ],
         "details": [
           {
-            "label": "库存结构",
-            "text": "商业原油库存在 4.25 亿桶附近，汽油和馏分油同步增加。区分供需驱动时，可将库存与炼厂开工、净进口和成品油需求指标配合，判断库存变化来自哪一环。"
+            "label": "变化原因",
+            "text": "原油库存受净进口、产量和炼厂加工量共同影响。成品油能否消化，需核对汽柴油表观供应和出口。本期 EIA 同时对美国产量估算作了重新校准，比较日产量前值时应区分统计修订和实际变化。"
           },
           {
-            "label": "价格口径",
-            "text": "90.18 美元/桶是周度快照采用的布伦特价格，85.71 美元/桶是周五盘中报价。两者的差值包含不同观察时点的行情，周度比较以同一快照口径为准。"
+            "label": "显著价格变动",
+            "text": "美联社记录布伦特周五盘中一度跌约 5% 至 85.71 美元/桶。该读数用于描述周五波动。"
+          },
+          {
+            "label": "后市解读与验证",
+            "text": "若下一份周报显示成品油继续累库、裂解价差走弱，炼厂可能放慢原油采购。若成品油转去库且原油近月价差回升，库存对价格的压制会减轻。"
           }
         ],
         "fullTexts": [
           {
             "label": "EIA 库存原表",
             "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
+          },
+          {
+            "label": "EIA · 美国原油和成品油库存",
+            "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
           }
+        ],
+        "keywords": [
+          "地缘政治"
         ]
       },
       {
@@ -540,40 +557,64 @@ input::placeholder{color:#5d6c64}
         "type": "新闻复盘",
         "category": "能化",
         "rating": 2,
-        "title": "沪胶周五走低，上期所天然橡胶库存增加",
+        "title": "青岛天胶小幅去库，全国社会库存和上期所库存增加",
         "impact": "天然橡胶、20 号胶",
         "tags": [
           "橡胶"
         ],
-        "summary": "RU2705 周五收 19,990 元/吨，较前结算价跌 0.42%。上期所天然橡胶库存周增 1,763 吨。交易所库存和青岛样本库存采用不同统计口径，需分别跟踪。",
+        "summary": "截至 12 月 6 日，隆众资讯统计中国天然橡胶社会库存为 105.4 万吨，较上一期增加 1.6 万吨（+1.5%）。同期青岛样本库存为 51.84 万吨，减少 0.21 万吨（−0.41%）。截至 12 月 11 日当周，上期所天然橡胶库存增加 1,763 吨。",
         "sources": [
           {
-            "label": "上期所 · 期货日周行情",
-            "url": "https://www.shfe.cn/reports/tradedata/dailyandweeklydata/?query_params=kx"
+            "label": "隆众资讯 · 青岛天然橡胶样本库存",
+            "url": "https://nenghua.mysteel.com/a/26120713/6C6CC55FE15200FC.html"
           },
           {
-            "label": "财联社 · 转引上期所库存",
+            "label": "隆众资讯 · 中国天然橡胶社会库存",
+            "url": "https://nenghua.mysteel.com/a/26120910/E6EAD7720B7E217C.html"
+          },
+          {
+            "label": "中国天然橡胶协会 · 12 月 4 日收盘",
+            "url": "https://cnraw.org.cn/index.php/article/xiangjiaoshichang/21789.html"
+          },
+          {
+            "label": "生意社 · 上期所 12 月 7 日合约行情（含前收盘）",
+            "url": "https://futures.100ppi.com/show-14.html"
+          },
+          {
+            "label": "东方财富期货 · 12 月 7 日 RU2705 日盘",
+            "url": "https://qhweb.eastmoney.com/news/202612083949805064.html"
+          },
+          {
+            "label": "上期所 12 月 11 日日盘 · 九期网",
+            "url": "https://www.9qihuo.com/hangqing?productcode=ru"
+          },
+          {
+            "label": "财联社 · 转引上期所周度库存",
             "url": "https://api3.cls.cn/share/subject/1501?os=CailianpressWeb&sv=828"
-          },
-          {
-            "label": "隆众资讯 · 天然橡胶数据",
-            "url": "https://rubb.oilchem.net/rubber/Naturalrubber.shtml"
           }
         ],
         "details": [
           {
-            "label": "库存口径",
-            "text": "上期所库存主要覆盖交易所交割体系，青岛样本统计涵盖部分保税和一般贸易仓库。两类数据出现分化时，可从到港与交割入库节奏找原因。"
+            "label": "去库发生在哪里",
+            "text": "青岛样本中，一般贸易库存降至 47.59 万吨（−0.99%），保税库存升至 4.25 万吨（+6.60%）。两类仓库的出库率都下降。青岛整体去库主要来自一般贸易仓，出库数据暂时难以支持下游需求全面回暖的判断。"
           },
           {
-            "label": "后续验证",
-            "text": "把青岛出入库、全钢与半钢胎开工和现货报价一起看。若库存下降同时轮胎开工稳定，去库更可能体现需求承接。"
+            "label": "周度行情",
+            "text": "同一合约 RU2705 的日盘收盘价由 12 月 4 日的 19,220 元/吨升至 12 月 11 日的 19,990 元/吨，周涨 770 元/吨（+4.0%）。12 月 7 日已收至 19,945 元/吨，上周涨幅主要在周一兑现。"
+          },
+          {
+            "label": "后市判断",
+            "text": "青岛一般贸易库存下降对当地现货有一定支撑，但全国社会库存和交割体系库存都在增加。若下一期全国转为去库、青岛出库回升、轮胎成品库存周转改善，反弹支撑更扎实。若全国继续累库、青岛出库仍偏弱，这波周涨的持续性有限。"
           }
         ],
         "fullTexts": [
           {
-            "label": "上期所行情原表",
-            "url": "https://www.shfe.cn/reports/tradedata/dailyandweeklydata/?query_params=kx"
+            "label": "隆众资讯 · 青岛天然橡胶样本库存",
+            "url": "https://nenghua.mysteel.com/a/26120713/6C6CC55FE15200FC.html"
+          },
+          {
+            "label": "隆众资讯 · 中国天然橡胶社会库存",
+            "url": "https://nenghua.mysteel.com/a/26120910/E6EAD7720B7E217C.html"
           }
         ]
       },
@@ -581,14 +622,14 @@ input::placeholder{color:#5d6c64}
         "date": "2026-12-11",
         "type": "新闻复盘",
         "category": "金属",
-        "rating": 3,
-        "title": "美元周度走强，沪金沪银周五回落",
+        "rating": 2,
+        "title": "沪银周五跌逾 6%，关注实际利率和基金流向",
         "impact": "黄金、白银",
         "tags": [
           "贵金属",
-          "美国宏观"
+          "国际宏观大事"
         ],
-        "summary": "海外黄金周度快照报 3,722.20 美元/盎司，周跌 0.58%。国内周五跌幅较大，沪金跌超 3%，沪银跌超 6%。同期海外周度快照显示美元指数上涨 0.63%。",
+        "summary": "12 月 11 日日盘，沪银下跌超过 6%，沪金下跌超过 3%。当周美联储上调了 2027 年利率预期，美元周度快照走强。",
         "sources": [
           {
             "label": "海外周度快照 · Bloomberg 数据",
@@ -605,12 +646,12 @@ input::placeholder{color:#5d6c64}
         ],
         "details": [
           {
-            "label": "行情拆解",
-            "text": "海外黄金周度变动与沪金、沪银周五日度变动的时间和计价币种有别。比较内外盘时先对齐交易时段，再看美元兑人民币变动。"
+            "label": "变化原因",
+            "text": "市场同时消化利率路径上修与风险资产波动。美元和实际利率是检查金银共同下跌的第一组变量，白银波动更大也可能与工业需求定价和仓位调整有关，单日盘面尚不足以分清各因素权重。"
           },
           {
-            "label": "后续验证",
-            "text": "对照美元、10 年期实际利率和金银表现。银价还受工业需求预期影响，铜价与金银比可辅助判断白银为何比黄金波动更大。"
+            "label": "后市解读与验证",
+            "text": "若美元与实际利率回落而白银仍明显弱于黄金，进一步观察金银比、工业品价格和白银持仓。若金银一起修复，同时美元和实际利率降温，利率解释更有说服力。"
           }
         ],
         "fullTexts": [
@@ -618,6 +659,9 @@ input::placeholder{color:#5d6c64}
             "label": "国内商品收盘报道全文",
             "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
           }
+        ],
+        "keywords": [
+          "美国宏观"
         ]
       },
       {
@@ -625,12 +669,12 @@ input::placeholder{color:#5d6c64}
         "type": "新闻复盘",
         "category": "金属",
         "rating": 3,
-        "title": "铜铝下跌，境内库存回升",
+        "title": "铜铝交易所库存回升，LME 调整铝前月借贷规则",
         "impact": "铜、铝、锌、镍、锡",
         "tags": [
           "有色金属"
         ],
-        "summary": "海外快照中，铜周跌 2.48%、铝周跌 2.96%。周五沪铜跌超 1%、沪铝跌超 2%。上期所铜、铝库存分别周增 10,057 吨、6,481 吨，锌、镍、锡去库。LME 铝近月借贷规则调整于 12 月 11 日生效。",
+        "summary": "上期所铜、铝库存分别周增 10,057 吨、6,481 吨，锌、镍、锡同期去库。LME 铝前月借贷规则最低门槛由 50% 降到 30%，12 月 11 日生效。",
         "sources": [
           {
             "label": "海外周度快照 · Bloomberg 数据",
@@ -651,12 +695,12 @@ input::placeholder{color:#5d6c64}
         ],
         "details": [
           {
-            "label": "库存与交割",
-            "text": "沪铜、沪铝回落同时伴随境内交易所库存上升。要判断现货是否转弱，结合升贴水和下游补库情况。锌、镍、锡同期去库，有色内部供需方向仍有差异。"
+            "label": "变化原因",
+            "text": "铜铝交易所库存受进口到货、仓单注册及下游提货共同影响。LME 的规则变化直接作用于前月头寸管理，观察库存和升贴水时应分别看境内外。"
           },
           {
-            "label": "把规则和供需对照",
-            "text": "LME 将铝前月借贷规则的最低门槛从 50% 降到 30%，12 月 11 日生效。规则更直接影响近月持仓和展期，随后可用近月价差、现货升贴水和仓库出入库核对影响。"
+            "label": "后市解读与验证",
+            "text": "若国内铜铝继续累库、现货升水同步走弱，价格反弹的现货支撑就偏弱。铝还需观察伦铝前月价差是否收敛，以及上期所库存和铝材订单是否同向变化。"
           }
         ],
         "fullTexts": [
@@ -671,12 +715,12 @@ input::placeholder{color:#5d6c64}
         "type": "新闻复盘",
         "category": "新能源",
         "rating": 2,
-        "title": "碳酸锂样本库存去化，注册仓单增加",
+        "title": "碳酸锂周产量与样本库存同降，注册仓单增加",
         "impact": "碳酸锂现货、LC2701、LC2705",
         "tags": [
-          "碳酸锂"
+          "新能源"
         ],
-        "summary": "12 月 10 日 LC2701 收 85,420 元/吨，LC2705 收 83,100 元/吨。光大期货跟踪的周度样本库存减少 2,414 吨至 11.26 万吨。广期所注册仓单由 12 月 4 日的 9,183 手升至 12 月 10 日的 13,098 手。",
+        "summary": "光大期货跟踪的碳酸锂样上周产量降 1,299 吨至 28,077 吨，样本库存降 2,414 吨至约 11.26 万吨。广期所注册仓单由 12 月 4 日的 9,183 手升至 12 月 10 日的 13,098 手。",
         "sources": [
           {
             "label": "光大期货 · 有色日报（新浪财经）",
@@ -693,12 +737,12 @@ input::placeholder{color:#5d6c64}
         ],
         "details": [
           {
-            "label": "为什么两类库存会分化",
-            "text": "样本库存描述产业链各环节的现货存量，仓单反映进入交割体系的货源。货物注册或库存分布改变，都可能让两类指标在同一周走出相反方向。"
+            "label": "变化原因",
+            "text": "周度供应减量主要来自辉石和盐湖提锂。样本库存下降可能来自产量回落，也可能有产业环节转移。仓单增长显示进入交割体系的货源变多，需独立观察。"
           },
           {
-            "label": "后续验证",
-            "text": "结合电池级现货成交、近远月价差、仓单注销和正极排产。样本库存继续下降时，再看需求是否改善，以及可交割货源是否同步减少。"
+            "label": "后市解读与验证",
+            "text": "若减产持续、正极排产和现货成交改善，且仓单止增，价格支撑会增强。若产量回补、近月仓单继续增加，反弹仍易受可交割货源压制。"
           }
         ],
         "fullTexts": [
@@ -706,6 +750,9 @@ input::placeholder{color:#5d6c64}
             "label": "光大期货有色日报全文",
             "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3395164.shtml"
           }
+        ],
+        "keywords": [
+          "碳酸锂"
         ]
       },
       {
@@ -713,12 +760,12 @@ input::placeholder{color:#5d6c64}
         "type": "新闻复盘",
         "category": "农产品",
         "rating": 3,
-        "title": "美豆期末库存预测持平，马棕库存创新高",
+        "title": "美豆平衡表总量持平，马来西亚棕榈油库存创新高",
         "impact": "大豆、豆粕、豆油、棕榈油",
         "tags": [
           "油脂油料"
         ],
-        "summary": "USDA 上调美豆出口预测、下调压榨预测，2026/27 年度期末库存预测维持 3 亿蒲式耳。MPOB 报告显示，马来西亚 11 月棕榈油产量环比降约 12.7%，出口降约 16.4%，库存升 2.17% 至 370 万吨，创纪录。国内豆粕周五跌超 1%。",
+        "summary": "USDA 同幅上调美豆出口、下调压榨各 2,000 万蒲式耳，期末库存仍为 3 亿蒲式耳。MPOB 显示马来西亚 11 月棕榈油产量环比降约 12.7%、出口降约 16.4%，月末库存升 2.17% 至约 370 万吨。",
         "sources": [
           {
             "label": "USDA · 12 月 WASDE",
@@ -735,12 +782,12 @@ input::placeholder{color:#5d6c64}
         ],
         "details": [
           {
-            "label": "美豆平衡表",
-            "text": "USDA 将美豆出口上调 2,000 万蒲式耳，同时等量下调压榨，期末库存维持 3 亿蒲式耳。这次修订改变了需求构成，供需紧张程度要结合后续出口兑现和压榨恢复判断。"
+            "label": "变化原因",
+            "text": "美豆出口增量被压榨减量抵消。马棕油出口降幅超过产量降幅，供应季节性下降仍与累库并存。"
           },
           {
-            "label": "马棕与国内盘",
-            "text": "11 月出口降幅超过产量降幅，马来西亚库存继续累积。下周看船运出口估计是否改善，以及国内到港、油厂开工和豆粕库存怎样变化。"
+            "label": "后市解读与验证",
+            "text": "豆粕看订单转装船，以及国内油厂开机、豆粕库存是否收紧。棕榈油看 12 月出口与产量，再用月末库存检验去库是否兑现。"
           }
         ],
         "fullTexts": [
@@ -759,12 +806,12 @@ input::placeholder{color:#5d6c64}
         "type": "新闻复盘",
         "category": "农产品",
         "rating": 2,
-        "title": "玉米产量同比增加，猪蛋期货周五反弹",
-        "impact": "玉米、生猪、鸡蛋",
+        "title": "玉米年产量增 2.9%，收购端仍承接新粮上量",
+        "impact": "玉米、淀粉、饲料成本",
         "tags": [
           "农副产品"
         ],
-        "summary": "国内 2026 年玉米产量约 3.10 亿吨，同比增长 2.9%。本周玉米期货先跌后修复，部分产区加工企业收购价仍下调。周五生猪和鸡蛋期货均涨超 1%，12 月 10 日卓创样本全国蛋价报 3.66 元/斤，日跌 0.09 元。",
+        "summary": "国家统计局公布，2026 年国内玉米产量约 3.10 亿吨，同比增加 2.9%。光大期货上周调研显示，部分产区深加工企业收购价下调，销区采购以刚需为主。",
         "sources": [
           {
             "label": "国家统计局 · 2026 年粮食生产解读",
@@ -781,12 +828,12 @@ input::placeholder{color:#5d6c64}
         ],
         "details": [
           {
-            "label": "粮食供给",
-            "text": "年度玉米增产提供供给背景，短期现货更直接受基层售粮、运输和深加工企业到货影响。对照产区收购价和港口报价可判断供给压力是否向销区传导。"
+            "label": "变化原因",
+            "text": "年度产量决定供给背景，眼下收购端还受新粮集中上市、农户售粮、运费和企业库存影响。"
           },
           {
-            "label": "猪蛋价格跟踪",
-            "text": "期货反弹能否延续，要分别看生猪出栏与屠企采购、鸡蛋产区报价与节前走货。核对各市场现货时间和合约月份后，再判断期现是否形成同向变化。"
+            "label": "后市解读与验证",
+            "text": "若基层售粮和深加工到货增加，现货仍可能承压。若产区上量放缓且港口走货改善，注意价格支撑能否延续。本周看产区到车、企业收购和南北港库存。"
           }
         ],
         "fullTexts": [
@@ -809,7 +856,7 @@ input::placeholder{color:#5d6c64}
         "impact": "布伦特、WTI、成品油",
         "tags": [
           "原油",
-          "地缘政治"
+          "国际宏观大事"
         ],
         "summary": "若美国原油与成品油继续累库，弱势较易延续。若出口或装船量明显受扰、近月价差同步走强，重新评估供应风险。",
         "sources": [
@@ -825,6 +872,9 @@ input::placeholder{color:#5d6c64}
             "label": "美联社 · 亚丁湾油轮事件",
             "url": "https://apnews.com/article/mideast-december-11-2026-f03f37209ff8d72b30ebb10b2fc0210a"
           }
+        ],
+        "keywords": [
+          "地缘政治"
         ]
       },
       {
@@ -858,7 +908,7 @@ input::placeholder{color:#5d6c64}
         "impact": "黄金、白银",
         "tags": [
           "贵金属",
-          "美国宏观"
+          "国际宏观大事"
         ],
         "summary": "若美元和实际利率共同走高，金银仍承压。若两者回落，同时金银收复周五部分跌幅，再上调判断。",
         "sources": [
@@ -874,6 +924,9 @@ input::placeholder{color:#5d6c64}
             "label": "新华财经 · 国内商品收盘",
             "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
           }
+        ],
+        "keywords": [
+          "美国宏观"
         ]
       },
       {
@@ -885,7 +938,7 @@ input::placeholder{color:#5d6c64}
         "impact": "铜、铝及其他有色金属",
         "tags": [
           "有色金属",
-          "国内需求"
+          "国内政策"
         ],
         "summary": "若国内数据改善、现货升水走强且库存转降，上调判断。若库存继续增加，政策预期对现货的支撑仍有限。铝另看 LME 近月价差。",
         "sources": [
@@ -901,6 +954,9 @@ input::placeholder{color:#5d6c64}
             "label": "LME · 铝近月借贷规则公告",
             "url": "https://www.lme.com/-/media/files/news/notices/2026/12/general-updates-26-296-lme-aluminium--amendment-to-front-month-lending-rules.pdf#page=1"
           }
+        ],
+        "keywords": [
+          "国内需求"
         ]
       },
       {
@@ -911,7 +967,7 @@ input::placeholder{color:#5d6c64}
         "title": "碳酸锂 · 区间震荡，仓单与现货共同验证",
         "impact": "碳酸锂、近月与远月合约",
         "tags": [
-          "碳酸锂"
+          "新能源"
         ],
         "summary": "若现货成交改善、样本库存继续下降且仓单停止增长，价格更容易向上突破。若仓单继续增加、现货走弱，近月压力加大。",
         "sources": [
@@ -923,6 +979,9 @@ input::placeholder{color:#5d6c64}
             "label": "同花顺 · 12 月 10 日广期所仓单",
             "url": "https://news.10jqka.com.cn/20261210/c682754700.shtml"
           }
+        ],
+        "keywords": [
+          "碳酸锂"
         ]
       },
       {
@@ -985,8 +1044,9 @@ input::placeholder{color:#5d6c64}
         "title": "12 月 15 日 10:00｜中国 11 月经济数据",
         "impact": "国内工业品、铜铝",
         "tags": [
-          "国内需求",
-          "有色金属"
+          "国内政策",
+          "有色金属",
+          "黑色金属"
         ],
         "summary": "北京时间。关注工业生产、投资、房地产和社会消费品零售总额，重点看工业与地产是否同步改善。",
         "sources": [
@@ -994,17 +1054,20 @@ input::placeholder{color:#5d6c64}
             "label": "国家统计局 · 发布日程",
             "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/"
           }
+        ],
+        "keywords": [
+          "国内需求"
         ]
       },
       {
         "date": "2026-12-15",
         "type": "事件日历",
-        "category": "国际宏观",
+        "category": "国际宏观大事",
         "rating": 3,
         "title": "12 月 15–16 日 21:30｜美国 PPI 与零售销售",
         "impact": "美元、美债、贵金属",
         "tags": [
-          "美国宏观",
+          "国际宏观大事",
           "贵金属"
         ],
         "summary": "北京时间。15 日发布美国 11 月 PPI，16 日发布 11 月零售销售。两项都偏强时，留意利率预期是否继续上移。",
@@ -1017,6 +1080,9 @@ input::placeholder{color:#5d6c64}
             "label": "美国人口普查局 · 零售销售发布时间表",
             "url": "https://www.census.gov/retail/release_schedule.html"
           }
+        ],
+        "keywords": [
+          "美国宏观"
         ]
       },
       {
@@ -1044,12 +1110,12 @@ input::placeholder{color:#5d6c64}
       {
         "date": "2026-12-17",
         "type": "事件日历",
-        "category": "国际宏观",
+        "category": "国际宏观大事",
         "rating": 3,
         "title": "12 月 17–18 日｜英国、欧洲、日本央行决议",
         "impact": "主要货币汇率、利率、贵金属",
         "tags": [
-          "其他央行",
+          "国际宏观大事",
           "贵金属"
         ],
         "summary": "北京时间 17 日 20:00 英国央行、21:15 欧洲央行公布决议。18 日关注日本央行。观察政策措辞是否改变后续利率路径预期。",
@@ -1065,6 +1131,1435 @@ input::placeholder{color:#5d6c64}
           {
             "label": "日本央行 · 货币政策会议日程",
             "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+          }
+        ],
+        "keywords": [
+          "其他央行"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "黑色金属",
+        "rating": 3,
+        "type": "新闻复盘",
+        "title": "高炉复产带动铁水回升，港口铁矿石库存下降",
+        "impact": "铁矿石、焦炭、钢厂原料采购",
+        "tags": [
+          "黑色金属"
+        ],
+        "summary": "Mysteel 样本显示，当周 247 家钢厂日均铁水为 226.8 万吨，周增 1.62 万吨。同期 45 港进口矿库存为 1.669 亿吨，周减 106.06 万吨。",
+        "fullTexts": [
+          {
+            "label": "Mysteel 周报 · 新浪财经",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a02702j1a7"
+          },
+          {
+            "label": "港口库存周度报道 · 新浪财经",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctzrp4966613.shtml"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel 周报 · 新浪财经",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a02702j1a7"
+          },
+          {
+            "label": "港口库存周度报道 · 新浪财经",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctzrp4966613.shtml"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "高炉复产改善矿石与焦炭日耗，对近端原料价格有支撑。单周港口去库还会受卸货和到港节奏影响，钢厂利润若仍偏弱，原料补库可能只维持在刚需水平。"
+          },
+          {
+            "label": "后续验证",
+            "text": "本周并看铁水、到港、疏港和钢厂盈利。铁水连续回升且疏港改善，矿价支撑才更容易延续。"
+          }
+        ],
+        "keywords": [
+          "铁矿石",
+          "焦炭"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "黑色金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "螺纹表需回落、厂库转增，热卷产量反向回升",
+        "impact": "螺纹钢、热轧卷板、钢厂排产",
+        "tags": [
+          "黑色金属"
+        ],
+        "summary": "截至 12 月 10 日当周，Mysteel 数据显示螺纹表观需求由增转降，产量连续第二周减少，厂库由降转增，社会库存连续第九周下降。Mysteel 周报同时显示热卷产量周增 12.92 万吨。",
+        "fullTexts": [
+          {
+            "label": "新华财经 · 转引 Mysteel 螺纹库存与表需",
+            "url": "https://www.cnfin.com/dz-lb/detail/20261210/4507205_1.html"
+          },
+          {
+            "label": "Mysteel 周报 · 复产与热卷产量",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a02702j1a7"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新华财经 · 转引 Mysteel 螺纹库存与表需",
+            "url": "https://www.cnfin.com/dz-lb/detail/20261210/4507205_1.html"
+          },
+          {
+            "label": "Mysteel 周报 · 复产与热卷产量",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a02702j1a7"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "螺纹减产后厂库仍回升，显示钢厂出货承压。热卷一端供应增加，若汽车、制造业及出口订单承接偏弱，库存压力可能滞后显现。"
+          },
+          {
+            "label": "后续验证",
+            "text": "看螺纹厂库与社库是否同时累积，以及热卷产量增长后库存能否保持稳定。"
+          }
+        ],
+        "keywords": [
+          "钢材"
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "黑色金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "11 月钢材出口回升，累计出口仍同比下降",
+        "impact": "钢材、热卷、铁矿石",
+        "tags": [
+          "黑色金属"
+        ],
+        "summary": "海关数据显示，11 月中国钢材出口 1,072.2 万吨，环比增加约 8.8%，1–11 月累计同比下降 1.4%。11 月进口铁矿砂及精矿 10,980 万吨。",
+        "fullTexts": [
+          {
+            "label": "Mysteel · 转引海关总署进出口数据",
+            "url": "https://m.mysteel.com/a/26120810/52E727D7AD7E305A_abc.html"
+          },
+          {
+            "label": "上海有色网 · 成品钢出口解读",
+            "url": "https://news.smm.cn/news/IKFAJBK2SLVAUYVPHH5WW3AZI3UAJA4GBP2IM6Q"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel · 转引海关总署进出口数据",
+            "url": "https://m.mysteel.com/a/26120810/52E727D7AD7E305A_abc.html"
+          },
+          {
+            "label": "上海有色网 · 成品钢出口解读",
+            "url": "https://news.smm.cn/news/IKFAJBK2SLVAUYVPHH5WW3AZI3UAJA4GBP2IM6Q"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "出口回升可以分担一部分国内成材供应压力。若主要来自集中交货，支撑持续性取决于新接订单。月度矿石进口同时受船期、补库和炼钢需求影响。"
+          },
+          {
+            "label": "后续验证",
+            "text": "观察新增出口订单、国内外钢价差、下一期出口量和港口库存。"
+          }
+        ],
+        "keywords": [
+          "钢材",
+          "铁矿石"
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "category": "黑色金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "甘其毛都单日通关恢复千车，关注蒙煤增量能否成交",
+        "impact": "进口炼焦煤、焦化成本",
+        "tags": [
+          "黑色金属"
+        ],
+        "summary": "产联社披露，甘其毛都口岸单日通关恢复到 1,000 车以上。报道转引南华期货监测称，当周截至报道时日均约 986 车，较上一周增加逾两成。",
+        "fullTexts": [
+          {
+            "label": "产联社 · 口岸通关与焦企冬储",
+            "url": "https://www.chanlnews.com/detail/article/2130545822668259330.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "产联社 · 口岸通关与焦企冬储",
+            "url": "https://www.chanlnews.com/detail/article/2130545822668259330.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "通关恢复增加口岸可售货源，一般先影响进口煤报价。若增量集中于部分煤种，且焦企仍在补优质主焦煤，个别煤种的升水仍可能维持。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪一周平均通关量、口岸库存、主焦煤成交和焦企原料库存变化。"
+          }
+        ],
+        "keywords": [
+          "焦煤"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "黑色金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "独立焦企小幅减产，焦炭库存反增",
+        "impact": "焦炭、焦煤、钢厂利润",
+        "tags": [
+          "黑色金属"
+        ],
+        "summary": "Mysteel 数据显示，独立焦企样本产能利用率为 70.42%，焦炭日均产量为 60.42 万吨，周减 0.09 万吨。焦炭库存周增 1.15 万吨至 61.03 万吨，样本焦企炼焦煤库存也增加。",
+        "fullTexts": [
+          {
+            "label": "Mysteel 焦炭周度分析 · 新浪财经",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a02702j18q"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel 焦炭周度分析 · 新浪财经",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a02702j18q"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "产量微降而厂内焦炭累库，表明短期出货仍需观察。低钢厂利润可能限制焦炭提价，若铁水恢复兑现为钢厂补库，焦企库存才有机会下降。"
+          },
+          {
+            "label": "后续验证",
+            "text": "看下一周焦企焦炭库存、钢厂到货和可用天数，以及现货调价是否达成。"
+          }
+        ],
+        "keywords": [
+          "焦炭",
+          "焦煤"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "能化",
+        "rating": 3,
+        "type": "新闻复盘",
+        "title": "IEA 下调 2027 年全球石油供应预测",
+        "impact": "布伦特、WTI、原油近月价差",
+        "tags": [
+          "原油"
+        ],
+        "summary": "IEA 12 月月报将 2027 年全球石油供应预测较上期下调 130 万桶/日，至 1.069 亿桶/日。该预测仍比 2026 年均值高 560 万桶/日。",
+        "fullTexts": [
+          {
+            "label": "IEA · 12 月石油市场报告",
+            "url": "https://www.iea.org/reports/oil-market-report-december-2026?language=zh"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IEA · 12 月石油市场报告",
+            "url": "https://www.iea.org/reports/oil-market-report-december-2026?language=zh"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "供应预估下修可能先抬高近月风险溢价。中期供应较今年修复的假设仍然存在，持续上涨需要实货装船或商业库存提供证据。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪装船量、近月价差和美国原油、成品油是否持续累库。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "能化",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "轮胎开工环比回升，成品库存周转放慢",
+        "impact": "天然橡胶、全钢胎、半钢胎",
+        "tags": [
+          "橡胶"
+        ],
+        "summary": "12 月 4–10 日，隆众样本半钢胎及全钢胎企业产能利用率分别为 65.03% 和 58.33%，环比分别增加 0.54、0.43 个百分点，但同比均偏低。成品库存周转分别为 37.65 天和 26.95 天，周增 0.72 天和 0.59 天。",
+        "fullTexts": [
+          {
+            "label": "隆众轮胎周评 · 我的钢铁网",
+            "url": "https://nenghua.mysteel.com/a/26121018/5DCFA6F09FB5F2E5.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "隆众轮胎周评 · 我的钢铁网",
+            "url": "https://nenghua.mysteel.com/a/26121018/5DCFA6F09FB5F2E5.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "开工回升可以带动短期用胶，成品库存周转放慢可能限制企业追加采购。轮胎开工和成品走货同时改善时，胶价需求支撑更扎实。"
+          },
+          {
+            "label": "后续验证",
+            "text": "观察轮胎成品库存天数、青岛橡胶库存和全钢胎走货。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "category": "金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "中国官方黄金储备连续第 25 个月增加",
+        "impact": "黄金、中期官方需求",
+        "tags": [
+          "贵金属"
+        ],
+        "summary": "外汇局公布的 11 月末官方黄金储备为 7,894 万盎司，较 10 月末增加 64 万盎司，约 20 吨。",
+        "fullTexts": [
+          {
+            "label": "国家外汇管理局 · 官方储备资产原表",
+            "url": "https://www.safe.gov.cn/safe/file/file/20261207/71f73273dba2417b9a5006302505d1d1.pdf#page=1"
+          },
+          {
+            "label": "北京商报报道 · 东方财富",
+            "url": "https://finance.eastmoney.com/a/202612073948951181.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "国家外汇管理局 · 官方储备资产原表",
+            "url": "https://www.safe.gov.cn/safe/file/file/20261207/71f73273dba2417b9a5006302505d1d1.pdf#page=1"
+          },
+          {
+            "label": "北京商报报道 · 东方财富",
+            "url": "https://finance.eastmoney.com/a/202612073948951181.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "连续购金为黄金提供中期配置需求线索。周度行情仍对美元和实际利率更敏感，贵金属单日大跌与官方储备按月增加可以并存。"
+          },
+          {
+            "label": "后续验证",
+            "text": "按月跟踪官方储备数量，按周观察美元和美债实际利率。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "铜精矿现货加工费承压，明年长协基准仍待确定",
+        "impact": "铜矿、铜冶炼、精炼铜",
+        "tags": [
+          "有色金属"
+        ],
+        "summary": "12 月 10 日新华财经报道指出，2026 年铜精矿年度长协加工费基准为零，现货加工费为负。2027 年长协基准截至该报道发布时仍未落定。",
+        "fullTexts": [
+          {
+            "label": "新华财经报道转载 · 新浪财经",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a00102j01l"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新华财经报道转载 · 新浪财经",
+            "url": "https://cj.sina.com.cn/articles/view/2299163722/890a744a00102j01l"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "加工费偏低首先压缩冶炼收入。实际铜供应是否受影响，还取决于副产品收益、检修、原料替代和精炼铜产量。"
+          },
+          {
+            "label": "后续验证",
+            "text": "观察加工费谈判结果、冶炼检修、精炼铜产量及现货升水。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "新能源",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "新能源车销量增长，锂盐需求看排产和补库",
+        "impact": "碳酸锂、动力电池、正极材料",
+        "tags": [
+          "新能源"
+        ],
+        "summary": "中汽协 12 月公布数据，11 月新能源车销量达 205 万辆，同比增长 12.5%。同期汽车总销量为 309 万辆，同比下降 9.9%。",
+        "fullTexts": [
+          {
+            "label": "中汽协产销数据报道 · 东方财富",
+            "url": "https://finance.eastmoney.com/a/202612113953353070.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "中汽协产销数据报道 · 东方财富",
+            "url": "https://finance.eastmoney.com/a/202612113953353070.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "整车销量先影响电池订单，再传到正极材料排产和锂盐采购。若电池厂优先消化库存，整车数据改善对当周锂盐现货的拉动有限。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪动力电池与正极排产、锂盐成交和注册仓单变化。"
+          }
+        ],
+        "keywords": [
+          "碳酸锂"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "农产品",
+        "rating": 3,
+        "type": "新闻复盘",
+        "title": "南美大豆天气分化，USDA 暂维持产量预测",
+        "impact": "大豆、豆粕、进口压榨成本",
+        "tags": [
+          "油脂油料"
+        ],
+        "summary": "DTN 12 月 9 日报道，巴西南部偏湿，中部部分地区降雨仍逊于常年，阿根廷预期迎来降雨。USDA 12 月月报维持巴西和阿根廷大豆产量预测分别为 1.86 亿吨和 5,000 万吨。",
+        "fullTexts": [
+          {
+            "label": "DTN · 南美作物天气分析",
+            "url": "https://www.dtnpf.com/agriculture/web/ag/news/article/2026/12/09/south-american-weather-continues"
+          },
+          {
+            "label": "USDA · 12 月 WASDE",
+            "url": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates/2026-12-10"
+          }
+        ],
+        "sources": [
+          {
+            "label": "DTN · 南美作物天气分析",
+            "url": "https://www.dtnpf.com/agriculture/web/ag/news/article/2026/12/09/south-american-weather-continues"
+          },
+          {
+            "label": "USDA · 12 月 WASDE",
+            "url": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates/2026-12-10"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "若巴西中部在结荚和鼓粒阶段持续偏干，市场会更关注单产下修，豆粕可能获得天气溢价。若土壤墒情改善，行情更容易由出口和国内到港主导。"
+          },
+          {
+            "label": "后续验证",
+            "text": "核对巴西中部实际降雨、土壤湿度、作物进度和下一轮单产预估。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "农产品",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "母猪样本存栏下降，猪肉供给是否收缩仍待验证",
+        "impact": "生猪、猪肉、豆粕与饲料需求",
+        "tags": [
+          "农副产品",
+          "油脂油料"
+        ],
+        "summary": "新华财经转引上海钢联监测显示，11 月样本能繁母猪存栏环比下降 1.55%。报道同时提到，生产效率、出栏体重和冻品库存影响供应减量。",
+        "fullTexts": [
+          {
+            "label": "新华财经 · 生猪周期调查",
+            "url": "https://www.cnfin.com/dz-lb/detail/20261211/4507859_1.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新华财经 · 生猪周期调查",
+            "url": "https://www.cnfin.com/dz-lb/detail/20261211/4507859_1.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "母猪存栏变化更适合跟踪中期出栏。短期出栏体重偏高或冻品集中投放都可能抵消减量，现货价格能否转强仍看实际肉量和终端承接。"
+          },
+          {
+            "label": "后续验证",
+            "text": "并看新生仔猪、出栏量和均重、冻品库存与屠宰采购。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "农产品",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "广西开榨家数同比偏少，11 月新糖产量同比增加",
+        "impact": "白糖、制糖企业、新糖现货",
+        "tags": [
+          "农副产品"
+        ],
+        "summary": "沐甜不完全统计显示，截至 12 月 11 日广西有 57 家糖厂开榨，同比少 9 家。中国糖业协会数据显示，截至 11 月底广西累计产新糖 23.09 万吨，同比多 9.70 万吨。",
+        "fullTexts": [
+          {
+            "label": "沐甜科技 · 广西开榨进度",
+            "url": "https://msweet.com.cn/eportal/ui?articleKey=3229435&columnId=2590629&pageId=2590581"
+          },
+          {
+            "label": "Mysteel · 转引中国糖业协会产糖数据",
+            "url": "https://ncp.mysteel.com/a/26120714/0D0E449B5DB7D4E3.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "沐甜科技 · 广西开榨进度",
+            "url": "https://msweet.com.cn/eportal/ui?articleKey=3229435&columnId=2590629&pageId=2590581"
+          },
+          {
+            "label": "Mysteel · 转引中国糖业协会产糖数据",
+            "url": "https://ncp.mysteel.com/a/26120714/0D0E449B5DB7D4E3.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "糖厂家数与实际产糖量反映不同环节。判断供给压力要看入榨量、产糖率和销售速度。若新糖集中上市而成交偏弱，白糖现货更容易承压。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪新增入榨产能、产销率和集团新糖成交。"
+          }
+        ],
+        "keywords": [
+          "白糖"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "国际宏观大事",
+        "rating": 3,
+        "type": "新闻复盘",
+        "title": "中方公布 G20 赴美行程，延长贸易安排仍待确认",
+        "impact": "大豆、汇率、关税敏感商品",
+        "tags": [
+          "国际宏观大事",
+          "油脂油料"
+        ],
+        "summary": "外交部 12 月 11 日宣布，习近平将于 12 月 13–16 日赴迈阿密出席 G20 峰会。美方此前公开称将延长有关贸易安排，中方记者会尚未确认具体延期条款。",
+        "fullTexts": [
+          {
+            "label": "外交部 · 出访公告",
+            "url": "https://www.mfa.gov.cn/wjdt_674879/wsrc_674883/202612/t20261211_12077749.shtml"
+          },
+          {
+            "label": "外交部 · 例行记者会",
+            "url": "https://www.mfa.gov.cn/fyrbt_673021/202612/t20261211_12077954.shtml"
+          },
+          {
+            "label": "美联社 · 美方表态",
+            "url": "https://apnews.com/article/c394aae6a241168badf116362542fccc"
+          }
+        ],
+        "sources": [
+          {
+            "label": "外交部 · 出访公告",
+            "url": "https://www.mfa.gov.cn/wjdt_674879/wsrc_674883/202612/t20261211_12077749.shtml"
+          },
+          {
+            "label": "外交部 · 例行记者会",
+            "url": "https://www.mfa.gov.cn/fyrbt_673021/202612/t20261211_12077954.shtml"
+          },
+          {
+            "label": "美联社 · 美方表态",
+            "url": "https://apnews.com/article/c394aae6a241168badf116362542fccc"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "磋商窗口可能短期影响贸易敏感品种，但大豆采购、关税和交付只有在文件或执行数据中才能落实到供需。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪双方正式通报、产品范围、执行日期及 USDA 销售和装船数据。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "国际宏观大事",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "美国三季度生产率上修，但制造业单位用工成本上升",
+        "impact": "美元、美债、贵金属",
+        "tags": [
+          "国际宏观大事",
+          "贵金属"
+        ],
+        "summary": "美国劳工统计局公布三季度修订值，非农商业劳动生产率折年增 4.9%，初值为 3.6%。非农商业单位劳动成本折年降 2.0%，制造业单位用工成本则增 4.1%。",
+        "fullTexts": [
+          {
+            "label": "美国劳工统计局 · 生产率与成本全文",
+            "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm"
+          }
+        ],
+        "sources": [
+          {
+            "label": "美国劳工统计局 · 生产率与成本全文",
+            "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "整体生产率提高可以缓解单位成本，但制造业成本尚有压力。对利率定价，更值得看其能否传导到核心物价和企业价格。"
+          },
+          {
+            "label": "后续验证",
+            "text": "对照下一期 PPI、核心服务价格和短端美债收益率。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "国际宏观大事",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "德国工业产出环比下降，汽车制造是主要拖累",
+        "impact": "欧洲工业需求、铜铝、轮胎",
+        "tags": [
+          "国际宏观大事",
+          "有色金属",
+          "橡胶"
+        ],
+        "summary": "德国联邦统计局 12 月 8 日初步数据显示，10 月工业产出经季节与日历调整后环比下降 2.8%。官方解读将较大拖累指向汽车制造。",
+        "fullTexts": [
+          {
+            "label": "德国联邦统计局 · 工业生产原文",
+            "url": "https://www.destatis.de/EN/Press/2026/12/PE26_426_421"
+          }
+        ],
+        "sources": [
+          {
+            "label": "德国联邦统计局 · 工业生产原文",
+            "url": "https://www.destatis.de/EN/Press/2026/12/PE26_426_421"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "欧洲汽车产量走弱先影响金属零部件与配套胎采购。对全球原料价格的持续影响取决于订单是否连续走弱，以及其他地区需求能否填补。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪德国汽车工业新订单、产量和欧洲汽车注册。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "国际宏观大事",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "美国众议院通过联网汽车限制法案，后续审议待跟踪",
+        "impact": "汽车出口、配套轮胎、电池材料",
+        "tags": [
+          "国际宏观大事",
+          "新能源",
+          "橡胶"
+        ],
+        "summary": "据《时代》周刊报道，美国众议院通过《2026 年联网汽车安全法案》，拟限制特定中国关联汽车在美国销售。当前节点为众议院通过。",
+        "fullTexts": [
+          {
+            "label": "TIME · 美国众议院法案报道",
+            "url": "https://time.com/article/2026/12/10/us-house-china-chinese-electric-vehicle-cars-manufacturing-trade/"
+          }
+        ],
+        "sources": [
+          {
+            "label": "TIME · 美国众议院法案报道",
+            "url": "https://time.com/article/2026/12/10/us-house-china-chinese-electric-vehicle-cars-manufacturing-trade/"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "若后续成法，影响取决于适用车辆、所有权规则、生效时间与现有市场敞口。短线更可能先反映在车企出口和海外布局预期。"
+          },
+          {
+            "label": "后续验证",
+            "text": "核对参议院进度、最终法案，以及车企报表中的地区销量和产能调整。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "国内政策",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "国常会部署政策靠前实施，部门工作清单进入观察期",
+        "impact": "国内工业品、铜铝、钢材",
+        "tags": [
+          "国内政策",
+          "黑色金属",
+          "有色金属"
+        ],
+        "summary": "12 月 11 日国务院常务会议部署落实中央经济工作会议，明确各部门把要求转成具体工作清单，已明确的举措抓紧推进，并做好跨年度衔接。",
+        "fullTexts": [
+          {
+            "label": "澎湃新闻 · 国常会通稿全文",
+            "url": "https://m.thepaper.cn/newsDetail_forward_34677479"
+          }
+        ],
+        "sources": [
+          {
+            "label": "澎湃新闻 · 国常会通稿全文",
+            "url": "https://m.thepaper.cn/newsDetail_forward_34677479"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "这条新闻的看点是执行节奏。若项目资金、招标和开工前移，原料需求可能更早体现，力度仍取决于资金实际到位。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪部委工作清单、项目批复、各地招标与钢材现货成交。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "国内政策",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "11 月出口增长较快，工业链需求要看分项结构",
+        "impact": "国内外需、钢材、有色和汽车产业链",
+        "tags": [
+          "国内政策",
+          "黑色金属",
+          "有色金属"
+        ],
+        "summary": "据美联社转引中国海关数据，11 月以美元计出口同比增长 30.2%，前 11 个月贸易顺差约 1.16 万亿美元。",
+        "fullTexts": [
+          {
+            "label": "美联社 · 转引中国海关贸易数据",
+            "url": "https://apnews.com/article/a857088a5a5533e859197b230ee71812"
+          }
+        ],
+        "sources": [
+          {
+            "label": "美联社 · 转引中国海关贸易数据",
+            "url": "https://apnews.com/article/a857088a5a5533e859197b230ee71812"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "出口金额可以受出货量、单位价格和基数共同推动。对原料更有解释力的是汽车、钢材、铝材等实物量，以及这些增长能否跨月维持。"
+          },
+          {
+            "label": "后续验证",
+            "text": "对照分品类出口量、海外订单和出口企业新排产，检查金额增长是否对应原料新增消耗。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "国内政策",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "江西明确多用户绿电直连，限定自用与上网比例",
+        "impact": "风光设备、电缆铜铝、园区用电",
+        "tags": [
+          "国内政策",
+          "新能源",
+          "有色金属"
+        ],
+        "summary": "江西发布多用户绿电直连通知，自 2027 年 1 月 7 日起施行。文件规定年自发自用量占可用发电量比例至少 60%，并网型项目上网量占比上限 20%。",
+        "fullTexts": [
+          {
+            "label": "Mysteel 刊载 · 江西两部门通知全文",
+            "url": "https://news.mysteel.com/a/26121114/287928C562E26780.html"
+          },
+          {
+            "label": "新浪财经 · 生效日期与适用范围",
+            "url": "https://finance.sina.com.cn/roll/2026-12-11/doc-inkcufxh5890480.shtml"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel 刊载 · 江西两部门通知全文",
+            "url": "https://news.mysteel.com/a/26121114/287928C562E26780.html"
+          },
+          {
+            "label": "新浪财经 · 生效日期与适用范围",
+            "url": "https://finance.sina.com.cn/roll/2026-12-11/doc-inkcufxh5890480.shtml"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "规则为工业园区和算力等负荷就近匹配新能源提供执行条件。材料需求将由实际项目容量、接线工程和招标规模决定。"
+          },
+          {
+            "label": "后续验证",
+            "text": "看地方受理项目、并网接入批复与设备电缆招标。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "能化",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "中国原油进口环比回升约两成，留意炼厂消耗和入库",
+        "impact": "原油、国内炼厂、成品油",
+        "tags": [
+          "原油"
+        ],
+        "summary": "海关数据显示，11 月中国进口原油 5,030.6 万吨，10 月为 4,193.8 万吨，按月度总量计算增加约 20.0%。",
+        "fullTexts": [
+          {
+            "label": "东方财富 · 转引海关原油进口数据",
+            "url": "https://finance.eastmoney.com/a/202612083949868119.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "东方财富 · 转引海关原油进口数据",
+            "url": "https://finance.eastmoney.com/a/202612083949868119.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "通关量增加可来自此前采购、船期回补、炼厂加工或原料建库。如果开工与成品油出库未同步提升，较多进口更可能转成库存。"
+          },
+          {
+            "label": "后续验证",
+            "text": "对照国内炼厂开工、商业原油库存、汽柴油出库及随后到港节奏。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "能化",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "EIA 观察到中东替代运输线路帮助补充全球油库",
+        "impact": "原油、航运、全球库存",
+        "tags": [
+          "原油",
+          "国际宏观大事"
+        ],
+        "summary": "EIA 12 月短期能源展望指出，中东部分供应仍停摆，但部分原油通过替代线路进入国际市场。EIA 估计全球油库存正在增加，并将延续累库的前提与物流、产量恢复挂钩。",
+        "fullTexts": [
+          {
+            "label": "EIA · 12 月短期能源展望公告",
+            "url": "https://www.eia.gov/pressroom/releases/press595.php"
+          }
+        ],
+        "sources": [
+          {
+            "label": "EIA · 12 月短期能源展望公告",
+            "url": "https://www.eia.gov/pressroom/releases/press595.php"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "市场可同时面临局部运输风险与总体累库压力。只要实际外运维持，各地停产或遇袭消息未必能持续推高全球油价。"
+          },
+          {
+            "label": "后续验证",
+            "text": "看中东实际装船、各航线通过量、全球可见库存及布伦特近月价差。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "能化",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "11 月橡胶进口环比回升，同比仍少近四分之一",
+        "impact": "天然橡胶、合成橡胶、轮胎原料",
+        "tags": [
+          "橡胶"
+        ],
+        "summary": "海关数据显示，11 月中国进口天然及合成橡胶（含胶乳）合计 59.3 万吨，环比增加约 7.2%，同比减少约 24.9%。",
+        "fullTexts": [
+          {
+            "label": "QinRex · 海关橡胶进口统计",
+            "url": "https://www.qinrex.cn/news/show-48462.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "QinRex · 海关橡胶进口统计",
+            "url": "https://www.qinrex.cn/news/show-48462.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "环比回升有利于补充到港货源，同比下降说明规模仍低于去年。这个总口径包含合成橡胶和胶乳，判断沪胶交割货源还要拆开看天然胶和主要税目。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪天然胶分项进口、青岛保税及一般贸易入库、20 号胶库存。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "全球实物黄金 ETF 转为净流出，结束连续四个月净流入",
+        "impact": "黄金、机构配置需求",
+        "tags": [
+          "贵金属"
+        ],
+        "summary": "世界黄金协会统计，11 月全球实物支持型黄金 ETF 净流出 16 亿美元，持仓减少 21 吨至 4,254 吨，北美流出规模最大。",
+        "fullTexts": [
+          {
+            "label": "世界黄金协会 · 黄金 ETF 月度报告",
+            "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12"
+          }
+        ],
+        "sources": [
+          {
+            "label": "世界黄金协会 · 黄金 ETF 月度报告",
+            "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "官方购金与基金申赎对应不同买家。持续 ETF 流出会削弱边际投资需求，若与实际利率上升相伴，金价更容易承压。"
+          },
+          {
+            "label": "后续验证",
+            "text": "分别跟踪 ETF 持仓吨数与资金流、北美份额变化和美国实际利率。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "11 月样本电解铜产量下降，铜精矿累计进口偏弱",
+        "impact": "精炼铜、铜精矿、冶炼",
+        "tags": [
+          "有色金属"
+        ],
+        "summary": "Mysteel 调研国内 60 家企业，11 月电解铜产量 105.06 万吨，环比降 3.63%、同比降 7.88%。海关数据显示，前 11 个月铜矿砂及精矿进口同比降 4.4%。",
+        "fullTexts": [
+          {
+            "label": "同花顺刊载 · Mysteel 电解铜产量调研",
+            "url": "https://m.10jqka.com.cn/20261208/c682629198.shtml"
+          },
+          {
+            "label": "上海有色网 · 转引海关铜矿进口",
+            "url": "https://news.smm.cn/news/66LCCWP7IEGMSNC7GUJ4LYGH6GXKVIB4BHZAECY"
+          }
+        ],
+        "sources": [
+          {
+            "label": "同花顺刊载 · Mysteel 电解铜产量调研",
+            "url": "https://m.10jqka.com.cn/20261208/c682629198.shtml"
+          },
+          {
+            "label": "上海有色网 · 转引海关铜矿进口",
+            "url": "https://news.smm.cn/news/66LCCWP7IEGMSNC7GUJ4LYGH6GXKVIB4BHZAECY"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "产量下降让国内现货对进口铜与库存缓冲更敏感，矿石累计进口为偏紧背景。当前周度铜库存上升，短期仍需观察可用供应与采购能否匹配。"
+          },
+          {
+            "label": "后续验证",
+            "text": "对照检修后复产、精炼铜净进口、社会库存和下游升贴水。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "category": "金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "1–11 月铝材出口累计同比增长，关注加工订单延续",
+        "impact": "电解铝、铝加工、海外需求",
+        "tags": [
+          "有色金属"
+        ],
+        "summary": "海关数据显示，11 月未锻轧铝及铝材出口 60.92 万吨。1–11 月累计为 652.37 万吨，同比增长 16.7%。",
+        "fullTexts": [
+          {
+            "label": "上海有色网 · 转引海关铝材出口",
+            "url": "https://news.smm.cn/news/66LCCWP7IEGMSNC7GUJ4LYGH6GXKVIB4BHZAECY"
+          }
+        ],
+        "sources": [
+          {
+            "label": "上海有色网 · 转引海关铝材出口",
+            "url": "https://news.smm.cn/news/66LCCWP7IEGMSNC7GUJ4LYGH6GXKVIB4BHZAECY"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "外销增长可以吸收部分加工产出，但上周上期所铝库存回升，国内可交割货源仍有积累。要判断出口能否支撑铝价，还需看产品结构和持续性。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪铝板带箔出口订单、加工企业开工与国内社会库存。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "金属",
+        "rating": 3,
+        "type": "新闻复盘",
+        "title": "格林美印尼镍项目计划雨季检修，短期调低出产",
+        "impact": "镍钴中间品、硫酸镍、电池材料",
+        "tags": [
+          "有色金属",
+          "新能源"
+        ],
+        "summary": "格林美公告，自 12 月 15 日起拟检修印尼项目渣库及相关系统，预计周期 25 天，检修期影响该项目约 70% 产量，设计产能无变化。",
+        "fullTexts": [
+          {
+            "label": "格林美公司公告 · 新浪财经",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80135888&gather=1&id=12756960"
+          }
+        ],
+        "sources": [
+          {
+            "label": "格林美公司公告 · 新浪财经",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80135888&gather=1&id=12756960"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "扰动首先体现在镍钴中间品 MHP，可通过硫酸镍原料氛围传导。项目短期减量对所有镍品种的影响取决于现货库存、其他供应和替代渠道。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪检修与复产公告、MHP 报价系数、硫酸镍原料库存和其他湿法项目出货。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "category": "新能源",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "多晶硅部分检修推迟，12 月供给收缩力度待验证",
+        "impact": "多晶硅、硅片、光伏材料",
+        "tags": [
+          "新能源"
+        ],
+        "summary": "光大期货 12 月 9 日跟踪显示，11 月多晶硅减产已落地，12 月有 1 家企业计划复产，另有 3 家推迟或取消原定检修。",
+        "fullTexts": [
+          {
+            "label": "光大期货 · 工业硅与多晶硅日报",
+            "url": "https://x.qhkch.com/reports/reportId?id=229364&reportId=report84950889-6e2c-5738-a062-8d15b87285b2"
+          }
+        ],
+        "sources": [
+          {
+            "label": "光大期货 · 工业硅与多晶硅日报",
+            "url": "https://x.qhkch.com/reports/reportId?id=229364&reportId=report84950889-6e2c-5738-a062-8d15b87285b2"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "若复产比硅片补库更快，硅料供需缺口有被填补的可能。工厂实际出货、库存和下游排产比复产计划更能验证影响。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪硅料复产兑现、硅片开工和硅料厂库存。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "新能源",
+        "rating": 1,
+        "type": "新闻复盘",
+        "title": "广期所公布碳酸锂与多晶硅 2712 合约交易参数",
+        "impact": "LC2712、PS2712、套保移仓",
+        "tags": [
+          "新能源"
+        ],
+        "summary": "广期所 12 月 10 日发布 LC2712 与 PS2712 合约手续费、最小开平仓数量和单日开仓限额等安排。其中 LC2712 最小开仓指令为 2 手，PS2712 为 5 手。",
+        "fullTexts": [
+          {
+            "label": "新华财经 · 刊载广期所公告",
+            "url": "https://www.cnfin.com/dz-lb/detail/20261210/4507296_1.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新华财经 · 刊载广期所公告",
+            "url": "https://www.cnfin.com/dz-lb/detail/20261210/4507296_1.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "这条规则主要改变指定远月合约建仓和移仓的摩擦，可影响活跃度与买卖价差。对材料现货仍应从订单、库存和交割量判断。"
+          },
+          {
+            "label": "后续验证",
+            "text": "观察两个合约的持仓、成交及与相邻月份的价差。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "新能源",
+        "rating": 1,
+        "type": "新闻复盘",
+        "title": "媒体称雅保评估出售在华锂精炼资产，尚待公司确认",
+        "impact": "锂盐精炼、区域供应格局",
+        "tags": [
+          "新能源"
+        ],
+        "summary": "12 月 11 日据媒体援引知情人士报道，雅保在评估出售中国四座锂精炼厂的可能。其中一座正停产维护，报道未披露明确买方或交割时间。",
+        "fullTexts": [
+          {
+            "label": "Mysteel · 雅保资产出售意向报道",
+            "url": "https://xny.mysteel.com/a/26121116/A1A2D7754A69726F.html"
+          },
+          {
+            "label": "Investing.com · 转引彭博社报道",
+            "url": "https://cn.investing.com/news/stock-market-news/article-3710242"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel · 雅保资产出售意向报道",
+            "url": "https://xny.mysteel.com/a/26121116/A1A2D7754A69726F.html"
+          },
+          {
+            "label": "Investing.com · 转引彭博社报道",
+            "url": "https://cn.investing.com/news/stock-market-news/article-3710242"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "资产出售若成行，供给影响取决于交易后开工安排以及原料供应协议。现阶段可视为行业产能整合线索。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪正式公告、交易进度、现有工厂开工及停产装置复产安排。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "category": "黑色金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "废钢加工环节库存增加，短流程消耗偏弱",
+        "impact": "废钢、电炉钢、钢厂炉料成本",
+        "tags": [
+          "黑色金属"
+        ],
+        "summary": "Mysteel 12 月 7 日发布的调查显示，截至 12 月 4 日，584 家加工准入企业样本社会库存合计 97.46 万吨，周增 0.97 万吨，增幅 1.01%，剔除了钢厂废钢公司。",
+        "fullTexts": [
+          {
+            "label": "Mysteel · 废钢库存与短流程需求解读",
+            "url": "https://feigang.mysteel.com/a/26120715/85D2FCCFD23CE3C8.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel · 废钢库存与短流程需求解读",
+            "url": "https://feigang.mysteel.com/a/26120715/85D2FCCFD23CE3C8.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "调研指出基地发货放缓，部分电炉又季节性减产或检修。前者减轻供应压力，后者减弱消费，库存净变动幅度有限。"
+          },
+          {
+            "label": "后续验证",
+            "text": "观察独立电炉产能利用率、样本钢厂废钢日耗与到货差。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "黑色金属",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "印尼对华特定热轧钢卷反倾销复审建议延续措施",
+        "impact": "热轧钢卷、出口订单与国内流向",
+        "tags": [
+          "黑色金属",
+          "国际宏观大事"
+        ],
+        "summary": "上周发布的商务部贸易救济调查局消息显示，印尼反倾销委员会 11 月 24 日作出日落复审终裁，建议财政部对原产中国的特定合金热轧钢卷延续 4.2%–50.2% 的反倾销税五年。",
+        "fullTexts": [
+          {
+            "label": "Mysteel 刊载 · 商务部贸易救济调查局消息",
+            "url": "https://export.mysteel.com/a/26121016/D1758F49BD993343.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel 刊载 · 商务部贸易救济调查局消息",
+            "url": "https://export.mysteel.com/a/26121016/D1758F49BD993343.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "覆盖范围是特定产品。若建议被实施且新签订单转弱，品种的出口报价或国内流向才会受影响，需结合出口商税率与替代目的地观察。"
+          },
+          {
+            "label": "后续验证",
+            "text": "看印尼财政部门后续决定、涉案规格的出口量和目的地变化。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "category": "农产品",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "美国大豆周度出口净销售增至 226.9 万吨",
+        "impact": "美豆、进口升贴水、豆粕",
+        "tags": [
+          "油脂油料"
+        ],
+        "summary": "USDA 截至 12 月 3 日当周统计，2026/27 市场年度美国大豆净销售 226.89 万吨，较上周增约 59%，行业报道将增量主要归因于中国采购。",
+        "fullTexts": [
+          {
+            "label": "USDA FAS · 12 月 10 日出口销售报告",
+            "url": "https://fas-prod.azureedge.us/report-release-announcement/weekly-export-sales-316"
+          },
+          {
+            "label": "Feed & Grain · 采购与销售数据",
+            "url": "https://www.feedandgrain.com/grain-supply-chain/grain-trade-export/news/16581050/china-drives-us-soybean-export-sales-to-227-million-metric-tons"
+          }
+        ],
+        "sources": [
+          {
+            "label": "USDA FAS · 12 月 10 日出口销售报告",
+            "url": "https://fas-prod.azureedge.us/report-release-announcement/weekly-export-sales-316"
+          },
+          {
+            "label": "Feed & Grain · 采购与销售数据",
+            "url": "https://www.feedandgrain.com/grain-supply-chain/grain-trade-export/news/16581050/china-drives-us-soybean-export-sales-to-227-million-metric-tons"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "订单可以先支撑美国出口升贴水，国内豆粕供给仍要看采购实际装船、到港和压榨。贸易预期和当周现货可能在不同时间变化。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪 USDA 已装船、未执行合同与国内周度到港及压榨量。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "农产品",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "马棕油 12 月上旬样本减产，船运出口估计回升",
+        "impact": "棕榈油、替代油脂",
+        "tags": [
+          "油脂油料"
+        ],
+        "summary": "SPPOMA 估计，12 月 1–10 日样本产量较 11 月同期下降 8.2%。船运机构 AmSpec 估计同期出口较前月同期增加 7.36%。",
+        "fullTexts": [
+          {
+            "label": "中信期货转引财联社 · SPPOMA 样本产量",
+            "url": "https://www.citicf.com/e-futures/content/000508/827463"
+          },
+          {
+            "label": "隆众资讯 · AmSpec 出口快讯",
+            "url": "https://ncp.oilchem.net/5979/46977/"
+          }
+        ],
+        "sources": [
+          {
+            "label": "中信期货转引财联社 · SPPOMA 样本产量",
+            "url": "https://www.citicf.com/e-futures/content/000508/827463"
+          },
+          {
+            "label": "隆众资讯 · AmSpec 出口快讯",
+            "url": "https://ncp.oilchem.net/5979/46977/"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "两项高频数据都指向库存压力可能缓解，覆盖范围和统计口径各异。11 月月末高库存仍在，趋势能否扭转要等更完整的月报。"
+          },
+          {
+            "label": "后续验证",
+            "text": "核对 1–15 日、1–20 日出口，跟踪后续样本产量和 MPOB 月末库存。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "农产品",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "USDA 下修全球和美国棉花产量，库存预测下调",
+        "impact": "外棉、郑棉、纺织原料",
+        "tags": [
+          "农副产品"
+        ],
+        "summary": "USDA 12 月报告将全球 2026/27 年度棉花产量下修近 160 万包，美棉估产从 1,318 万包下调至 1,265 万包，美棉期末库存下修 70 万包至 300 万包。",
+        "fullTexts": [
+          {
+            "label": "USDA · 12 月 WASDE",
+            "url": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates/2026-12-10"
+          },
+          {
+            "label": "Mysteel · 全球棉花平衡表解读",
+            "url": "https://ncp.mysteel.com/a/26121108/27A591D25219C24F.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "USDA · 12 月 WASDE",
+            "url": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates/2026-12-10"
+          },
+          {
+            "label": "Mysteel · 全球棉花平衡表解读",
+            "url": "https://ncp.mysteel.com/a/26121108/27A591D25219C24F.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "减产改变了外棉平衡表，可能支撑外盘与进口成本。国内传导受纺企订单、用棉结构、可交割库存和进口采购节奏影响。"
+          },
+          {
+            "label": "后续验证",
+            "text": "关注美棉装运、内外棉价差、国内纺企开工和原料库存。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "农产品",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "苹果冷库去库提速，库存总量仍需要消化",
+        "impact": "苹果、产区现货、节前备货",
+        "tags": [
+          "农副产品"
+        ],
+        "summary": "据金十转引 Mysteel，截至 12 月 9 日，全国主产区苹果冷库库存 975.35 万吨，周减 4.94 万吨。前一期周降 3.19 万吨。",
+        "fullTexts": [
+          {
+            "label": "金十数据 · 转引 Mysteel 苹果库存",
+            "url": "https://xnews.jin10.com/details/237353"
+          },
+          {
+            "label": "东亚期货 · 前期冷库库存",
+            "url": "https://www.eafutures.com/storage/file/20261209/7e4efd7d2ed8028abe513468d7427779.pdf#page=3"
+          }
+        ],
+        "sources": [
+          {
+            "label": "金十数据 · 转引 Mysteel 苹果库存",
+            "url": "https://xnews.jin10.com/details/237353"
+          },
+          {
+            "label": "东亚期货 · 前期冷库库存",
+            "url": "https://www.eafutures.com/storage/file/20261209/7e4efd7d2ed8028abe513468d7427779.pdf#page=3"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "去库加快给节前采购提供了边际信号，但周度出库仍仅占存量很小一部分。产区成交与销区走货同时改善，才更能支撑现货。"
+          },
+          {
+            "label": "后续验证",
+            "text": "跟踪下一期冷库出库、主要销区到货和不同等级货源成交。"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "category": "农产品",
+        "rating": 2,
+        "type": "新闻复盘",
+        "title": "鸡蛋流通库存高于周初，下游采购仍偏谨慎",
+        "impact": "鸡蛋、养殖利润及饲料需求",
+        "tags": [
+          "农副产品"
+        ],
+        "summary": "Mysteel 调研显示，12 月 8 日样本生产和流通环节库存分别为 1.00 天、1.55 天。12 月 11 日这两项为 1.02 天和 1.76 天。同期行业观察提到新开产增加，下游以按需采购为主。",
+        "fullTexts": [
+          {
+            "label": "Mysteel · 12 月 11 日鸡蛋日报",
+            "url": "https://ncp.mysteel.com/a/26121116/E97789740CFA9BB3.html"
+          },
+          {
+            "label": "Mysteel · 12 月 8–10 日库存数据",
+            "url": "https://www.mysteel.com/hot/507059.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mysteel · 12 月 11 日鸡蛋日报",
+            "url": "https://ncp.mysteel.com/a/26121116/E97789740CFA9BB3.html"
+          },
+          {
+            "label": "Mysteel · 12 月 8–10 日库存数据",
+            "url": "https://www.mysteel.com/hot/507059.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "后市解读",
+            "text": "库存累积更集中在流通环节，符合终端走货尚偏慢的表现。若节前备货提速，流通库存在销区改善后应先出现下降。"
+          },
+          {
+            "label": "后续验证",
+            "text": "关注产区老鸡淘汰和新开产、流通库存、销区到车与成交。"
           }
         ]
       }
@@ -1083,14 +2578,13 @@ const issues = JSON.parse(byId("brief-data").textContent).sort((a, b) => b.id.lo
 const issueById = new Map(issues.map(issue => [issue.id, issue]));
 const latestIssue = issues[0];
 const years = [...new Set(issues.map(issue => issue.id.slice(0, 4)))];
-const categories = ["全部板块", "国际宏观", "国内政策", "能化", "金属", "新能源", "农产品"];
-const preferredTags = ["美国宏观", "地缘政治", "其他央行", "国内需求", "原油", "橡胶", "贵金属", "有色金属", "碳酸锂", "油脂油料", "农副产品"];
+const preferredTags = ["国际宏观大事", "国内政策", "原油", "橡胶", "贵金属", "有色金属", "黑色金属", "新能源", "油脂油料", "农副产品"];
 const entries = issues.flatMap(issue => issue.entries.map(entry => ({...entry, issueId:issue.id})));
 const usedTags = new Set(entries.flatMap(entry => entry.tags));
 const tags = [...new Set([...preferredTags.filter(tag => usedTags.has(tag)), ...usedTags])];
 const types = ["全部", "新闻复盘", "行情展望", "事件日历"];
 const ratingLabels = {3:"重点", 2:"关注", 1:"常规"};
-const freshFilters = () => ({category:categories[0], type:types[0], rating:0, tags:new Set()});
+const freshFilters = () => ({type:types[0], rating:0, tags:new Set()});
 let filters = freshFilters();
 let currentIssue = latestIssue;
 const query = byId("query");
@@ -1132,13 +2626,6 @@ function addFilter(group, className, label, selected, change) {
   return button;
 }
 
-const categoryCounts = new Map();
-for (const category of categories) {
-  const button = addFilter("categories", "category", undefined, () => filters.category === category, () => { filters.category = category; });
-  const count = create("span");
-  button.append(create("span", "", category), count);
-  categoryCounts.set(category, count);
-}
 for (const type of types) {
   addFilter("types", "chip", type, () => filters.type === type, () => { filters.type = type; });
 }
@@ -1148,7 +2635,10 @@ for (const tag of tags) {
 for (const rating of [0, 3, 2, 1]) {
   const label = rating ? stars(rating) : "全部";
   const button = addFilter("ratings", "chip", label, () => filters.rating === rating, () => { filters.rating = rating; });
-  if (rating) button.setAttribute("aria-label", rating + " 星，" + ratingLabels[rating]);
+  if (rating) {
+    button.setAttribute("aria-label", rating + " 星，" + ratingLabels[rating]);
+    button.title = ratingLabels[rating];
+  }
 }
 
 function toggleTag(tag) {
@@ -1217,7 +2707,7 @@ function renderEntry(entry) {
   card.append(summary, body);
 
   const haystack = [entry.issueId, labelIssue(entry.issueId), entry.title, entry.impact, entry.category, entry.type, entry.summary, ...details.flatMap(section => [section.label, section.text]),
-    ...fullTexts.map(citation => citation.label), ...entry.sources.map(source => source.label), ...entry.tags].join(" ").normalize("NFKC").toLowerCase();
+    ...fullTexts.map(citation => citation.label), ...entry.sources.map(source => source.label), ...entry.tags, ...(entry.keywords || [])].join(" ").normalize("NFKC").toLowerCase();
   return {card, entry, haystack, issueLabel};
 }
 
@@ -1227,18 +2717,13 @@ renderedEntries.forEach(({card}) => results.append(card));
 function update() {
   const terms = query.value.normalize("NFKC").trim().toLowerCase().split(/\s+/).filter(Boolean);
   const allIssues = scope.value === "archive";
-  const categoryTotals = new Map();
   let inScope = 0;
   let visible = 0;
   for (const {card, entry, haystack, issueLabel} of renderedEntries) {
     const included = allIssues || entry.issueId === currentIssue.id;
-    if (included) {
-      inScope++;
-      categoryTotals.set(entry.category, (categoryTotals.get(entry.category) || 0) + 1);
-    }
+    if (included) inScope++;
     issueLabel.hidden = !allIssues;
-    const matches = included && (filters.category === categories[0] || entry.category === filters.category)
-      && (filters.type === types[0] || entry.type === filters.type)
+    const matches = included && (filters.type === types[0] || entry.type === filters.type)
       && (!filters.rating || entry.rating === filters.rating)
       && (!filters.tags.size || entry.tags.some(tag => filters.tags.has(tag)))
       && terms.every(term => haystack.includes(term));
@@ -1247,15 +2732,12 @@ function update() {
     card.querySelectorAll(".tag").forEach(button => button.setAttribute("aria-pressed", String(filters.tags.has(button.textContent))));
   }
   for (const {button, selected} of controls) button.setAttribute("aria-pressed", String(selected()));
-  for (const [category, label] of categoryCounts) {
-    label.textContent = category === categories[0] ? inScope : categoryTotals.get(category) || 0;
-  }
   byId("results-title").textContent = allIssues ? "跨周检索" : "本期条目";
   byId("overview").hidden = allIssues;
   byId("count").textContent = visible + " / " + inScope + " 条";
   document.getElementById("empty").hidden = visible !== 0;
   reset.disabled = !terms.length && !filters.rating && !filters.tags.size
-    && filters.category === categories[0] && filters.type === types[0];
+    && filters.type === types[0];
 }
 
 function labelIssue(id) {
