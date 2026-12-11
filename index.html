@@ -86,6 +86,11 @@ input::placeholder{color:#5d6c64}
 .entry:not([open]) .expand::before{content:"+"}
 .entry-body{padding:0 16px 14px}
 .entry-body p{margin:0 0 10px;font-size:.9375rem;color:#30483d}
+.entry-originals{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:9px 11px;margin:0 0 13px;border:1px solid #c9dacb;border-radius:7px;background:var(--soft);font-size:.875rem}
+.entry-originals a{color:#174f35;text-underline-offset:3px}
+.entry-details{padding:0 0 1px}
+.entry-details h4{margin:0 0 3px;font-size:.9375rem;line-height:1.4}
+.entry-details p{max-width:72ch;margin-bottom:11px}
 .entry-tags{display:flex;flex-wrap:wrap;gap:6px}
 .entry-tags .tag{padding:2px 9px;font-size:.8125rem}
 .entry-source{margin-top:10px;font-size:.8125rem;color:var(--mute)}
@@ -233,6 +238,34 @@ input::placeholder{color:#5d6c64}
             "label": "海外周度快照 · Bloomberg 数据",
             "url": "https://www.bixmalaysia.com/CMSPages/GetFile.aspx?guid=3f6270d4-e4d6-48c9-a234-f53a6bd0010b#page=1"
           }
+        ],
+        "details": [
+          {
+            "label": "决议与指引",
+            "text": "联储加息 25 个基点，并继续维持银行体系准备金充裕。声明将消费韧性、较强的资本开支和仍偏高的通胀列为判断背景。12 月预测把 2027 年底利率中值由 4.1% 上调到 4.6%，折合相较目前目标区间中点高约 50 个基点。点阵图是与会者在各自经济假设下的判断，后续会议仍会根据数据决策。"
+          },
+          {
+            "label": "行情传导",
+            "text": "先看 2 年期美债收益率是否跟随利率预期上移，再看美元和 10 年期实际利率。若美元与实际利率同向上升，金银通常更承压。若只有美元上涨，还需分辨欧元、日元变化带来的影响。"
+          },
+          {
+            "label": "后续验证",
+            "text": "12 月 15 日看美国 PPI，16 日看零售销售。若投入价格压力和消费韧性同时得到确认，偏紧的利率定价更可能延续。若两者转弱，则看短端收益率是否随之回落。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "FOMC 决议全文",
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          },
+          {
+            "label": "经济预测与点阵图",
+            "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+          },
+          {
+            "label": "发布会逐字稿与会议材料",
+            "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm"
+          }
         ]
       },
       {
@@ -260,6 +293,22 @@ input::placeholder{color:#5d6c64}
             "label": "美国人口普查局 · 零售销售发布时间表",
             "url": "https://www.census.gov/retail/release_schedule.html"
           }
+        ],
+        "details": [
+          {
+            "label": "拆看总量和核心",
+            "text": "汽油下跌拉低当月总 CPI，核心 CPI 环比仍上涨。对利率判断更有信息量的是连续数月的核心走势，以及住房、核心服务和核心商品各自的变化。"
+          },
+          {
+            "label": "行情传导",
+            "text": "能源降价可较快拉低总指数。核心价格若也持续放缓，利率预期才更有理由下修。周度美元走强与这些数据同周发生，判断单一数据的影响需看发布时间前后。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "美国 CPI 公告与完整数据表",
+            "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+          }
         ]
       },
       {
@@ -280,6 +329,26 @@ input::placeholder{color:#5d6c64}
           },
           {
             "label": "澳洲联储 · 利率决议",
+            "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "各自的政策约束",
+            "text": "加拿大央行上调隔夜利率目标，对加元和加拿大短端利率影响更直接。澳洲联储维持现金利率，同时强调燃料与其他商品成本传导、国内产能约束和工资成本带来的通胀压力。"
+          },
+          {
+            "label": "行情传导",
+            "text": "将加元、澳元的变化与本国短端收益率对照。若商品价格和美元同时剧烈变动，单看汇率容易高估央行决议的影响。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "加拿大央行决议全文",
+            "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+          },
+          {
+            "label": "澳洲联储决议全文",
             "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
           }
         ]
@@ -303,6 +372,26 @@ input::placeholder{color:#5d6c64}
           },
           {
             "label": "IEA · 12 月石油月报",
+            "url": "https://www.iea.org/reports/oil-market-report-december-2026?language=zh"
+          }
+        ],
+        "details": [
+          {
+            "label": "事件与供给口径",
+            "text": "亚丁湾遇袭是单次航运事件。IEA 估计的 11 月全球供应变动覆盖更广的地区和时间，还包含中东与俄罗斯设施扰动。两条信息分别对应航运风险和全球供应背景。"
+          },
+          {
+            "label": "后续验证",
+            "text": "关注装船量、船舶改道和运费。如运输成本上涨同时近月原油价差走强，供应风险更可能传到实货市场。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "美联社报道全文",
+            "url": "https://apnews.com/article/mideast-december-11-2026-f03f37209ff8d72b30ebb10b2fc0210a"
+          },
+          {
+            "label": "IEA 月报摘要",
             "url": "https://www.iea.org/reports/oil-market-report-december-2026?language=zh"
           }
         ]
@@ -329,6 +418,34 @@ input::placeholder{color:#5d6c64}
             "label": "国家统计局 · 发布日程",
             "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/"
           }
+        ],
+        "details": [
+          {
+            "label": "财政与货币安排",
+            "text": "会议要求保持适当的财政赤字、债务规模和支出强度，并优化支出结构、加大地方转移支付。货币政策保持适度宽松，提出综合运用降准、降息等工具，金融支持重点包括科技创新、‘六张网’建设、民营和小微企业及服务消费。通稿给出了政策方向，具体工具的使用时点和规模等后续文件。"
+          },
+          {
+            "label": "投资、消费与地产",
+            "text": "投资端推进‘十五五’规划 109 项重大工程和‘六张网’建设，优化利用政策性金融工具。消费端提出优化以旧换新，并配合居民增收和服务消费政策。地产端强调控增量、分类去库存，完善住房需求支持，鼓励探索可持续的城市更新模式。"
+          },
+          {
+            "label": "产业治理与风险",
+            "text": "产业方面，会议提出整治‘内卷式’竞争、推进全国统一大市场建设，以及逐步落实碳排放双控。风险方面，强调有序化解地方债务、推进融资平台退出。观察供给侧影响时，重点核对行业实施细则、能耗约束与实际开工。"
+          },
+          {
+            "label": "对商品怎么传导",
+            "text": "重大工程先看项目清单、资金到位和实物开工，电网配套进入采购后才逐步传到铜铝订单。以旧换新先看适用范围、补贴规则和汽车家电销量，再看排产与原料采购。地产去库存先看销售和库存周期，建设端用新开工和施工数据验证。"
+          },
+          {
+            "label": "下周怎么验证",
+            "text": "先用 12 月 15 日工业、固定资产投资、房地产和社零数据确认需求底色，再跟踪资金下达、项目开工和现货升贴水。11 月数据早于本次会议，适合用作后续比较的基线。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "中央经济工作会议通稿全文",
+            "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_518cfa59344044b3beb6d41c9a716a13.html"
+          }
         ]
       },
       {
@@ -351,6 +468,26 @@ input::placeholder{color:#5d6c64}
           },
           {
             "label": "国家统计局 · PPI 原表",
+            "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261209_1966049.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "看清环比转折",
+            "text": "PPI 环比由 10 月上涨 0.7% 转为 11 月下降 0.3%。统计局将部分降幅归于国际有色和油价带动的相关行业降价。国内石油开采价格环比下降 8.4%，有色金属冶炼和压延加工业环比下降 2.2%。"
+          },
+          {
+            "label": "对商品怎么读",
+            "text": "同比适合看成本相对去年高了多少，环比更适合追踪本月的边际变化。判断下游利润时，还应分别比较原料购进价和成品销售价，并结合订单和库存。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "国家统计局解读全文",
+            "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html"
+          },
+          {
+            "label": "PPI 完整数据表",
             "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261209_1966049.html"
           }
         ]
@@ -380,6 +517,22 @@ input::placeholder{color:#5d6c64}
             "label": "EIA · 美国石油库存表",
             "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
           }
+        ],
+        "details": [
+          {
+            "label": "库存结构",
+            "text": "商业原油库存在 4.25 亿桶附近，汽油和馏分油同步增加。区分供需驱动时，可将库存与炼厂开工、净进口和成品油需求指标配合，判断库存变化来自哪一环。"
+          },
+          {
+            "label": "价格口径",
+            "text": "90.18 美元/桶是周度快照采用的布伦特价格，85.71 美元/桶是周五盘中报价。两者的差值包含不同观察时点的行情，周度比较以同一快照口径为准。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "EIA 库存原表",
+            "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm"
+          }
         ]
       },
       {
@@ -405,6 +558,22 @@ input::placeholder{color:#5d6c64}
           {
             "label": "隆众资讯 · 天然橡胶数据",
             "url": "https://rubb.oilchem.net/rubber/Naturalrubber.shtml"
+          }
+        ],
+        "details": [
+          {
+            "label": "库存口径",
+            "text": "上期所库存主要覆盖交易所交割体系，青岛样本统计涵盖部分保税和一般贸易仓库。两类数据出现分化时，可从到港与交割入库节奏找原因。"
+          },
+          {
+            "label": "后续验证",
+            "text": "把青岛出入库、全钢与半钢胎开工和现货报价一起看。若库存下降同时轮胎开工稳定，去库更可能体现需求承接。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "上期所行情原表",
+            "url": "https://www.shfe.cn/reports/tradedata/dailyandweeklydata/?query_params=kx"
           }
         ]
       },
@@ -432,6 +601,22 @@ input::placeholder{color:#5d6c64}
           {
             "label": "FRED · 美国 10 年期实际利率",
             "url": "https://fred.stlouisfed.org/series/DFII10"
+          }
+        ],
+        "details": [
+          {
+            "label": "行情拆解",
+            "text": "海外黄金周度变动与沪金、沪银周五日度变动的时间和计价币种有别。比较内外盘时先对齐交易时段，再看美元兑人民币变动。"
+          },
+          {
+            "label": "后续验证",
+            "text": "对照美元、10 年期实际利率和金银表现。银价还受工业需求预期影响，铜价与金银比可辅助判断白银为何比黄金波动更大。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "国内商品收盘报道全文",
+            "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
           }
         ]
       },
@@ -463,6 +648,22 @@ input::placeholder{color:#5d6c64}
             "label": "LME · 铝近月借贷规则公告",
             "url": "https://www.lme.com/-/media/files/news/notices/2026/12/general-updates-26-296-lme-aluminium--amendment-to-front-month-lending-rules.pdf#page=1"
           }
+        ],
+        "details": [
+          {
+            "label": "库存与交割",
+            "text": "沪铜、沪铝回落同时伴随境内交易所库存上升。要判断现货是否转弱，结合升贴水和下游补库情况。锌、镍、锡同期去库，有色内部供需方向仍有差异。"
+          },
+          {
+            "label": "把规则和供需对照",
+            "text": "LME 将铝前月借贷规则的最低门槛从 50% 降到 30%，12 月 11 日生效。规则更直接影响近月持仓和展期，随后可用近月价差、现货升贴水和仓库出入库核对影响。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "LME 铝借贷规则公告 PDF",
+            "url": "https://www.lme.com/-/media/files/news/notices/2026/12/general-updates-26-296-lme-aluminium--amendment-to-front-month-lending-rules.pdf#page=1"
+          }
         ]
       },
       {
@@ -488,6 +689,22 @@ input::placeholder{color:#5d6c64}
           {
             "label": "同花顺 · 12 月 10 日广期所仓单",
             "url": "https://news.10jqka.com.cn/20261210/c682754700.shtml"
+          }
+        ],
+        "details": [
+          {
+            "label": "为什么两类库存会分化",
+            "text": "样本库存描述产业链各环节的现货存量，仓单反映进入交割体系的货源。货物注册或库存分布改变，都可能让两类指标在同一周走出相反方向。"
+          },
+          {
+            "label": "后续验证",
+            "text": "结合电池级现货成交、近远月价差、仓单注销和正极排产。样本库存继续下降时，再看需求是否改善，以及可交割货源是否同步减少。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "光大期货有色日报全文",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3395164.shtml"
           }
         ]
       },
@@ -515,6 +732,26 @@ input::placeholder{color:#5d6c64}
             "label": "新华财经 · 国内商品收盘",
             "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
           }
+        ],
+        "details": [
+          {
+            "label": "美豆平衡表",
+            "text": "USDA 将美豆出口上调 2,000 万蒲式耳，同时等量下调压榨，期末库存维持 3 亿蒲式耳。这次修订改变了需求构成，供需紧张程度要结合后续出口兑现和压榨恢复判断。"
+          },
+          {
+            "label": "马棕与国内盘",
+            "text": "11 月出口降幅超过产量降幅，马来西亚库存继续累积。下周看船运出口估计是否改善，以及国内到港、油厂开工和豆粕库存怎样变化。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "USDA WASDE 全文及数据",
+            "url": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates/2026-12-10"
+          },
+          {
+            "label": "马棕库存报道全文",
+            "url": "https://web26.bernama.com/en/news.php?id=2646651"
+          }
         ]
       },
       {
@@ -540,6 +777,26 @@ input::placeholder{color:#5d6c64}
           {
             "label": "新华财经 · 国内商品收盘",
             "url": "https://www.cnfin.com/yw-lb/detail/20261211/4508006_1.html"
+          }
+        ],
+        "details": [
+          {
+            "label": "粮食供给",
+            "text": "年度玉米增产提供供给背景，短期现货更直接受基层售粮、运输和深加工企业到货影响。对照产区收购价和港口报价可判断供给压力是否向销区传导。"
+          },
+          {
+            "label": "猪蛋价格跟踪",
+            "text": "期货反弹能否延续，要分别看生猪出栏与屠企采购、鸡蛋产区报价与节前走货。核对各市场现货时间和合约月份后，再判断期现是否形成同向变化。"
+          }
+        ],
+        "fullTexts": [
+          {
+            "label": "国家统计局粮食生产解读全文",
+            "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261211_1966058.html"
+          },
+          {
+            "label": "光大期货农产品日报全文",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzm3392190.shtml"
           }
         ]
       },
@@ -899,6 +1156,14 @@ function toggleTag(tag) {
   else filters.tags.add(tag);
 }
 
+function citationLink(citation) {
+  const link = create("a", "", citation.label);
+  link.href = citation.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
 function renderEntry(entry) {
   const card = create("details", "entry");
   const summary = create("summary");
@@ -921,13 +1186,7 @@ function renderEntry(entry) {
   const entryTags = create("div", "entry-tags");
   const source = create("div", "entry-source");
   source.append(create("strong", "", "来源"));
-  for (const citation of entry.sources) {
-    const link = create("a", "", citation.label);
-    link.href = citation.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    source.append(link);
-  }
+  for (const citation of entry.sources) source.append(citationLink(citation));
   for (const tag of entry.tags) {
     const button = create("button", "tag", tag);
     button.type = "button";
@@ -939,10 +1198,26 @@ function renderEntry(entry) {
     });
     entryTags.append(button);
   }
-  body.append(impact, create("p", "", entry.summary), entryTags, source);
+  const fullTexts = entry.fullTexts || [];
+  const details = entry.details || [];
+  body.append(impact, create("p", "", entry.summary));
+  if (fullTexts.length) {
+    const originals = create("div", "entry-originals");
+    originals.append(create("strong", "", "原文与数据"), ...fullTexts.map(citationLink));
+    body.append(originals);
+  }
+  if (details.length) {
+    const breakdown = create("div", "entry-details");
+    for (const section of details) {
+      breakdown.append(create("h4", "", section.label), create("p", "", section.text));
+    }
+    body.append(breakdown);
+  }
+  body.append(entryTags, source);
   card.append(summary, body);
 
-  const haystack = [entry.issueId, labelIssue(entry.issueId), entry.title, entry.impact, entry.category, entry.type, entry.summary, ...entry.sources.map(source => source.label), ...entry.tags].join(" ").normalize("NFKC").toLowerCase();
+  const haystack = [entry.issueId, labelIssue(entry.issueId), entry.title, entry.impact, entry.category, entry.type, entry.summary, ...details.flatMap(section => [section.label, section.text]),
+    ...fullTexts.map(citation => citation.label), ...entry.sources.map(source => source.label), ...entry.tags].join(" ").normalize("NFKC").toLowerCase();
   return {card, entry, haystack, issueLabel};
 }
 
@@ -1012,13 +1287,7 @@ function readRoute() {
   byId("overview-review").textContent = currentIssue.review;
   byId("overview-outlook").textContent = currentIssue.outlook;
   byId("overview-note").textContent = currentIssue.note;
-  byId("overview-sources").replaceChildren(...currentIssue.sources.map(source => {
-    const link = create("a", "", source.label);
-    link.href = source.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    return link;
-  }));
+  byId("overview-sources").replaceChildren(...currentIssue.sources.map(citationLink));
   byId("latest").disabled = !id && scope.value === "issue";
   byId("share-panel").hidden = true;
   byId("share").setAttribute("aria-expanded", "false");
