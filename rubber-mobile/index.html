@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>橡胶研究工作台 · 公开只读</title>
+<style>
+[hidden] { display: none !important; }
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  color: #20302b;
+  background: #f1f4ef;
+  --muted: #546b61;
+  --line: #dce6dc;
+  --green: #166e55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { margin: 0 0 17px; font-size: 24px; letter-spacing: -.025em; }
+h2 { margin: 0 0 14px; font-size: 18px; }
+p { line-height: 1.65; }
+.muted, small { color: var(--muted); }
+.shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  background: #e8eee7;
+  border-right: 1px solid #d7e1d7;
+  padding: 19px 14px;
+  min-width: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 3px 19px;
+  color: #173b2f;
+}
+.mark {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  overflow: hidden;
+}
+.mark img {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 126px;
+  max-width: none;
+  height: auto;
+  transform: translateY(-50%);
+}
+nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; }
+nav button { border: 1px solid transparent; text-align: left; background: transparent; padding: 7px 9px; font-size: 13px; }
+nav button.active { background: #17664e; color: #fff; }
+main { width: min(1400px, 100%); padding: 27px 24px 60px; margin-inline: auto; min-width: 0; }
+.panel, .stat { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 18px; }
+.sidebar .panel { padding: 12px; border-radius: 9px; }
+.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 0 0 14px; }
+.stat span { font-size: 12px; color: var(--muted); display: block; }
+.stat strong { display: block; font: 600 25px ui-monospace,monospace; margin-top: 6px; overflow-wrap: anywhere; }
+.stat strong.date { font-size: 19px; }
+.controls, .date-fields { display: grid; gap: 10px; }
+.date-fields { margin-top: 10px; }
+.field { display: grid; gap: 5px; min-width: 0; font-size: 12px; color: var(--muted); }
+.field-head, .page-heading, .year-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.field-head button, .year-heading button { font-size: 12px; padding: 3px 7px; }
+.range-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.range-pair select { width: 100%; }
+.year-field { border: 0; padding: 0; margin: 0; min-width: 0; }
+.year-field legend { padding: 0; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.year-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(67px,1fr)); gap: 3px 4px; max-height: 114px; overflow: auto; margin-top: 5px; }
+.year-options label { display: flex; align-items: center; gap: 3px; font-size: 11px; white-space: nowrap; }
+.year-options input { min-height: auto; margin: 0; accent-color: var(--green); }
+.filters { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 15px; }
+.spacer { flex: 1; }
+select, input, button { font: inherit; }
+select, input { border: 1px solid #cbd9d0; background: #fff; color: #263d33; border-radius: 7px; padding: 8px 9px; min-height: 36px; min-width: 0; }
+select { text-overflow: ellipsis; }
+input[type=search] { width: min(26rem,100%); }
+button { cursor: pointer; border: 1px solid #cbd9d0; border-radius: 7px; background: #fff; padding: 8px 12px; color: #254c3d; }
+button:disabled { opacity: .48; cursor: default; }
+button.primary { color: white; background: var(--green); border-color: var(--green); }
+.page-heading { margin-bottom: 14px; }
+.page-heading h1 { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.chartPanel { position: relative; }
+.chartPanel h2 { margin-bottom: 5px; }
+.chart { display: block; width: 100%; height: clamp(320px, 53vh, 560px); touch-action: pan-y; }
+.chart-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px 15px; padding: 7px 0 0; font-size: 12px; color: #39594b; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.legend-line { width: 19px; height: 3px; border-radius: 2px; }
+.note { margin: 0; }
+.note:empty { display: none; }
+.warning { color: #983d2c; }
+.sections { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.sections .panel form > div { margin-top: 12px; }
+.review { margin-top: 16px; }
+.tablewrap { overflow: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+th, td { vertical-align: top; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+th { color: #39594b; background: #f0f6f0; white-space: nowrap; }
+td button { padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+.pill { border-radius: 5px; background: #edf6ef; color: #27634f; padding: 3px 6px; font-size: 12px; }
+.pill.warn { background: #fbf2e6; color: #825623; }
+.tip-date { display: block; color: #d3e4dc; margin-bottom: 5px; }
+.tip-value { font-size: 13px; font-weight: 650; }
+.tip { position: absolute; white-space: nowrap; pointer-events: none; background: #14342c; color: #fff; font: 12px ui-monospace,monospace; padding: 8px; border-radius: 6px; display: none; }
+.feedback { min-height: 1.5em; color: #4a675a; margin-bottom: 8px; }
+details { margin-top: 5px; }
+a { color: #166e55; }
+@media (max-width: 810px) {
+  .shell { grid-template-columns: 210px minmax(0,1fr); }
+  main { padding-inline: 15px; }
+  .sections { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .shell { display: block; }
+  .sidebar { border-right: 0; border-bottom: 1px solid #d7e1d7; padding: 13px; }
+  .brand { margin-bottom: 8px; }
+  nav { grid-template-columns: repeat(3,1fr); margin-bottom: 9px; }
+  nav button { text-align: center; }
+  main { padding: 17px 12px 45px; }
+  .stats { gap: 5px; }
+  .stat { padding: 8px 7px; min-height: 57px; }
+  .stat strong, .stat strong.date { font-size: 14px; }
+  .chart { height: 290px; }
+}
+.indicator-button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+  align-items: center;
+  gap: 6px;
+}
+.indicator-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.indicator-button::after { content: '⌄'; color: var(--muted); }
+.adjustments { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 11px; }
+.adjustments summary { cursor: pointer; font-size: 13px; color: #284d3e; }
+.adjustments .checks { display: flex; align-items: center; gap: 6px; }
+.adjustments input[type=checkbox] { accent-color: var(--green); min-height: auto; margin: 0; }
+.adjustments input[type=number] { width: 100%; }
+#indicatorDialog {
+  width: min(700px,calc(100vw - 24px));
+  max-height: min(710px,calc(100dvh - 24px));
+  padding: 0;
+  color: #20302b;
+  border: 1px solid #c5d7cb;
+  border-radius: 15px;
+  box-shadow: 0 25px 85px #183a2d3b;
+}
+#indicatorDialog::backdrop { background: #15342968; }
+.dialog-shell { display: grid; grid-template-rows: auto auto minmax(100px,1fr); max-height: min(690px,calc(100dvh - 26px)); }
+.dialog-head { padding: 18px 18px 0; margin: 0; }
+.dialog-head h2 { margin: 0; }
+.picker-tools { padding: 14px 18px 11px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
+.picker-tools input { width: 100%; }
+.facet-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.source-filters { margin-top: 0; }
+.source-filters select { min-width: min(135px,26vw); }
+.picker-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.picker-tabs button { padding: 5px 8px; font-size: 12px; }
+.picker-tabs button[aria-pressed=true] { background: #17664e; color: #fff; border-color: #17664e; }
+.picker-list { padding: 2px 18px 14px; overflow: auto; }
+.picker-list h3 { font-size: 13px; color: var(--muted); margin: 13px 0 5px; }
+.picker-row { width: 100%; display: flex; justify-content: space-between; gap: 10px; text-align: left; margin: 0 0 4px; }
+.picker-row small { display: block; line-height: 1.5; overflow-wrap: anywhere; }
+.picker-row span:last-child { flex: none; color: var(--muted); font-size: 12px; }
+.picker-row[aria-current=true] { border-color: #1a775a; background: #ecf6ef; }
+.chart-footnote { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+
+#snapshotDate { margin: -11px 3px 15px; font-size: 12px; color: var(--muted); }
+#chartControls > summary { cursor: pointer; font-size: 13px; color: #284d3e; margin-bottom: 8px; }
+@media (max-width:640px) {
+  .brand { font-size: 16px; }
+  #snapshotDate { margin: 0 3px 8px; }
+  #chartControls:not([open]) > summary { margin-bottom: 0; }
+  .chartPanel { padding-inline: 10px; }
+}
+</style>
+</head>
+<body>
+<section class="panel" id="snapshotLoading" style="width:min(410px,calc(100% - 32px));margin:15vh auto">
+  <h1>橡胶研究工作台</h1>
+  <p id="snapshotMessage" class="muted" role="status">正在读取行情快照…</p>
+  <button id="snapshotRetry" class="primary" type="button" hidden>重新读取</button>
+</section>
+<div class="shell" id="snapshotShell" hidden>
+<aside class="sidebar">
+  <div class="brand"><span class="mark"><img src="./brand-logo.png" alt="中泰期货"></span>橡胶研究工作台</div>
+  <p id="snapshotDate"></p>
+  <nav aria-label="栏目" id="nav"></nav>
+  <details class="panel" id="chartControls"><summary>指标与筛选</summary>
+    <div class="controls">
+      <div class="field"><span id="labelA">指标 A</span><input id="a" type="hidden"><button class="indicator-button" id="pickA" type="button" aria-haspopup="dialog" aria-labelledby="labelA nameA"><span id="nameA">选择指标 A</span></button></div>
+      <div class="field">
+        <div class="field-head"><span id="labelB">指标 B</span><button id="swap" type="button" aria-label="交换两条指标">交换 ⇄</button></div>
+        <input id="b" type="hidden"><button class="indicator-button" id="pickB" type="button" aria-haspopup="dialog" aria-labelledby="labelB nameB"><span id="nameB">单指标走势</span></button>
+      </div>
+      <label class="field">图表<select id="mode"><option value="trend">历史走势</option><option value="season">历史同期</option></select></label>
+    </div>
+    <details class="adjustments" id="adjustments" hidden>
+      <summary>汇率与税价口径</summary>
+      <div class="date-fields" id="fxControls" hidden>
+        <label class="field checks"><input id="fxEnabled" type="checkbox">美元报价按日换成人民币</label>
+        <label class="field" id="fxRateField" hidden>选用汇率<select id="fxSeries"></select></label>
+        <small id="fxUnavailable" hidden>当前数据库缺少美元兑人民币汇率。</small>
+      </div>
+      <div class="date-fields">
+        <label class="field">价差计算口径<select id="taxTarget"><option value="original">使用原报价</option><option value="net">统一不含税</option><option value="gross">统一含税</option></select></label>
+        <div class="date-fields" id="taxInputs" hidden>
+          <label class="field">A 的原报价<select id="taxA"><option value="">请选择</option><option value="gross">含税</option><option value="net">不含税</option><option value="exempt">免税</option></select></label>
+          <label class="field">B 的原报价<select id="taxB"><option value="">请选择</option><option value="gross">含税</option><option value="net">不含税</option><option value="exempt">免税</option></select></label>
+          <label class="field" id="rateField" hidden>换算税率 (%)<input id="vatRate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="填本次适用税率"></label>
+        </div>
+      </div>
+    </details>
+    <div class="date-fields" id="historyRange">
+      <label class="field">开始日期<input id="from" type="date"></label>
+      <label class="field">结束日期<input id="to" type="date"></label>
+    </div>
+    <div class="date-fields" id="seasonRange" hidden>
+      <div class="field">起始月日<div class="range-pair"><select id="fromMonth" aria-label="起始月"></select><select id="fromDay" aria-label="起始日"></select></div></div>
+      <div class="field">结束月日<div class="range-pair"><select id="toMonth" aria-label="结束月"></select><select id="toDay" aria-label="结束日"></select></div></div>
+      <fieldset class="year-field">
+        <legend>显示年份</legend>
+        <div class="year-heading"><button id="allYears" type="button">全选</button><button id="recentYears" type="button">近五年</button><button id="clearYears" type="button">清空</button></div>
+        <div id="yearOptions" class="year-options"></div>
+      </fieldset>
+    </div>
+  </details>
+</aside>
+<main>
+<section id="analysis">
+<div class="page-heading">
+  <h1>价差分析</h1>
+  <div class="actions"><button id="export" type="button" disabled>导出 CSV</button><button class="primary" id="exportPng" type="button" disabled>导出图片</button></div>
+</div>
+<div class="stats" id="stats"></div>
+<div class="panel chartPanel" id="chartPanel">
+<h2 id="chartTitle">按日期对齐</h2><p class="muted note" id="chartNote" aria-live="polite"></p>
+<canvas id="chart" class="chart" role="img" aria-label="指标走势图"></canvas>
+<div class="chart-legend" id="chartLegend" aria-label="图例"></div>
+<p class="chart-footnote" id="chartFootnote" hidden></p><div class="tip" id="tip"><span class="tip-date" id="tipDate"></span><strong class="tip-value" id="tipValue"></strong></div>
+</div></section>
+<section id="source" hidden><h1 id="sourceTitle"></h1><div class="panel">
+<div class="filters source-filters"><label class="field">大类<select id="sourceMajor"></select></label><label class="field">细分<select id="sourceMinor"></select></label><label class="field">搜索指标<input id="search" type="search" placeholder="简称、全名或编码"></label></div>
+<p class="muted" id="sourceCount"></p><div class="tablewrap" id="sourceTable"></div>
+</div></section>
+</main>
+</div>
+<dialog id="indicatorDialog" aria-labelledby="pickerTitle">
+  <div class="dialog-shell">
+    <div class="page-heading dialog-head"><h2 id="pickerTitle">选择指标</h2><div class="actions"><button id="pickerClear" type="button" hidden>清除指标 B</button><button id="pickerClose" type="button">关闭</button></div></div>
+    <div class="picker-tools"><input id="pickerSearch" type="search" aria-label="搜索指标" placeholder="搜索简称、完整名称或指标编码"><div class="picker-tabs" id="pickerTabs" aria-label="指标分类"></div><div class="facet-row"><label class="field">大类<select id="pickerMajor"></select></label><label class="field">细分<select id="pickerMinor"></select></label></div></div>
+    <div class="picker-list" id="pickerList"></div>
+  </div>
+</dialog>
+<script defer src="./mobile.js"></script>
+</body>
+</html>
