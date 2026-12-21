@@ -86,6 +86,26 @@ input::placeholder{color:#5d6c64}
 .entry-tags .tag{padding:2px 9px;font-size:.8125rem}
 .entry-source{margin-top:10px;font-size:.8125rem;color:var(--mute)}
 .entry-source{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:baseline}
+.highlights{margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.highlights-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+.highlights-heading h2{font-size:1.1rem;margin:0;color:var(--green)}
+.highlights-heading span,.highlight-note{font-size:.8125rem;color:var(--mute)}
+.highlights-grid{display:grid}
+.highlight-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:13px 22px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.highlight-title{display:flex;align-items:flex-start;gap:8px;text-align:left;border:0;padding:0;background:none;color:var(--ink);font-weight:750;font-size:.95rem;line-height:1.45}
+.highlight-title:hover{text-decoration:underline;text-underline-offset:3px}
+.highlight-title .stars{font-size:.8rem;flex:none;margin-top:2px}
+.highlight-brief{margin:5px 0 0;font-size:.875rem;color:var(--mute)}
+.highlight-impacts{display:flex;flex-direction:column;gap:5px}
+.highlight-impact{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size:.875rem}
+.highlight-product{font-weight:700;color:var(--ink)}
+.highlight-direction{display:inline-block;white-space:nowrap;border-radius:4px;padding:1px 6px;font-weight:700;font-size:.8125rem}
+.highlight-direction.bull{background:#fae5e1;color:#9f2820}
+.highlight-direction.bear{background:#e2eee5;color:#225e37}
+.highlight-direction.mixed{background:#f2e9d6;color:#77501f}
+.highlight-reason{color:var(--mute)}
+.highlight-note{margin:0;padding:9px 16px}
+@media(max-width:620px){.highlight-row{grid-template-columns:1fr;gap:8px;padding:12px}.highlights-heading{padding:10px 12px}.highlights-heading span{display:none}.highlight-note{padding:9px 12px}}
 .overview{margin-top:15px;padding:11px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-size:.875rem}
 .overview summary{font-weight:750;cursor:pointer}
 .overview p{margin:6px 0 0}
@@ -141,6 +161,11 @@ input::placeholder{color:#5d6c64}
 <noscript><p class="wrap">请启用 JavaScript，以浏览和检索周报档案。</p></noscript>
 <main class="wrap layout">
   <section aria-labelledby="results-title">
+    <section id="highlights" class="highlights" aria-labelledby="highlights-title" hidden>
+      <div class="highlights-heading"><h2 id="highlights-title">本期重点事件</h2><span>品种方向与核心逻辑</span></div>
+      <div class="highlights-grid" id="highlights-list"></div>
+      <p class="highlight-note">利多利空为基于本期信息的条件性市场判断，点击事件标题可查看详细分析及来源。</p>
+    </section>
     <div class="search-line">
       <select id="scope" aria-label="搜索范围">
         <option value="issue">本期</option>
@@ -2879,6 +2904,130 @@ input::placeholder{color:#5d6c64}
           {
             "label": "美联社 · 白宫方面透露会谈安排",
             "url": "https://apnews.com/article/c69daa5a7724b84904df5d577ee09a58"
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "title": "美联储加息，2027 年利率中值上修",
+        "brief": "加息25基点，2027年年底利率中值上调，关注实际利率和美元。",
+        "impacts": [
+          {
+            "product": "贵金属",
+            "direction": "偏利空",
+            "reason": "实际利率上行压制估值"
+          },
+          {
+            "product": "股指",
+            "direction": "偏利空",
+            "reason": "贴现率抬升"
+          },
+          {
+            "product": "工业金属",
+            "direction": "偏利空",
+            "reason": "金融条件趋紧"
+          }
+        ]
+      },
+      {
+        "title": "中央经济工作会议明确扩内需方向",
+        "brief": "扩大内需及积极政策部署提升需求预期，实际资金和项目进度待跟踪。",
+        "impacts": [
+          {
+            "product": "股指",
+            "direction": "偏利多",
+            "reason": "政策与盈利预期"
+          },
+          {
+            "product": "钢材、铜铝",
+            "direction": "潜在利多",
+            "reason": "项目和设备需求"
+          },
+          {
+            "product": "橡胶、塑料",
+            "direction": "潜在利多",
+            "reason": "耐用品消费"
+          }
+        ]
+      },
+      {
+        "title": "霍尔木兹油轮触雷说法存争议，通航风险上升",
+        "brief": "关注独立航运通报、油轮实际通航及装船变化。",
+        "impacts": [
+          {
+            "product": "原油",
+            "direction": "潜在利多",
+            "reason": "航运风险溢价"
+          },
+          {
+            "product": "甲醇、化工原料",
+            "direction": "潜在利多",
+            "reason": "进口成本和船期"
+          }
+        ]
+      },
+      {
+        "title": "美国商业原油连增五周，汽油和馏分油同步累库",
+        "brief": "商业及成品油库存同时增加，供需宽松需通过炼厂和消费数据验证。",
+        "impacts": [
+          {
+            "product": "原油",
+            "direction": "偏利空",
+            "reason": "累库及成品油供应压力"
+          }
+        ]
+      },
+      {
+        "title": "铜铝交易所库存回升，LME 调整铝前月借贷规则",
+        "brief": "显性库存和交易规则一起影响现货流通与近月结构。",
+        "impacts": [
+          {
+            "product": "铜、铝",
+            "direction": "偏利空",
+            "reason": "库存回升制约反弹"
+          },
+          {
+            "product": "铝近月",
+            "direction": "分化",
+            "reason": "交易规则影响月差"
+          }
+        ]
+      },
+      {
+        "title": "美豆平衡表总量持平，马来西亚棕榈油库存创新高",
+        "brief": "大豆平衡表变化有限，马棕高库存带来产地压力。",
+        "impacts": [
+          {
+            "product": "棕榈油",
+            "direction": "偏利空",
+            "reason": "库存偏高"
+          },
+          {
+            "product": "豆油、菜油",
+            "direction": "偏利空",
+            "reason": "油脂替代与联动"
+          },
+          {
+            "product": "豆粕",
+            "direction": "分化",
+            "reason": "关注天气及采购"
+          }
+        ]
+      },
+      {
+        "title": "高炉复产带动铁水回升，港口铁矿石库存下降",
+        "brief": "铁水恢复与港库下降支持原料消耗，观察成材表需。",
+        "impacts": [
+          {
+            "product": "铁矿、焦煤、焦炭",
+            "direction": "偏利多",
+            "reason": "铁水需求恢复"
+          },
+          {
+            "product": "钢材",
+            "direction": "分化",
+            "reason": "成本支撑及终端需求"
           }
         ]
       }
@@ -8461,6 +8610,251 @@ input::placeholder{color:#5d6c64}
           }
         ]
       }
+    ],
+    "highlights": [
+      {
+        "title": "哈尔滨濒死病猪事件升级，年末猪肉消费信心受冲击",
+        "brief": "食安调查升级，局部销售已受影响。冬至采购及屠宰量若弱于季节性，需求冲击将进一步确认。",
+        "impacts": [
+          {
+            "product": "生猪",
+            "direction": "利空",
+            "reason": "终端采购与屠宰需求承压"
+          },
+          {
+            "product": "禽肉、鸡蛋",
+            "direction": "潜在利多",
+            "reason": "替代消费须验证"
+          },
+          {
+            "product": "豆粕",
+            "direction": "潜在利空",
+            "reason": "中期养殖与饲料需求"
+          }
+        ]
+      },
+      {
+        "title": "霍尔木兹油轮遇袭再度扩大",
+        "brief": "航运风险延续至周末伊拉克水域和红海附近，装船、通航量及保费是验证重点。",
+        "impacts": [
+          {
+            "product": "原油",
+            "direction": "利多",
+            "reason": "供应与运费风险溢价"
+          },
+          {
+            "product": "甲醇、PE、PP",
+            "direction": "偏利多",
+            "reason": "进口到货与成本上升"
+          },
+          {
+            "product": "合成橡胶",
+            "direction": "偏利多",
+            "reason": "原料成本支撑"
+          }
+        ]
+      },
+      {
+        "title": "智利Los Bronces铜矿污染事件升级，监管下令停产10天",
+        "brief": "企业确认遵守停产令，损失规模取决于实际减产与复产；叠加冶炼企业减产提议。",
+        "impacts": [
+          {
+            "product": "铜",
+            "direction": "利多",
+            "reason": "矿端供应收紧风险"
+          },
+          {
+            "product": "铜精矿加工费",
+            "direction": "偏利空",
+            "reason": "原料紧张压制加工费"
+          }
+        ]
+      },
+      {
+        "title": "工业生产与消费分化",
+        "brief": "工业增4.6%、社零仅增0.5%，前11个月固投下降8.9%，终端修复仍弱。",
+        "impacts": [
+          {
+            "product": "铁矿、钢材、PVC",
+            "direction": "偏利空",
+            "reason": "地产及投资需求偏弱"
+          },
+          {
+            "product": "铜、铝",
+            "direction": "偏利空",
+            "reason": "实物需求仍待兑现"
+          },
+          {
+            "product": "国债",
+            "direction": "偏利多",
+            "reason": "经济偏弱支持债券价格"
+          }
+        ]
+      },
+      {
+        "title": "欧洲央行再次加息25基点",
+        "brief": "欧洲与日本央行加息，海外融资环境偏紧，利率和汇率共同影响需求及估值。",
+        "impacts": [
+          {
+            "product": "贵金属",
+            "direction": "偏利空",
+            "reason": "高利率压制估值，避险可抵消"
+          },
+          {
+            "product": "欧美股指",
+            "direction": "偏利空",
+            "reason": "贴现率抬升"
+          },
+          {
+            "product": "工业金属",
+            "direction": "偏利空",
+            "reason": "融资及需求压力"
+          }
+        ]
+      },
+      {
+        "title": "迈阿密中美元首会晤落地",
+        "brief": "双方沟通延续，商务部称推动联合安排进一步延期，实际采购和政策细则待确认。",
+        "impacts": [
+          {
+            "product": "股指",
+            "direction": "偏利多",
+            "reason": "贸易风险溢价下降"
+          },
+          {
+            "product": "油脂油料",
+            "direction": "分化",
+            "reason": "美豆采购与中国进口成本变化"
+          }
+        ]
+      },
+      {
+        "title": "中央财办细化2027年消费政策，提出优化以旧换新",
+        "brief": "优化支持范围及标准，具体补贴方案与销量兑现决定实际拉动。",
+        "impacts": [
+          {
+            "product": "股指",
+            "direction": "偏利多",
+            "reason": "汽车家电消费预期"
+          },
+          {
+            "product": "橡胶、铜、铝、塑料",
+            "direction": "潜在利多",
+            "reason": "耐用品生产及订单"
+          },
+          {
+            "product": "碳酸锂",
+            "direction": "潜在利多",
+            "reason": "新能源汽车需求"
+          }
+        ]
+      },
+      {
+        "title": "寒潮推升全国用电负荷至14.53亿千瓦，创冬季新高",
+        "brief": "电力负荷创新高，电煤仍可用30天，雨雪运输扰动与能源保供需持续跟踪。",
+        "impacts": [
+          {
+            "product": "动力煤",
+            "direction": "偏利多",
+            "reason": "采暖发电需求"
+          },
+          {
+            "product": "煤化工",
+            "direction": "分化",
+            "reason": "原料成本上升、物流受限"
+          },
+          {
+            "product": "钢材",
+            "direction": "偏利空",
+            "reason": "冬季施工受限"
+          }
+        ]
+      },
+      {
+        "title": "山西炼焦煤停产矿井增至39座",
+        "brief": "停产涉及年化产能3560万吨，影响以实际减产及复产为准。",
+        "impacts": [
+          {
+            "product": "焦煤",
+            "direction": "偏利多",
+            "reason": "原煤供应收缩"
+          },
+          {
+            "product": "焦炭",
+            "direction": "偏利多",
+            "reason": "原料成本支撑"
+          },
+          {
+            "product": "钢材",
+            "direction": "分化",
+            "reason": "成本支撑与利润压缩"
+          }
+        ]
+      },
+      {
+        "title": "丁二烯成本上涨推动顺丁紧张",
+        "brief": "丁二烯成本与顺丁资源偏紧共振，丁苯累库及轮胎需求弱限制传导。",
+        "impacts": [
+          {
+            "product": "顺丁橡胶",
+            "direction": "偏利多",
+            "reason": "原料成本和现货偏紧"
+          },
+          {
+            "product": "丁苯橡胶",
+            "direction": "分化",
+            "reason": "成本走强与成品累库并存"
+          }
+        ]
+      },
+      {
+        "title": "港口甲醇单周去库6.11万吨",
+        "brief": "港存降至54.89万吨，外采MTO平均开工升至60.51%，关注进口及复产。",
+        "impacts": [
+          {
+            "product": "甲醇",
+            "direction": "偏利多",
+            "reason": "去库叠加下游开工回升"
+          },
+          {
+            "product": "PP",
+            "direction": "分化",
+            "reason": "成本支撑与烯烃供应增加"
+          }
+        ]
+      },
+      {
+        "title": "碳酸锂产量和库存同步下降",
+        "brief": "周产减1070吨、总库存减2725吨，动力及储能电池需求数据较强。",
+        "impacts": [
+          {
+            "product": "碳酸锂",
+            "direction": "偏利多",
+            "reason": "减产、去库及下游需求"
+          },
+          {
+            "product": "正极材料",
+            "direction": "分化",
+            "reason": "订单支撑与原料成本"
+          }
+        ]
+      },
+      {
+        "title": "马棕12月上半月减产约18%",
+        "brief": "高频调查显示产量降约18%、出口增加，月度实际产量和库存待确认。",
+        "impacts": [
+          {
+            "product": "棕榈油",
+            "direction": "偏利多",
+            "reason": "产地去库预期"
+          },
+          {
+            "product": "豆油、菜油",
+            "direction": "偏利多",
+            "reason": "油脂联动，进口库存制约"
+          }
+        ]
+      }
     ]
   }
 ]
@@ -8632,6 +9026,7 @@ function update() {
   for (const {button, selected} of controls) button.setAttribute("aria-pressed", String(selected()));
   byId("results-title").textContent = allIssues ? "跨周检索" : "本期条目";
   byId("overview").hidden = allIssues;
+  byId("highlights").hidden = allIssues || !currentIssue.highlights?.length;
   byId("count").textContent = visible + " / " + inScope + " 条";
   document.getElementById("empty").hidden = visible !== 0;
   reset.disabled = !terms.length && !filters.rating && !filters.tags.size
@@ -8649,6 +9044,40 @@ function createOption(label, value) {
   return option;
 }
 
+function renderHighlights() {
+  const items = (currentIssue.highlights || []).map(item => {
+    const entry = currentIssue.entries.find(candidate => candidate.title === item.title && candidate.type === "新闻复盘");
+    if (!entry) return null;
+    const row = create("div", "highlight-row");
+    const description = create("div");
+    const button = create("button", "highlight-title");
+    button.type = "button";
+    button.append(create("span", "stars", stars(entry.rating)), create("span", "", item.title));
+    button.addEventListener("click", () => {
+      scope.value = "issue";
+      filters = freshFilters();
+      query.value = item.title;
+      update();
+      const match = renderedEntries.find(result => result.entry.issueId === currentIssue.id && result.entry.title === item.title);
+      if (match) {
+        match.card.open = true;
+        match.card.scrollIntoView?.({behavior:"smooth", block:"start"});
+      }
+    });
+    description.append(button, create("p", "highlight-brief", item.brief));
+    const impacts = create("div", "highlight-impacts");
+    for (const impact of item.impacts) {
+      const directionClass = impact.direction.includes("利多") ? "bull" : impact.direction.includes("利空") ? "bear" : "mixed";
+      const line = create("div", "highlight-impact");
+      line.append(create("span", "highlight-product", impact.product), create("span", "highlight-direction " + directionClass, impact.direction), create("span", "highlight-reason", impact.reason));
+      impacts.append(line);
+    }
+    row.append(description, impacts);
+    return row;
+  }).filter(Boolean);
+  byId("highlights-list").replaceChildren(...items);
+}
+
 function readRoute() {
   const id = window.location.hash.slice(1);
   currentIssue = issueById.get(id) || latestIssue;
@@ -8664,6 +9093,7 @@ function readRoute() {
   document.title = "市场周报档案库 · " + label;
   byId("issue-kicker").textContent = label + (currentIssue === latestIssue ? " · 最新一期" : "");
   byId("issue-dates").textContent = currentIssue.reviewDates + " 复盘　" + currentIssue.outlookDates + " 展望";
+  renderHighlights();
   byId("overview-review").textContent = currentIssue.review;
   byId("overview-outlook").textContent = currentIssue.outlook;
   byId("overview-note").textContent = currentIssue.note;
