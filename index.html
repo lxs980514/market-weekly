@@ -106,6 +106,37 @@ input::placeholder{color:#5d6c64}
 .highlight-reason{color:var(--mute)}
 .highlight-note{margin:0;padding:9px 16px}
 @media(max-width:620px){.highlight-row{grid-template-columns:1fr;gap:8px;padding:12px}.highlights-heading{padding:10px 12px}.highlights-heading span{display:none}.highlight-note{padding:9px 12px}}
+.market-views{margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.market-views-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;cursor:pointer;padding:13px 16px;background:var(--soft);font-size:1.1rem;font-weight:750;color:var(--green);list-style:none}
+.market-views-heading::-webkit-details-marker{display:none}
+.market-views-heading::before{content:"▾";font-size:.875rem}
+.market-views:not([open]) .market-views-heading::before{content:"▸"}
+.market-views-heading span:first-of-type{flex:1}
+.market-view-count,.market-view-dates{font-size:.8125rem;font-weight:500;color:var(--mute)}
+.market-view-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 16px;border-block:1px solid var(--line);font-size:.875rem}
+.market-view-toolbar label{font-weight:650}
+.market-view-toolbar select{min-height:34px}
+.market-view-dates{margin-left:auto}
+.market-view-table-wrap{overflow-x:auto}
+.market-view-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;text-align:left}
+.market-view-table th,.market-view-table td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+.market-view-table thead th{background:#f2f5ef;color:var(--green);font-weight:750}
+.market-view-table thead th:first-child{width:17%}
+.market-view-table thead th:nth-child(2),.market-view-table thead th:nth-child(3){width:26%}
+.market-view-table th.bull-heading{color:#9f2820}
+.market-view-table th.bear-heading{color:#225e37}
+.market-view-table tbody th{font-weight:750}
+.market-view-table tbody tr:nth-child(even){background:#f9faf6}
+.market-view-table ul{padding-left:16px;margin:0}
+.market-view-table li+li{margin-top:4px}
+.market-view-product-group{display:block;margin-top:3px;color:var(--mute);font-size:.75rem;font-weight:500}
+.market-view-stance{display:inline-block;border-radius:4px;padding:1px 7px;font-weight:750;margin-bottom:4px}
+.market-view-stance.bull{color:#9f2820;background:#fae5e1}
+.market-view-stance.bear{color:#225e37;background:#e2eee5}
+.market-view-stance.mixed{color:#77501f;background:#f2e9d6}
+.market-view-comment,.market-view-trigger{margin:0;line-height:1.5}
+.market-view-trigger{margin-top:5px;color:var(--mute);font-size:.8125rem}
+@media (max-width:720px){.market-view-table,.market-view-table tbody,.market-view-table tr,.market-view-table td,.market-view-table tbody th{display:block;width:100%}.market-view-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.market-view-table tr{padding:9px 12px;border-bottom:1px solid var(--line)}.market-view-table th,.market-view-table td{border:0;padding:4px 0}.market-view-table td::before{content:attr(data-label);display:block;font-size:.8125rem;font-weight:750;margin:2px 0;color:var(--mute)}.market-view-table td[data-label="利多因素"]::before{color:#9f2820}.market-view-table td[data-label="利空因素"]::before{color:#225e37}.market-view-product-group{display:inline;margin-left:6px}.market-view-dates{margin-left:0}.market-views-heading{padding:10px 12px}}
 .overview{margin-top:15px;padding:11px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-size:.875rem}
 .overview summary{font-weight:750;cursor:pointer}
 .overview p{margin:6px 0 0}
@@ -166,6 +197,20 @@ input::placeholder{color:#5d6c64}
       <div class="highlights-grid" id="highlights-list"></div>
       <p class="highlight-note">利多利空为基于本期信息的条件性市场判断，点击事件标题可查看详细分析及来源。</p>
     </section>
+    <details id="market-views" class="market-views" open hidden>
+      <summary class="market-views-heading"><span>品种多空因素与本周判断</span><span id="market-view-count" class="market-view-count"></span></summary>
+      <div class="market-view-toolbar">
+        <label for="market-view-group">品种板块</label><select id="market-view-group" aria-label="按品种板块查看多空因素"></select>
+        <span id="market-view-dates" class="market-view-dates"></span>
+      </div>
+      <div class="market-view-table-wrap">
+        <table class="market-view-table">
+          <thead><tr><th scope="col">品种</th><th scope="col" class="bull-heading">利多因素</th><th scope="col" class="bear-heading">利空因素</th><th scope="col">综合判断与验证信号</th></tr></thead>
+          <tbody id="market-view-rows"></tbody>
+        </table>
+      </div>
+      <p class="highlight-note">综合判断基于对应期报告的事实及数据，验证信号用于跟踪观点是否需要调整。</p>
+    </details>
     <div class="search-line">
       <select id="scope" aria-label="搜索范围">
         <option value="issue">本期</option>
@@ -3030,6 +3075,302 @@ input::placeholder{color:#5d6c64}
             "reason": "成本支撑及终端需求"
           }
         ]
+      }
+    ],
+    "marketViews": [
+      {
+        "group": "能化",
+        "product": "原油（SC/Brent/WTI）",
+        "bull": [
+          "IEA下调供应预测、霍尔木兹通航风险"
+        ],
+        "bear": [
+          "美国商业原油连增五周、成品油累库"
+        ],
+        "stance": "高波动震荡",
+        "view": "供应风险提高近端上行弹性，库存压制中期。",
+        "trigger": "看通航、装船、运费、EIA库存。"
+      },
+      {
+        "group": "能化",
+        "product": "天然橡胶（RU/NR）",
+        "bull": [
+          "青岛去库、轮胎开工改善",
+          "11月进口同比下降"
+        ],
+        "bear": [
+          "全国社会库存及上期所库存增加",
+          "轮胎成品库存天数增加"
+        ],
+        "stance": "震荡",
+        "view": "低库存的区域支撑与全国累库对冲。",
+        "trigger": "看青岛、全国库存、轮胎开工与到港。"
+      },
+      {
+        "group": "贵金属",
+        "product": "黄金（AU）",
+        "bull": [
+          "央行连续增持、全球避险需求"
+        ],
+        "bear": [
+          "美联储利率中值上修、11月全球黄金ETF净流出"
+        ],
+        "stance": "高波动震荡",
+        "view": "反弹取决于美元与实际利率回落。",
+        "trigger": "实际利率、美元及基金流向。"
+      },
+      {
+        "group": "贵金属",
+        "product": "白银（AG）",
+        "bull": [
+          "避险与黄金联动"
+        ],
+        "bear": [
+          "利率偏紧、工业需求不确定"
+        ],
+        "stance": "高波动震荡",
+        "view": "银价波动突出，关注宏观和工业需求共振。",
+        "trigger": "实际利率及制造业订单。"
+      },
+      {
+        "group": "有色金属",
+        "product": "铜（CU）",
+        "bull": [
+          "电解铜产量同比下降、矿端TC为负"
+        ],
+        "bear": [
+          "SHFE铜库存周增10057吨、外部货币环境偏紧"
+        ],
+        "stance": "震荡偏弱",
+        "view": "库存压力与精矿供应约束并存。",
+        "trigger": "库存、现货升水及铜矿TC。"
+      },
+      {
+        "group": "有色金属",
+        "product": "铝（AL）",
+        "bull": [
+          "1–11月铝材出口累计同比增16.7%"
+        ],
+        "bear": [
+          "SHFE铝库存周增6481吨",
+          "需求回升待验证"
+        ],
+        "stance": "震荡偏弱",
+        "view": "看出口订单、库存与近月价差。",
+        "trigger": "现货升贴水、下游加工与LME前月规则。"
+      },
+      {
+        "group": "有色金属",
+        "product": "锌、锡（ZN/SN）",
+        "bull": [
+          "同期交易所去库"
+        ],
+        "bear": [
+          "工业需求与利率压力"
+        ],
+        "stance": "震荡",
+        "view": "库存下降可能支持近端，细分供需信息有限。",
+        "trigger": "同口径库存、加工费及现货。"
+      },
+      {
+        "group": "有色金属",
+        "product": "镍（NI）",
+        "bull": [
+          "格林美印尼项目拟检修25天，影响项目约70%产量",
+          "交易所去库"
+        ],
+        "bear": [
+          "宏观偏紧、实际供需缺口尚待核实"
+        ],
+        "stance": "震荡",
+        "view": "关注项目减量而非直接外推全球供应。",
+        "trigger": "项目实际出产、精炼镍库存。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "铁矿石（I）",
+        "bull": [
+          "铁水周增1.62万吨、45港矿库周减106.06万吨"
+        ],
+        "bear": [
+          "螺纹表需转降、钢厂利润压力"
+        ],
+        "stance": "震荡",
+        "view": "近端炉料需求支撑，成材端制约。",
+        "trigger": "铁水、钢厂利润、港口库存。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "钢材（RB/HC）",
+        "bull": [
+          "11月钢材出口环比增8.8%、政策扩内需"
+        ],
+        "bear": [
+          "螺纹表需回落、厂库转增",
+          "热卷产量增加"
+        ],
+        "stance": "震荡偏弱",
+        "view": "淡季终端需求压力仍待改善。",
+        "trigger": "冬储、成交与厂社库。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "焦煤（JM）",
+        "bull": [
+          "高炉复产带动原料需求"
+        ],
+        "bear": [
+          "蒙煤通关恢复千车、焦企原料库存增长"
+        ],
+        "stance": "震荡",
+        "view": "供应增加与炉料需求回升对冲。",
+        "trigger": "口岸通关、焦企采购、铁水。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "焦炭（J）",
+        "bull": [
+          "独立焦企小幅减产、铁水回升"
+        ],
+        "bear": [
+          "焦企焦炭库存增加1.15万吨、成材需求偏弱"
+        ],
+        "stance": "震荡",
+        "view": "低利润与需求分化，需看钢厂采购。",
+        "trigger": "焦企库存、钢厂库存、提涨提降。"
+      },
+      {
+        "group": "新能源",
+        "product": "碳酸锂（LC）",
+        "bull": [
+          "周产减1299吨、样本库存降2414吨",
+          "新能源车销量同比增12.5%"
+        ],
+        "bear": [
+          "注册仓单从9183手增至13098手"
+        ],
+        "stance": "区间震荡",
+        "view": "供应收缩与可交割资源增加相互作用。",
+        "trigger": "现货成交、样本库存、仓单。"
+      },
+      {
+        "group": "新能源",
+        "product": "多晶硅（PS）",
+        "bull": [
+          "11月减产已落地"
+        ],
+        "bear": [
+          "部分12月检修取消或推迟"
+        ],
+        "stance": "震荡",
+        "view": "后续供给收缩程度待确定。",
+        "trigger": "企业复产与排产、实际库存。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "豆粕（M）",
+        "bull": [
+          "美豆出口净销售226.9万吨、南美天气分化"
+        ],
+        "bear": [
+          "USDA美豆期末库存维持3亿蒲",
+          "油厂库存偏高"
+        ],
+        "stance": "震荡",
+        "view": "关注中国采购兑现与南美供给。",
+        "trigger": "天气、装船与国内油厂库存。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "棕榈油（P）",
+        "bull": [
+          "12月上旬高频减产约8.2%、出口改善"
+        ],
+        "bear": [
+          "马来西亚11月库存约370万吨创新高"
+        ],
+        "stance": "震荡",
+        "view": "边际减产与高库存博弈。",
+        "trigger": "产量、出口及MPOB月报。"
+      },
+      {
+        "group": "农副产品",
+        "product": "生猪（LH）",
+        "bull": [
+          "母猪样本存栏环比下降1.55%、节前需求"
+        ],
+        "bear": [
+          "生产效率、出栏体重及冻品库存约束"
+        ],
+        "stance": "震荡",
+        "view": "产能去化与现实供给仍需区分。",
+        "trigger": "出栏、屠宰量与冻品库存。"
+      },
+      {
+        "group": "农副产品",
+        "product": "鸡蛋（JD）",
+        "bull": [
+          "节前备货可能支撑"
+        ],
+        "bear": [
+          "流通库存由1.55天升至1.76天、下游谨慎"
+        ],
+        "stance": "震荡偏弱",
+        "view": "需求支撑需现货成交确认。",
+        "trigger": "产销区库存、走货及新开产。"
+      },
+      {
+        "group": "农副产品",
+        "product": "玉米（C）",
+        "bull": [
+          "政策及节前采购可能支撑"
+        ],
+        "bear": [
+          "年产量约3.10亿吨、同比增2.9%",
+          "新粮上市"
+        ],
+        "stance": "震荡偏弱",
+        "view": "新粮供应压制现货，关注地区到货。",
+        "trigger": "售粮进度、深加工与港口库存。"
+      },
+      {
+        "group": "农副产品",
+        "product": "白糖（SR）",
+        "bull": [
+          "广西开榨糖厂同比少9家"
+        ],
+        "bear": [
+          "11月底广西新糖产量同比多9.70万吨"
+        ],
+        "stance": "震荡",
+        "view": "开榨节奏与供应增量并存，短期看销售。",
+        "trigger": "糖厂出糖、新糖库存与销售。"
+      },
+      {
+        "group": "农副产品",
+        "product": "棉花（CF）",
+        "bull": [
+          "USDA下调全球和美国棉花产量及美棉期末库存"
+        ],
+        "bear": [
+          "纺织终端需求及宏观利率约束"
+        ],
+        "stance": "震荡偏强",
+        "view": "供给预测下降提供支撑，需求需要确认。",
+        "trigger": "纺织订单与棉花库存。"
+      },
+      {
+        "group": "农副产品",
+        "product": "苹果（AP）",
+        "bull": [
+          "全国冷库周去库4.94万吨，去库速度加快"
+        ],
+        "bear": [
+          "冷库总库存仍高、消费需求待兑现"
+        ],
+        "stance": "震荡",
+        "view": "去库边际改善但需持续消化库存。",
+        "trigger": "主产区冷库出货、销区批发与节日消费。"
       }
     ]
   },
@@ -8855,6 +9196,486 @@ input::placeholder{color:#5d6c64}
           }
         ]
       }
+    ],
+    "marketViews": [
+      {
+        "group": "股指国债",
+        "product": "股指期货（IF/IH/IC/IM）",
+        "bull": [
+          "政策稳市、宽基ETF净流入",
+          "中央财办优化以旧换新"
+        ],
+        "bear": [
+          "社零同比仅0.5%、固投下滑",
+          "海外加息与年末资金扰动"
+        ],
+        "stance": "震荡偏强",
+        "view": "宽基有政策及资金支撑，风格可能分化，盈利兑现限制反弹高度。",
+        "trigger": "ETF份额持续增加、成交扩散及基差改善则增强；净流出扩大则转谨慎。"
+      },
+      {
+        "group": "股指国债",
+        "product": "国债期货（TS/TF/T/TL）",
+        "bull": [
+          "跨年逆回购及中期买断式操作",
+          "国内需求疲弱"
+        ],
+        "bear": [
+          "18日长端收益率回升、跨年资金价格与财政供给压力"
+        ],
+        "stance": "震荡",
+        "view": "配置需求与长端止盈博弈，久期较长品种波动更大。",
+        "trigger": "DR007回落、10/30年收益率下行偏强；资金紧张或供给放量偏弱。"
+      },
+      {
+        "group": "能化",
+        "product": "原油（SC/Brent/WTI）",
+        "bull": [
+          "霍尔木兹及伊拉克油轮风险",
+          "美国商业原油周减207.4万桶"
+        ],
+        "bear": [
+          "通航或替代路线恢复",
+          "战略储备释放与全球需求偏弱"
+        ],
+        "stance": "震荡偏强",
+        "view": "地缘风险是周内主导因素，库存及实际装船决定涨幅持续性。",
+        "trigger": "航运中断、近月升水走强则偏多；通航恢复及累库则降级。"
+      },
+      {
+        "group": "能化",
+        "product": "天然橡胶（RU/NR）",
+        "bull": [
+          "泰南降雨、国内停割",
+          "青岛库存周减0.79万吨，进口同比降24.9%"
+        ],
+        "bear": [
+          "全国社会库存增加0.7万吨",
+          "全钢胎开工边际下降"
+        ],
+        "stance": "震荡偏强",
+        "view": "原料和青岛现货有支撑，全国累库及轮胎淡季限制上涨空间。",
+        "trigger": "青岛去库与原料上涨延续才确认；到港增、轮胎降负则偏弱。"
+      },
+      {
+        "group": "能化",
+        "product": "顺丁橡胶（BR）",
+        "bull": [
+          "丁二烯报价上涨、顺丁现货资源偏紧"
+        ],
+        "bear": [
+          "轮胎厂采购谨慎",
+          "高成本可能挤压加工利润"
+        ],
+        "stance": "震荡偏强",
+        "view": "成本与供给驱动近端，需求兑现仍需观察。",
+        "trigger": "丁二烯供应、BR装置重启及厂库；若持续累库则下调。"
+      },
+      {
+        "group": "能化",
+        "product": "丁苯橡胶（SBR）",
+        "bull": [
+          "丁二烯成本上升",
+          "部分合成胶供应偏紧"
+        ],
+        "bear": [
+          "厂库1.95万吨连续两周累库",
+          "半钢胎采购有限"
+        ],
+        "stance": "震荡",
+        "view": "成本与成品累库对冲，关注价格向轮胎厂传导。",
+        "trigger": "丁苯库存下行及轮胎订单转强上调；累库持续下调。"
+      },
+      {
+        "group": "能化",
+        "product": "聚乙烯（LLDPE/L）",
+        "bull": [
+          "聚烯烃库存周减3.5万吨",
+          "油价及美石化事故风险"
+        ],
+        "bear": [
+          "PE周产增加0.84万吨",
+          "农膜包装膜需求偏弱"
+        ],
+        "stance": "震荡偏强",
+        "view": "成本驱动较强，供应恢复和终端淡季限制高度。",
+        "trigger": "油价与PE去库共振则强化；装置复产且库存转增则转弱。"
+      },
+      {
+        "group": "能化",
+        "product": "聚丙烯（PP）",
+        "bull": [
+          "商业库存周降3.69%、检修负荷低",
+          "丙烷及原油成本支撑"
+        ],
+        "bear": [
+          "塑编、BOPP需求偏弱",
+          "新产能及检修复产风险"
+        ],
+        "stance": "震荡偏强",
+        "view": "近端减产去库有支撑，远月受供给恢复约束。",
+        "trigger": "看PDH/MTO复产、商业库存和下游订单。"
+      },
+      {
+        "group": "能化",
+        "product": "聚氯乙烯（PVC/V）",
+        "bull": [
+          "华东华南库存周降4.55%、部分到货偏紧"
+        ],
+        "bear": [
+          "周产增1.41%",
+          "地产、管材型材及冬季施工疲弱"
+        ],
+        "stance": "震荡偏弱",
+        "view": "物流扰动提供近月支撑，但终端需求弱仍是主要制约。",
+        "trigger": "运输恢复后库存回升偏弱；出口和施工需求改善则修正。"
+      },
+      {
+        "group": "能化",
+        "product": "甲醇（MA）",
+        "bull": [
+          "港库周减6.11万吨",
+          "中东到货风险",
+          "外采MTO负荷升至60.51%"
+        ],
+        "bear": [
+          "MTO利润受高成本挤压",
+          "进口恢复或煤制供应补充"
+        ],
+        "stance": "震荡偏强",
+        "view": "沿海低库存与需求边际回升支撑近端，警惕装置再降负荷。",
+        "trigger": "港存持续下降及MTO稳定复产强化；进口恢复或MTO降负下调。"
+      },
+      {
+        "group": "贵金属",
+        "product": "黄金（AU）",
+        "bull": [
+          "地缘避险",
+          "SPDR持仓增加约17.17万盎司"
+        ],
+        "bear": [
+          "美欧日货币环境偏紧、美国就业数据偏强"
+        ],
+        "stance": "高波动震荡",
+        "view": "金融条件压制估值与避险需求相互抵消，关注美国PCE。",
+        "trigger": "实际利率下行及ETF增持偏强；核心PCE偏强则承压。"
+      },
+      {
+        "group": "贵金属",
+        "product": "白银（AG）",
+        "bull": [
+          "SLV持仓增约22.55万盎司",
+          "避险联动黄金"
+        ],
+        "bear": [
+          "高利率抑制估值",
+          "工业需求偏弱"
+        ],
+        "stance": "高波动震荡",
+        "view": "兼具金融和工业属性，短期宏观波动可能较大。",
+        "trigger": "美元、实际利率、白银ETF及工业订单。"
+      },
+      {
+        "group": "有色金属",
+        "product": "铜（CU）",
+        "bull": [
+          "智利Los Bronces停产10天",
+          "冶炼减产提议",
+          "SHFE库存降554吨"
+        ],
+        "bear": [
+          "固投偏弱、海外加息",
+          "减产实际规模待核实"
+        ],
+        "stance": "震荡偏强",
+        "view": "供应风险与加工费负值支撑，终端需求限制单边上涨。",
+        "trigger": "复产进展、精矿TC、精铜产量、库存和升水。"
+      },
+      {
+        "group": "有色金属",
+        "product": "铝（AL）",
+        "bull": [
+          "上期所周库存降5251吨",
+          "寒潮运输及电力成本风险"
+        ],
+        "bear": [
+          "地产施工走弱",
+          "物流恢复后到货可能增加"
+        ],
+        "stance": "震荡",
+        "view": "去库支撑现货，订单与能源保供决定持续性。",
+        "trigger": "铝锭铝棒库存、加工需求、电解铝及工业电价。"
+      },
+      {
+        "group": "有色金属",
+        "product": "锌（ZN）",
+        "bull": [
+          "SHFE周库存降19397吨",
+          "现货升水130升至290元/吨"
+        ],
+        "bear": [
+          "镀锌淡季与钢材需求弱",
+          "进口及库存回流风险"
+        ],
+        "stance": "震荡偏强",
+        "view": "近端供需偏紧，升水和持续去库是关键。",
+        "trigger": "七地社会库存、锌精矿TC及镀锌开工。"
+      },
+      {
+        "group": "有色金属",
+        "product": "镍（NI）",
+        "bull": [
+          "印尼配额收紧预期、矿石成本风险"
+        ],
+        "bear": [
+          "进口许可与来源扩展",
+          "上期所库存仍约9.93万吨"
+        ],
+        "stance": "震荡偏弱",
+        "view": "供应增量可缓和矿端预期，低需求与显性库存限制反弹。",
+        "trigger": "正式RKAB配额、菲律宾到货、镍铁与不锈钢排产。"
+      },
+      {
+        "group": "有色金属",
+        "product": "锡（SN）",
+        "bull": [
+          "SHFE周库存从2769降至1752吨",
+          "现货对供应扰动敏感"
+        ],
+        "bear": [
+          "电子需求与宏观利率约束",
+          "澳大利亚新矿获批属中长期供给"
+        ],
+        "stance": "震荡偏强",
+        "view": "近期低库存支撑，未来矿山增量尚不能缓解近端紧张。",
+        "trigger": "锡矿出口、国内冶炼、焊料需求与仓单。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "铁矿石（I）",
+        "bull": [
+          "冬储采购可能启动",
+          "钢厂疏港量上升"
+        ],
+        "bear": [
+          "铁水周减2.31万吨",
+          "45港库存增加97.37万吨"
+        ],
+        "stance": "震荡偏弱",
+        "view": "高库存与钢厂减产主导，冬储兑现可能缓和下行。",
+        "trigger": "铁水复产结合港口去库则修正；厂库累积则维持偏弱。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "钢材（RB/HC）",
+        "bull": [
+          "钢厂冬储安排、煤焦成本支撑"
+        ],
+        "bear": [
+          "表需下降快于供应",
+          "厂库连续两周上升，寒潮施工受限"
+        ],
+        "stance": "震荡偏弱",
+        "view": "螺纹需求偏淡，热卷仍需制造业订单验证，成本挤压钢厂利润。",
+        "trigger": "成交、表需、厂社库、冬储成交及钢厂利润。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "焦煤（JM）",
+        "bull": [
+          "山西停产39座",
+          "进口焦煤16港周减24.82万吨"
+        ],
+        "bear": [
+          "铁水减量",
+          "独立焦企焦煤库存增加20.4万吨"
+        ],
+        "stance": "震荡偏强",
+        "view": "供给收缩和冬储预期支撑，与铁水需求偏弱博弈。",
+        "trigger": "矿山复产、蒙煤通关及焦化采购；铁水继续降需下调。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "焦炭（J）",
+        "bull": [
+          "钢厂焦炭库存周减5.09万吨",
+          "焦煤成本及冬储"
+        ],
+        "bear": [
+          "高炉减产、终端成材偏弱、焦化补库影响成本"
+        ],
+        "stance": "震荡",
+        "view": "成本支撑与下游需求偏弱并存。",
+        "trigger": "焦炭提涨落地、铁水与钢厂原料库存天数。"
+      },
+      {
+        "group": "黑色金属",
+        "product": "动力煤（参考现货）",
+        "bull": [
+          "用电负荷14.53亿千瓦创新高、寒潮采暖"
+        ],
+        "bear": [
+          "电煤可用30天、保供措施及运力恢复"
+        ],
+        "stance": "震荡偏强",
+        "view": "需求进入高峰，现期仍有库存缓冲。",
+        "trigger": "日耗与库存天数、煤运、区域保供及冬季天气。"
+      },
+      {
+        "group": "新能源",
+        "product": "碳酸锂（LC）",
+        "bull": [
+          "周产减少1070吨、库存减2725吨",
+          "动力与储能电池需求较强"
+        ],
+        "bear": [
+          "矿端复产及年底备货结束风险",
+          "新增产能压力"
+        ],
+        "stance": "震荡偏强",
+        "view": "减产去库支持近端，关注正极订单和真实供给。",
+        "trigger": "正极排产及库存去化持续则强化；矿产与盐湖复产后转谨慎。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "大豆（A/B及进口大豆）",
+        "bull": [
+          "美国压榨处高位",
+          "南美天气风险及经贸采购预期"
+        ],
+        "bear": [
+          "阿根廷播种领先、墒情良好",
+          "南美产量尚无下调确认"
+        ],
+        "stance": "震荡",
+        "view": "天气与贸易定价优先，国产豆另取决于国内现货购销。",
+        "trigger": "南美降雨、产量预测、USDA成交装船及国内大豆库存。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "豆粕（M）",
+        "bull": [
+          "东北油厂豆粕库存周减1.71万吨",
+          "巴西天气分化"
+        ],
+        "bear": [
+          "进口到港预期",
+          "猪肉消费冲击或影响中期饲料需求"
+        ],
+        "stance": "震荡",
+        "view": "近月区域库存支撑，远月受南美供给及养殖需求制约。",
+        "trigger": "全国油厂压榨、豆粕库存、饲料提货及生猪产能。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "豆油（Y）",
+        "bull": [
+          "棕榈油减产带动油脂联动、能源成本与生柴需求"
+        ],
+        "bear": [
+          "美国大豆压榨处高位、可能增加豆油供应",
+          "国内终端需求待验证"
+        ],
+        "stance": "震荡偏强",
+        "view": "油脂板块受产地供给支撑，豆油自身库存决定强弱。",
+        "trigger": "油厂豆油库存、豆棕价差、出口及生柴政策。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "棕榈油（P）",
+        "bull": [
+          "马棕上半月减产约18%、出口增2.6%–6.1%"
+        ],
+        "bear": [
+          "产地库存基数及中国到港",
+          "高价限制消费替代"
+        ],
+        "stance": "震荡偏强",
+        "view": "产地供需边际改善，需MPOB月报确认。",
+        "trigger": "产量与出口高频调查、产地及中国库存、豆棕价差。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "菜籽油（OI）",
+        "bull": [
+          "近月流通货源偏紧、油脂联动"
+        ],
+        "bear": [
+          "后续菜籽买船到港改善供应预期"
+        ],
+        "stance": "震荡",
+        "view": "近远月可能分化，取决于实际进口和压榨节奏。",
+        "trigger": "到港、压榨、菜油库存及菜豆油价差。"
+      },
+      {
+        "group": "油脂油料",
+        "product": "菜粕（RM）",
+        "bull": [
+          "近月部分货源偏紧",
+          "豆粕联动"
+        ],
+        "bear": [
+          "远期菜籽到港宽松、水产饲料淡季"
+        ],
+        "stance": "震荡偏弱",
+        "view": "供应改善预期限制反弹，跨品种替代带来波动。",
+        "trigger": "菜籽卸货、菜粕库存、豆菜粕价差与饲料订单。"
+      },
+      {
+        "group": "农副产品",
+        "product": "生猪（LH）",
+        "bull": [
+          "节前备货、局部合规肉源供给或偏紧"
+        ],
+        "bear": [
+          "哈尔滨病猪事件冲击消费信心",
+          "猪源及冻品供给充足"
+        ],
+        "stance": "震荡偏弱",
+        "view": "需求风险遇上旺季，重点验证屠宰及鲜销是否偏离季节性。",
+        "trigger": "日均屠宰、白条鲜销率、冻品出库及东北销区价差。"
+      },
+      {
+        "group": "农副产品",
+        "product": "鸡蛋（JD）",
+        "bull": [
+          "降雪物流和元旦备货",
+          "潜在替代消费"
+        ],
+        "bear": [
+          "蛋鸡存栏较高、产区供应充足"
+        ],
+        "stance": "震荡",
+        "view": "局部到货偏紧支撑现货，天气恢复后供应压力或重现。",
+        "trigger": "产销区到货、蛋鸡淘汰与库存天数、终端成交。"
+      },
+      {
+        "group": "农副产品",
+        "product": "玉米（C）",
+        "bull": [
+          "雨雪扰动运输、局部销区到货不足"
+        ],
+        "bear": [
+          "新粮集中上市、基层季节性售粮"
+        ],
+        "stance": "震荡偏弱",
+        "view": "全国供应宽松压制，关注寒潮导致地区价差而非全面短缺。",
+        "trigger": "基层售粮、深加工到车、南北港口库存与饲料采购。"
+      },
+      {
+        "group": "农副产品",
+        "product": "白糖（SR）",
+        "bull": [
+          "巴西对华原糖出口同比大降、巴西累计产糖减少、广西冰冻风险"
+        ],
+        "bear": [
+          "泰国新榨季早期产糖增加",
+          "国产新糖集中上市"
+        ],
+        "stance": "震荡偏强",
+        "view": "进口缩量与天气风险提供短期支撑，新糖增供限制上涨。",
+        "trigger": "实际海关进口、广西冻害面积及糖厂开榨、工业库存。"
+      }
     ]
   }
 ]
@@ -9027,6 +9848,7 @@ function update() {
   byId("results-title").textContent = allIssues ? "跨周检索" : "本期条目";
   byId("overview").hidden = allIssues;
   byId("highlights").hidden = allIssues || !currentIssue.highlights?.length;
+  byId("market-views").hidden = allIssues || !currentIssue.marketViews?.length;
   byId("count").textContent = visible + " / " + inScope + " 条";
   document.getElementById("empty").hidden = visible !== 0;
   reset.disabled = !terms.length && !filters.rating && !filters.tags.size
@@ -9078,6 +9900,34 @@ function renderHighlights() {
   byId("highlights-list").replaceChildren(...items);
 }
 
+function renderMarketViews() {
+  const views = currentIssue.marketViews || [];
+  const group = byId("market-view-group").value;
+  const visible = views.filter(view => !group || view.group === group);
+  const rows = visible.map(view => {
+    const row = create("tr");
+    const product = create("th", "", view.product);
+    product.scope = "row";
+    product.append(create("span", "market-view-product-group", view.group));
+    const factorCell = (label, factors) => {
+      const cell = create("td");
+      cell.setAttribute("data-label", label);
+      const list = create("ul");
+      for (const factor of factors) list.append(create("li", "", factor));
+      cell.append(list);
+      return cell;
+    };
+    const judgment = create("td");
+    judgment.setAttribute("data-label", "综合判断与验证信号");
+    const direction = view.stance.includes("偏强") ? "bull" : view.stance.includes("偏弱") ? "bear" : "mixed";
+    judgment.append(create("span", "market-view-stance " + direction, view.stance), create("p", "market-view-comment", view.view), create("p", "market-view-trigger", "验证：" + view.trigger));
+    row.append(product, factorCell("利多因素", view.bull), factorCell("利空因素", view.bear), judgment);
+    return row;
+  });
+  byId("market-view-rows").replaceChildren(...rows);
+  byId("market-view-count").textContent = visible.length + " / " + views.length + " 项";
+}
+
 function readRoute() {
   const id = window.location.hash.slice(1);
   currentIssue = issueById.get(id) || latestIssue;
@@ -9094,6 +9944,11 @@ function readRoute() {
   byId("issue-kicker").textContent = label + (currentIssue === latestIssue ? " · 最新一期" : "");
   byId("issue-dates").textContent = currentIssue.reviewDates + " 复盘　" + currentIssue.outlookDates + " 展望";
   renderHighlights();
+  const groups = [...new Set((currentIssue.marketViews || []).map(view => view.group))];
+  byId("market-view-group").replaceChildren(createOption("全部品种", ""), ...groups.map(group => createOption(group, group)));
+  byId("market-view-group").value = "";
+  byId("market-view-dates").textContent = "展望 " + currentIssue.outlookDates;
+  renderMarketViews();
   byId("overview-review").textContent = currentIssue.review;
   byId("overview-outlook").textContent = currentIssue.outlook;
   byId("overview-note").textContent = currentIssue.note;
@@ -9116,6 +9971,7 @@ yearPicker.addEventListener("change", () => selectIssue(issues.find(issue => iss
 weekPicker.addEventListener("change", () => selectIssue(weekPicker.value));
 byId("latest").addEventListener("click", () => selectIssue(""));
 window.addEventListener("hashchange", readRoute);
+byId("market-view-group").addEventListener("change", renderMarketViews);
 scope.addEventListener("change", () => {
   byId("latest").disabled = !window.location.hash && scope.value === "issue";
   update();
