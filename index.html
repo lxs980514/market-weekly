@@ -87,9 +87,13 @@ input::placeholder{color:#5d6c64}
 .entry-source{margin-top:10px;font-size:.8125rem;color:var(--mute)}
 .entry-source{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:baseline}
 .highlights{margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.highlights-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
-.highlights-heading h2{font-size:1.1rem;margin:0;color:var(--green)}
-.highlights-heading span,.highlight-note{font-size:.8125rem;color:var(--mute)}
+.highlights-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;cursor:pointer;padding:13px 16px;background:var(--soft);font-size:1.1rem;font-weight:750;color:var(--green);list-style:none}
+.highlights-heading::-webkit-details-marker{display:none}
+.highlights-heading::before{content:"▾";font-size:.875rem}
+.highlights:not([open]) .highlights-heading::before{content:"▸"}
+.highlights[open] .highlights-heading{border-bottom:1px solid var(--line)}
+.highlights-heading span:first-of-type{flex:1}
+.summary-count,.highlight-note{font-size:.8125rem;color:var(--mute);font-weight:500}
 .highlights-grid{display:grid}
 .highlight-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:13px 22px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .highlight-title{display:flex;align-items:flex-start;gap:8px;text-align:left;border:0;padding:0;background:none;color:var(--ink);font-weight:750;font-size:.95rem;line-height:1.45}
@@ -105,7 +109,7 @@ input::placeholder{color:#5d6c64}
 .highlight-direction.mixed{background:#f2e9d6;color:#77501f}
 .highlight-reason{color:var(--mute)}
 .highlight-note{margin:0;padding:9px 16px}
-@media(max-width:620px){.highlight-row{grid-template-columns:1fr;gap:8px;padding:12px}.highlights-heading{padding:10px 12px}.highlights-heading span{display:none}.highlight-note{padding:9px 12px}}
+@media(max-width:620px){.highlight-row{grid-template-columns:1fr;gap:8px;padding:12px}.highlights-heading{padding:10px 12px}.highlights-heading .summary-count{white-space:nowrap}.highlight-note{padding:9px 12px}}
 .market-views{margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .market-views-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;cursor:pointer;padding:13px 16px;background:var(--soft);font-size:1.1rem;font-weight:750;color:var(--green);list-style:none}
 .market-views-heading::-webkit-details-marker{display:none}
@@ -192,12 +196,12 @@ input::placeholder{color:#5d6c64}
 <noscript><p class="wrap">请启用 JavaScript，以浏览和检索周报档案。</p></noscript>
 <main class="wrap layout">
   <section aria-labelledby="results-title">
-    <section id="highlights" class="highlights" aria-labelledby="highlights-title" hidden>
-      <div class="highlights-heading"><h2 id="highlights-title">本期重点事件</h2><span>品种方向与核心逻辑</span></div>
+    <details id="highlights" class="highlights" aria-labelledby="highlights-title" hidden>
+      <summary class="highlights-heading"><span id="highlights-title">本期重点事件</span><span id="highlights-count" class="summary-count"></span></summary>
       <div class="highlights-grid" id="highlights-list"></div>
       <p class="highlight-note">利多利空为基于本期信息的条件性市场判断，点击事件标题可查看详细分析及来源。</p>
-    </section>
-    <details id="market-views" class="market-views" open hidden>
+    </details>
+    <details id="market-views" class="market-views" hidden>
       <summary class="market-views-heading"><span>品种多空因素与本周判断</span><span id="market-view-count" class="market-view-count"></span></summary>
       <div class="market-view-toolbar">
         <label for="market-view-group">品种板块</label><select id="market-view-group" aria-label="按品种板块查看多空因素"></select>
@@ -9898,6 +9902,7 @@ function renderHighlights() {
     return row;
   }).filter(Boolean);
   byId("highlights-list").replaceChildren(...items);
+  byId("highlights-count").textContent = items.length + " 项";
 }
 
 function renderMarketViews() {
