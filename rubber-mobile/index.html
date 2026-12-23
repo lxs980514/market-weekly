@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>橡胶研究工作台 · 只读分享版</title>
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+[hidden] { display: none !important; }
+:root {
+  font-family: Inter, 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  color: #303840;
+  background: #f6f7f8;
+  --muted: #66727d;
+  --line: #e3e7eb;
+  --accent: #526c82;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { margin: 0 0 17px; font-size: 24px; letter-spacing: -.025em; }
+h2 { margin: 0 0 14px; font-size: 18px; }
+p { line-height: 1.65; }
+.muted, small { color: var(--muted); }
+.shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  background: #eaf0f4;
+  border-right: 1px solid #dbe3e9;
+  padding: 19px 14px;
+  min-width: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 3px 19px;
+  color: #354b5b;
+}
+.mark {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  overflow: hidden;
+}
+.mark img {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 126px;
+  max-width: none;
+  height: auto;
+  transform: translateY(-50%);
+}
+nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; }
+nav button { border: 1px solid transparent; text-align: left; background: transparent; padding: 7px 9px; font-size: 13px; }
+nav button[data-page='analysis'] { grid-column: 1 / -1; text-align: center; }
+nav button.active { background: #526c82; color: #fff; }
+main { width: min(1400px, 100%); padding: 27px 24px 60px; margin-inline: auto; min-width: 0; }
+.panel, .stat { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 18px; }
+.sidebar .panel { padding: 12px; border-radius: 9px; }
+.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 0 0 14px; }
+.stat span { font-size: 12px; color: var(--muted); display: block; }
+.stat strong { display: block; font: 600 25px Inter, "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; margin-top: 6px; overflow-wrap: anywhere; }
+.stat strong.date { font-size: 19px; }
+.controls, .date-fields { display: grid; gap: 10px; }
+.date-fields { margin-top: 10px; }
+.field { display: grid; gap: 5px; min-width: 0; font-size: 12px; color: var(--muted); }
+.field-head, .page-heading, .year-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.field-head button, .year-heading button { font-size: 12px; padding: 3px 7px; }
+.range-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.range-pair select { width: 100%; }
+.year-field { border: 0; padding: 0; margin: 0; min-width: 0; }
+.year-field legend { padding: 0; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.year-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(67px,1fr)); gap: 3px 4px; max-height: 114px; overflow: auto; margin-top: 5px; }
+.year-options label { display: flex; align-items: center; gap: 3px; font-size: 11px; white-space: nowrap; }
+.year-options input { min-height: auto; margin: 0; accent-color: var(--accent); }
+.filters { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 15px; }
+.spacer { flex: 1; }
+select, input, button { font: inherit; }
+select, input { border: 1px solid #d2dce3; background: #fff; color: #36434c; border-radius: 7px; padding: 8px 9px; min-height: 36px; min-width: 0; }
+select { text-overflow: ellipsis; }
+input[type=search] { width: min(26rem,100%); }
+button { cursor: pointer; border: 1px solid #d2dce3; border-radius: 7px; background: #fff; padding: 8px 12px; color: #455b6a; }
+button:disabled { opacity: .48; cursor: default; }
+button.primary { color: white; background: var(--accent); border-color: var(--accent); }
+.page-heading { margin-bottom: 14px; }
+.page-heading h1 { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.chartPanel { position: relative; }
+.chartPanel h2 { margin-bottom: 5px; text-align: center; color: #20302b; }
+.chartPanel #chartNote { text-align: center; color: #546b61; }
+.chart { display: block; width: 100%; height: clamp(320px, 53vh, 560px); touch-action: pan-y; }
+.chart-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px 15px; padding: 7px 0 0; font-size: 12px; color: #39594b; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.legend-line { width: 19px; height: 3px; border-radius: 2px; }
+.note { margin: 0; }
+.note:empty { display: none; }
+.warning { color: #983d2c; }
+.sections { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.sections .panel form > div { margin-top: 12px; }
+.review { margin-top: 16px; }
+.tablewrap { overflow: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+th, td { vertical-align: top; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+th { color: #455b6a; background: #f1f4f6; white-space: nowrap; }
+td button { padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+.pill { border-radius: 5px; background: #edf6ef; color: #27634f; padding: 3px 6px; font-size: 12px; }
+.pill.warn { background: #fbf2e6; color: #825623; }
+.tip-date { display: block; color: #d3e4dc; margin-bottom: 5px; }
+.tip-value { font-size: 13px; font-weight: 650; }
+.tip { position: absolute; white-space: nowrap; pointer-events: none; background: #14342c; color: #fff; font: 12px Inter, "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; padding: 8px; border-radius: 6px; display: none; }
+.feedback { min-height: 1.5em; color: #66727d; margin-bottom: 8px; }
+details { margin-top: 5px; }
+a { color: #526c82; }
+@media (max-width: 810px) {
+  .shell { grid-template-columns: 210px minmax(0,1fr); }
+  main { padding-inline: 15px; }
+  .sections { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .shell { display: block; }
+  .sidebar { border-right: 0; border-bottom: 1px solid #dbe3e9; padding: 13px; }
+  .brand { margin-bottom: 8px; }
+  nav { grid-template-columns: repeat(2,1fr); margin-bottom: 9px; }
+  nav button { text-align: center; }
+  main { padding: 17px 12px 45px; }
+  .stats { gap: 5px; }
+  .stat { padding: 8px 7px; min-height: 57px; }
+  .stat strong, .stat strong.date { font-size: 14px; }
+  .chart { height: 290px; }
+}
+.indicator-button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+  align-items: center;
+  gap: 6px;
+}
+.indicator-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.indicator-button::after { content: '⌄'; color: var(--muted); }
+.adjustments { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 11px; }
+.adjustments summary { cursor: pointer; font-size: 13px; color: #455b6a; }
+.adjustments .checks { display: flex; align-items: center; gap: 6px; }
+.adjustments input[type=checkbox] { accent-color: var(--accent); min-height: auto; margin: 0; }
+.adjustments input[type=number] { width: 100%; }
+#indicatorDialog {
+  width: min(700px,calc(100vw - 24px));
+  max-height: min(710px,calc(100dvh - 24px));
+  padding: 0;
+  color: #303840;
+  border: 1px solid #d5dfe6;
+  border-radius: 15px;
+  box-shadow: 0 25px 85px #32485830;
+}
+#indicatorDialog::backdrop { background: #33465355; }
+.dialog-shell { display: grid; grid-template-rows: auto auto minmax(100px,1fr); max-height: min(690px,calc(100dvh - 26px)); }
+.dialog-head { padding: 18px 18px 0; margin: 0; }
+.dialog-head h2 { margin: 0; }
+.picker-tools { padding: 14px 18px 11px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
+.picker-tools input { width: 100%; }
+.facet-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.source-filters { margin-top: 0; }
+.comparison-panel { margin-bottom: 14px; }
+.comparison-controls { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+.comparison-panel h2, .comparison-panel #comparisonStatus { text-align: center; }
+#comparisonCanvas { display: block; width: 100%; }
+.comparison-choices { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 14px; font-size: 13px; }
+.comparison-choices label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.comparison-choices input { min-height: auto; margin: 0; accent-color: var(--accent); }
+.comparison-date-chip { padding: 4px 7px; font-size: 12px; background: #edf3f7; }
+
+
+.source-filters select { min-width: min(135px,26vw); }
+.picker-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.picker-tabs button { padding: 5px 8px; font-size: 12px; }
+.picker-tabs button[aria-pressed=true] { background: #526c82; color: #fff; border-color: #526c82; }
+.picker-list { padding: 2px 18px 14px; overflow: auto; }
+.picker-list h3 { font-size: 13px; color: var(--muted); margin: 13px 0 5px; }
+.picker-row { width: 100%; display: flex; justify-content: space-between; gap: 10px; text-align: left; margin: 0 0 4px; }
+.picker-row small { display: block; line-height: 1.5; overflow-wrap: anywhere; }
+.picker-row span:last-child { flex: none; color: var(--muted); font-size: 12px; }
+.picker-row[aria-current=true] { border-color: #7794aa; background: #edf3f7; }
+.chart-footnote { margin: 10px 0 0; color: #546b61; font-size: 11px; }
+.chat-workspace { display: grid; grid-template-columns: minmax(168px,230px) minmax(0,1fr); gap: 12px; align-items: start; }
+.chat-history { padding: 13px; min-width: 0; }
+.chat-history .field { margin-bottom: 9px; }
+.chat-history h2 { font-size: 16px; margin-bottom: 9px; }
+.chat-list { display: grid; gap: 5px; max-height: min(65vh,620px); overflow-y: auto; }
+.chat-history-item { text-align: left; display: grid; width: 100%; gap: 4px; min-width: 0; }
+.chat-history-item strong { font-size: 13px; overflow-wrap: anywhere; }
+.chat-history-item small { font-size: 11px; }
+.chat-history-item[aria-current=true] { background: #edf3f7; border-color: #b6cad9; }
+.chat-conversation { padding: 0; overflow: hidden; min-width: 0; }
+.chat-header { padding: 15px 17px 11px; border-bottom: 1px solid var(--line); }
+.chat-header h2 { font-size: 18px; margin: 0 0 3px; overflow-wrap: anywhere; }
+.chat-context { margin: 0; font-size: 12px; color: var(--muted); }
+.chat-messages { display: flex; flex-direction: column; gap: 12px; height: min(56vh,540px); min-height: 240px; overflow: auto; padding: 16px; }
+.chat-message { background: #f6f7f8; border: 1px solid #e3e7eb; border-radius: 10px; padding: 10px 12px; max-width: 96%; align-self: flex-start; overflow-wrap:anywhere; }
+.chat-message.from-user { background: #e5edf3; align-self: flex-end; }
+.chat-message.failed { color: #983d2c; }
+.chat-message-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.chat-message-body { white-space: pre-wrap; font-size: 14px; line-height: 1.7; }
+.chat-empty { margin: auto; text-align: center; }
+.chat-compose { padding: 12px 16px; border-top: 1px solid var(--line); }
+.chat-compose textarea { width: 100%; min-height: 74px; border-radius: 8px; padding: 10px; resize: vertical; border: 1px solid #d2dce3; font: inherit; color: #36434c; }
+.chat-compose-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 7px; }
+.chat-send-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.chat-effort { display: flex; align-items: center; gap: 6px; }
+.chat-effort select { min-height: 34px; }
+.chat-status { min-height: 1em; font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+@media(max-width:810px){
+  .chat-workspace { grid-template-columns: minmax(0,1fr); }
+  .chat-list { grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); max-height: 170px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><span class="mark"><img src="./brand-logo.png" alt="中泰期货"></span>橡胶研究工作台</div>
+  <p id="snapshotDate" class="muted" style="font-size:12px; margin:0 3px 12px">正在读取数据…</p><nav aria-label="栏目" id="nav"></nav>
+  <div class="panel" id="chartControls">
+    <div class="controls">
+      <div class="field"><span id="labelA">指标 A</span><input id="a" type="hidden"><button class="indicator-button" id="pickA" type="button" aria-haspopup="dialog" aria-labelledby="labelA nameA"><span id="nameA">选择指标 A</span></button></div>
+      <div class="field">
+        <div class="field-head"><span id="labelB">指标 B</span><button id="swap" type="button" aria-label="交换两条指标">交换 ⇄</button></div>
+        <input id="b" type="hidden"><button class="indicator-button" id="pickB" type="button" aria-haspopup="dialog" aria-labelledby="labelB nameB"><span id="nameB">单指标走势</span></button>
+      </div>
+      <label class="field">图表<select id="mode"><option value="trend">历史走势</option><option value="season">历史同期</option></select></label>
+    </div>
+    <details class="adjustments" id="adjustments" hidden>
+      <summary>汇率与税价口径</summary>
+      <div class="date-fields" id="fxControls" hidden>
+        <label class="field checks"><input id="fxEnabled" type="checkbox">美元报价按日换成人民币</label>
+        <label class="field" id="fxRateField" hidden>选用汇率<select id="fxSeries"></select></label>
+        <small id="fxUnavailable" hidden>当前数据库缺少美元兑人民币汇率。</small>
+      </div>
+      <div class="date-fields">
+        <label class="field">价差计算口径<select id="taxTarget"><option value="original">使用原报价</option><option value="net">统一不含税</option><option value="gross">统一含税</option></select></label>
+        <div class="date-fields" id="taxInputs" hidden>
+          <label class="field">A 的原报价<select id="taxA"><option value="">请选择</option><option value="gross">含税</option><option value="net">不含税</option><option value="exempt">免税</option></select></label>
+          <label class="field">B 的原报价<select id="taxB"><option value="">请选择</option><option value="gross">含税</option><option value="net">不含税</option><option value="exempt">免税</option></select></label>
+          <label class="field" id="rateField" hidden>换算税率 (%)<input id="vatRate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="填本次适用税率"></label>
+        </div>
+      </div>
+    </details>
+    <div class="date-fields" id="historyRange">
+      <label class="field">开始日期<input id="from" type="date"></label>
+      <label class="field">结束日期<input id="to" type="date"></label>
+    </div>
+    <div class="date-fields" id="seasonRange" hidden>
+      <div class="field">起始月日<div class="range-pair"><select id="fromMonth" aria-label="起始月"></select><select id="fromDay" aria-label="起始日"></select></div></div>
+      <div class="field">结束月日<div class="range-pair"><select id="toMonth" aria-label="结束月"></select><select id="toDay" aria-label="结束日"></select></div></div>
+      <fieldset class="year-field">
+        <legend>显示年份</legend>
+        <div class="year-heading"><button id="allYears" type="button">全选</button><button id="recentYears" type="button">近五年</button><button id="clearYears" type="button">清空</button></div>
+        <div id="yearOptions" class="year-options"></div>
+      </fieldset>
+    </div>
+  </div>
+</aside>
+<main>
+<section id="analysis">
+<div class="page-heading">
+  <h1>价差分析</h1>
+  <div class="actions"><button id="export" type="button" disabled>导出 CSV</button><button class="primary" id="exportPng" type="button" disabled>导出图片</button></div>
+</div>
+<div class="stats" id="stats"></div>
+<div class="panel chartPanel" id="chartPanel">
+<h2 id="chartTitle">按日期对齐</h2><p class="muted note" id="chartNote" aria-live="polite"></p>
+<canvas id="chart" class="chart" role="img" aria-label="指标走势图"></canvas>
+<div class="chart-legend" id="chartLegend" aria-label="图例"></div>
+<p class="chart-footnote" id="chartFootnote" hidden></p><div class="tip" id="tip"><span class="tip-date" id="tipDate"></span><strong class="tip-value" id="tipValue"></strong></div>
+</div>
+</section>
+<section id="source" hidden><h1 id="sourceTitle"></h1>
+<div class="panel comparison-panel" id="comparisonPanel" hidden>
+  <div class="comparison-controls"><div class="filters source-filters"><label class="field" id="comparisonGroupField">对比范围<select id="comparisonGroup"></select></label><label class="field" id="comparisonDateField">日期<select id="comparisonPeriod"></select></label><button type="button" id="comparisonAddPeriod">添加日期</button></div><button class="primary" id="comparisonExport" disabled>导出图片</button></div>
+  <div id="comparisonChoices" class="comparison-choices" aria-label="选择对比年份或日期"></div>
+  <h2 id="comparisonTitle">横向对比</h2><p class="muted note" id="comparisonStatus" aria-live="polite"></p>
+  <canvas id="comparisonCanvas" role="img" aria-label="指标横向柱状图" hidden></canvas>
+</div><div class="panel">
+<div class="filters source-filters"><label class="field">大类<select id="sourceMajor"></select></label><label class="field">细分<select id="sourceMinor"></select></label><label class="field">搜索指标<input id="search" type="search" placeholder="简称、全名或编码"></label><div class="spacer"></div></div>
+<p class="muted" id="sourceCount"></p><div class="tablewrap" id="sourceTable"></div>
+</div></section>
+</main>
+</div>
+<dialog id="indicatorDialog" aria-labelledby="pickerTitle">
+  <div class="dialog-shell">
+    <div class="page-heading dialog-head"><h2 id="pickerTitle">选择指标</h2><div class="actions"><button id="pickerClear" type="button" hidden>清除指标 B</button><button id="pickerClose" type="button">关闭</button></div></div>
+    <div class="picker-tools"><input id="pickerSearch" type="search" aria-label="搜索指标" placeholder="搜索简称、完整名称或指标编码"><div class="picker-tabs" id="pickerTabs" aria-label="指标分类"></div><div class="facet-row"><label class="field">大类<select id="pickerMajor"></select></label><label class="field">细分<select id="pickerMinor"></select></label></div></div>
+    <div class="picker-list" id="pickerList"></div>
+  </div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})();
+const twoYears=today.replace(/^\d{4}/,y=>Number(y)-2).replace(/(\d{4})-02-29$/,'$1-02-28');
+const number=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4});
+const fmt=n=>n==null?'—':number.format(n);
+const state={categories:[],series:[],history:[],chart:null,page:'analysis',group:'',request:0,hover:null,netBusy:false, seasonalData:null, seasonalKey:'', years:new Set(), yearChoice:'recent', manualKey:null, layout:null};
+const csvURL=p=>new URLSearchParams(p);
+let snapshot=null;
+const valueCache=new Map();
+async function downloadSnapshot(){
+  const response=await fetch('./snapshot.gzpart');
+  if(!response.ok)throw Error('数据快照暂未加载，请刷新重试。');
+  const bytes=await response.arrayBuffer();
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
+function observations(series,start,end){
+  if(!valueCache.has(series.id)){
+    let index=0;
+    const numbers=snapshot.values[series.id],points=[];
+    for(let i=0;i<numbers.length;i+=2){
+      index+=numbers[i];
+      points.push([snapshot.days[index],numbers[i+1]]);
+    }
+    valueCache.set(series.id,points);
+  }
+  return valueCache.get(series.id).filter(([day])=>day>=start&&day<=end);
+}
+function readChart(query){
+  const a=snapshot.series.find(s=>s.id===query.get('a'));
+  const b=query.get('b')?snapshot.series.find(s=>s.id===query.get('b')):null;
+  if(!a||(query.get('b')&&!b))throw Error('请选择有效指标');
+  if(b?.id===a.id)throw Error('请选择两条不同的指标');
+  const start=query.get('start')||'1990-01-01',end=query.get('end')||'9999-12-31';
+  const aPoints=observations(a,start,end);
+  if(!b)return {unit:a.unit,points:aPoints,missing:0,basis:[],fx_missing_days:[]};
+  const unit=s=>String(s.unit??'').normalize('NFKC').trim();
+  const units=[unit(a),unit(b)],prices=['元/吨','美元/吨'];
+  const basis=[],fxMissing=[];
+  const convert=units.map(u=>u==='美元/吨'&&Boolean(query.get('fx')));
+  let fxValues=new Map();
+  if(convert.some(Boolean)){
+    if(units.some(u=>!prices.includes(u)))throw Error('汇率换算支持美元/吨与元/吨报价');
+    const fx=snapshot.series.find(s=>s.id===query.get('fx'));
+    if(!fx||!['M0000185','M0067855'].includes(fx.code)||unit(fx)!=='人民币/美元')throw Error('请选择美元兑人民币汇率');
+    fxValues=new Map(observations(fx,start,end));
+    basis.push('同日换汇：'+(fx.code==='M0000185'?'美元兑人民币中间价':'美元兑人民币即期汇率'));
+    units.fill('元/吨');
+  }
+  if(units.includes('美元/吨')&&units.includes('元/吨'))throw Error('A、B 分别以美元/吨和元/吨报价，请开启按日换汇并选择汇率');
+  if(!units[0]||units[0]!==units[1])throw Error('两条指标的单位不同或缺失，请核对所选序列');
+  let factors=[1,1];
+  const target=query.get('tax')||'original';
+  const taxNames={gross:'含税',net:'不含税',exempt:'免税'};
+  if(target!=='original'){
+    if(!['gross','net'].includes(target)||!prices.includes(units[0]))throw Error('含税口径统一适用于价格序列');
+    const originals=['tax_a','tax_b'].map(key=>query.get(key));
+    if(originals.some(v=>!Object.hasOwn(taxNames,v)))throw Error('请选择 A、B 各自的原始含税口径');
+    const inputs=originals.map(v=>v==='exempt'?'net':v);
+    if(inputs.some(v=>v!==target)){
+      const raw=query.get('rate'),rate=Number(raw);
+      if(!raw?.trim()||!Number.isFinite(rate)||rate<0||rate>100)throw Error('请输入用于换算的税率百分数，范围 0 至 100');
+      const multiplier=1+rate/100;
+      factors=inputs.map(v=>v===target?1:target==='gross'?multiplier:1/multiplier);
+      basis.push('统一'+taxNames[target]+'（税率 '+rate+'%）');
+    }else basis.push('统一'+taxNames[target]);
+    if(originals.includes('exempt'))basis.push('A '+taxNames[originals[0]]+' / B '+taxNames[originals[1]]);
+  }
+  const av=new Map(aPoints),bv=new Map(observations(b,start,end));
+  const dates=[...new Set([...av.keys(),...bv.keys()])].sort();
+  const points=dates.map(day=>{
+    if(!av.has(day)||!bv.has(day))return [day,null];
+    const rate=fxValues.get(day);
+    if(convert.some(Boolean)&&!(rate>0)){fxMissing.push(day);return [day,null];}
+    const left=av.get(day)*(convert[0]?rate:1)*factors[0];
+    const right=bv.get(day)*(convert[1]?rate:1)*factors[1];
+    return [day,left-right];
+  });
+  return {unit:convert.some(Boolean)?'元/吨':a.unit,points,missing:points.filter(([,v])=>v===null).length,basis,fx_missing_days:fxMissing};
+}
+async function api(path){
+  if(!snapshot)throw Error('行情快照尚未载入');
+  const url=new URL(path,location.href);
+  if(url.pathname==='/api/inventory')return {categories:snapshot.categories,series:snapshot.series};
+  if(url.pathname==='/api/series')return readChart(url.searchParams);
+  throw Error('网页版只读');
+}
+
+function show(page,group=''){
+  state.page=page;state.group=group;
+  for(const id of ['analysis','source'])$(id).hidden=id!==page;
+  $('chartControls').hidden=page!=='analysis';
+  for(const btn of $('nav').children){const active=btn.dataset.page===page&&btn.dataset.group===group;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',active);}
+  if(page==='source'){$('search').value='';$('sourceMajor').value='';$('sourceMinor').value='';renderSource();}
+  if(page==='analysis')loadChart();
+}
+function buildNav(){
+  $('nav').replaceChildren();
+  const items=[['analysis','','价差分析'],['source','现货价格','现货价格'],['source','期货合约','期货价格'],
+    ['source','原料价格','原料价格'],['source','汇率持仓','汇率持仓'],
+    ...basicNavigation.map(group=>['source',group,group])];
+  for(const [page,group,label] of items){
+    const btn=document.createElement('button');btn.textContent=label;btn.dataset.page=page;btn.dataset.group=group;btn.onclick=()=>show(page,group);$('nav').append(btn);
+  }
+}
+const getSeries=id=>state.series.find(series=>series.id===$(id).value);
+const shownUnit=s=>s.unit||'待确认单位';
+const adjustmentUnit=s=>String(s?.unit??'').normalize('NFKC').trim();
+const supportedPrice=s=>['元/吨','美元/吨'].includes(adjustmentUnit(s));
+const picker={side:'a',category:'',opener:null};
+const basicNavigation=['周度库存','泰国降雨','全球产量','全球消费','全球平衡','种植开割'];
+function navigationGroup(series){
+  if(!series)return '';
+  if(series.category!=='基本面')return series.category;
+  if(series.sheet.startsWith('周度库存/'))return '周度库存';
+  if(series.sheet.startsWith('泰国降雨/'))return '泰国降雨';
+  if(series.sheet==='全球供需/分国产量')return '全球产量';
+  if(series.sheet==='全球供需/分地区消费')return '全球消费';
+  if(series.sheet==='全球供需/种植与开割面积'||series.sheet==='全球供需/单产')return '种植开割';
+  return '全球平衡';
+}
+function navigationCategories(){
+  return state.categories.flatMap(category=>category==='基本面'?basicNavigation:[category]);
+}
+
+function indicatorGroup(series){
+  if(series.category==='基本面')return series.sheet.split('/',2);
+  const name=series.name;
+  const find=(rules,fallback)=>rules.find(([,pattern])=>pattern.test(name))?.[0]||fallback;
+  if(series.category==='期货合约'){
+    const group=find([['BR · 顺丁橡胶',/丁二烯橡胶/],['NR · 20号胶',/20#|20号胶|标准胶/],['RU · 天然橡胶',/天然橡胶/]],'其他合约');
+    return [group,find([['主力合约',/主力/],['固定月份',/\d+合约/]],'其他')];
+  }
+  if(series.category==='原料价格'){
+    const group=find([['泰国原料',/合艾|泰国/],['云南原料',/云南|西双版纳/],['海南原料',/海南/]],'其他原料');
+    const type=find([['胶水 / 胶乳',/胶水|胶乳/],['杯胶 / 凝胶',/杯胶|凝胶/],['胶片',/胶片|烟片/],['胶块',/胶块/]],'其他');
+    return [group,type];
+  }
+  if(series.category==='汇率持仓'){
+    if(/持仓/.test(name))return ['期货持仓',find([['RU · 天然橡胶',/天然橡胶|\bRU\b/],['NR · 20号胶',/20号胶|\bNR\b/],['BR · 顺丁橡胶',/顺丁|丁二烯|\bBR\b/]],'汇总持仓')];
+    return ['汇率',find([['美元兑人民币',/美元/],['人民币兑泰铢',/泰/]],'其他币对')];
+  }
+  return [series.sheet,find([
+    ['远期现货',/远期/],['CIF 报价',/CIF/i],['国内出厂价',/出厂/],['青岛保税区',/青岛保税/],
+    ['国内市场价',/市场价|市场低端价/],
+  ],'其他')];
+}
+function selectChoices(control,choices,placeholder){
+  const active=control.value;
+  control.replaceChildren(new Option(placeholder,''),...choices.map(label=>new Option(label,label)));
+  if(choices.includes(active))control.value=active;
+  control.disabled=!choices.length;
+}
+function filterIndicators(series,majorId,minorId,query){
+  const major=$(majorId),minor=$(minorId);
+  const itemGroups=series.map(item=>({item,path:indicatorGroup(item)}));
+  const unique=values=>[...new Set(values)];
+  selectChoices(major,unique(itemGroups.map(({path})=>path[0])),'全部大类');
+  const top=major.value?itemGroups.filter(({path})=>path[0]===major.value):itemGroups;
+  selectChoices(minor,major.value?unique(top.map(({path})=>path[1])):[],'全部细分');
+  const tokens=query.trim().split(/\s+/).filter(Boolean).map(natural);
+  return top.filter(({item,path})=>{
+    if(minor.value&&path[1]!==minor.value)return false;
+    const haystack=natural([shortName(item),item.name,item.code,item.sheet,item.category,...path,item.unit].join(' '));
+    return tokens.every(token=>haystack.includes(token));
+  });
+}
+function natural(value){return String(value).normalize('NFKC').toLowerCase().replace(/\s+/g,'');}
+function drawPicker(){
+  const groups=new Map();
+  const pool=state.series.filter(series=>!picker.category||navigationGroup(series)===picker.category);
+  const visible=filterIndicators(pool,'pickerMajor','pickerMinor',$('pickerSearch').value);
+  for(const {item,path} of visible){
+    const key=[picker.category?'':navigationGroup(item),...path].filter(Boolean).join(' · ');
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(item);
+  }
+  for(const tab of $('pickerTabs').children)tab.setAttribute('aria-pressed',tab.dataset.category===picker.category);
+  const list=$('pickerList');
+  list.innerHTML=[...groups].map(([group,items])=>'<section><h3>'+esc(group)+'</h3>'+items.map(item=>
+    '<button class="picker-row" type="button" data-series="'+esc(item.id)+'" aria-current="'+(item.id===$(picker.side).value)+'">'+
+    '<span><strong>'+esc(shortName(item))+'</strong><small>'+esc(item.name)+(item.code?' · '+esc(item.code):'')+'</small></span>'+
+    '<span>'+esc(shownUnit(item))+'</span></button>'
+  ).join('')+'</section>').join('')||'<p class="muted">没有符合条件的指标</p>';
+  list.scrollTop=0;
+}
+function openPicker(side){
+  picker.side=side;
+  picker.category=navigationGroup(getSeries(side));
+  picker.opener=$(side==='a'?'pickA':'pickB');
+  $('pickerTitle').textContent='选择指标 '+side.toUpperCase();
+  $('pickerClear').hidden=side==='a'||!$(side).value;
+  $('pickerSearch').value='';$('pickerMajor').value='';$('pickerMinor').value='';
+  drawPicker();
+  $('indicatorDialog').showModal();
+  $('pickerSearch').focus();
+}
+function pickIndicator(side,id){
+  if($(side).value!==id){
+    $(side).value=id;
+    $(side==='a'?'taxA':'taxB').value='';
+    loadChart();
+  }
+}
+function updatePickerButtons(a,b){
+  for(const [id,item] of [['pickA',a],['pickB',b]]){
+    $(id).firstElementChild.textContent=item?shortName(item):id==='pickA'?'选择指标 A':'单指标走势';
+    $(id).title=item?.name||'';
+  }
+  $('swap').disabled=!a||!b;
+}
+function updateFxOptions(){
+  const saved=$('fxSeries').value;
+  const rates=state.series.filter(s=>['M0000185','M0067855'].includes(s.code)&&s.unit==='人民币/美元');
+  rates.sort((a,b)=>a.code.localeCompare(b.code));
+  $('fxSeries').innerHTML=rates.map(s=>'<option value="'+esc(s.id)+'">'+
+    (s.code==='M0000185'?'美元兑人民币中间价':'美元兑人民币即期汇率')+'</option>').join('');
+  if(rates.some(s=>s.id===saved))$('fxSeries').value=saved;
+  $('fxUnavailable').hidden=Boolean(rates.length);
+}
+function pricingOptions(a,b){
+  const both=supportedPrice(a)&&supportedPrice(b);
+  const canFX=both&&[a,b].some(s=>adjustmentUnit(s)==='美元/吨');
+  const mixed=canFX&&adjustmentUnit(a)!==adjustmentUnit(b);
+  const pairKey=(a?.id||'')+'/'+(b?.id||'');
+  $('adjustments').hidden=!both;
+  $('fxControls').hidden=!canFX;
+  $('fxRateField').hidden=!(canFX&&$('fxEnabled').checked);
+  if(pairKey!==state.pricingPair&&mixed)$('adjustments').open=true;
+  state.pricingPair=pairKey;
+  const target=both?$('taxTarget').value:'original';
+  $('taxInputs').hidden=target==='original';
+  const taxA=$('taxA').value,taxB=$('taxB').value;
+  const normalizeTax=original=>original==='exempt'?'net':original;
+  const needsRate=target!=='original'&&Boolean(taxA&&taxB)&&[taxA,taxB].some(original=>normalizeTax(original)!==target);
+  $('rateField').hidden=!needsRate;
+  return {fx:canFX&&$('fxEnabled').checked?$('fxSeries').value:'',tax:target,
+    tax_a:target==='original'?'':taxA,tax_b:target==='original'?'':taxB,rate:needsRate?$('vatRate').value:''};
+}
+$('pickerTabs').onclick=event=>{
+  const tab=event.target.closest('button[data-category]');
+  if(tab){picker.category=tab.dataset.category;$('pickerMajor').value='';$('pickerMinor').value='';drawPicker();}
+};
+$('pickerList').onclick=event=>{
+  const button=event.target.closest('button[data-series]');
+  if(button){pickIndicator(picker.side,button.dataset.series);$('indicatorDialog').close();}
+};
+$('pickerSearch').oninput=drawPicker;
+$('pickerMajor').onchange=()=>{$('pickerMinor').value='';drawPicker();};
+$('pickerMinor').onchange=drawPicker;
+$('pickA').onclick=()=>openPicker('a');$('pickB').onclick=()=>openPicker('b');
+$('pickerClose').onclick=()=>$('indicatorDialog').close();
+$('pickerClear').onclick=()=>{pickIndicator('b','');$('indicatorDialog').close();};
+$('indicatorDialog').onclose=()=>picker.opener?.focus();
+async function refresh(initial=false){
+  const data=await api('/api/inventory');Object.assign(state,data);
+  comparisonState.category='';
+  const a=$('a').value,b=$('b').value;
+  state.seasonalData=null;
+  updateFxOptions();
+  if(initial)$('pickerTabs').innerHTML=['',...navigationCategories()].map(category=>
+    '<button type="button" data-category="'+esc(category)+'" aria-pressed="false">'+esc(category||'全部')+'</button>'
+  ).join('');
+  if(initial){
+    buildNav();
+    const spot=state.series.find(s=>s.category==='现货价格'&&s.name.replace(/\s+/g,'').includes('STR20MIX')&&s.unit==='元/吨'&&!s.name.includes('远期')&&!s.name.includes('低端'));
+    const future=state.series.find(s=>s.category==='期货合约'&&s.name.includes('天然橡胶')&&s.name.includes('主力'));
+    $('a').value=spot?.id||future?.id||state.series[0]?.id||'';$('b').value=spot&&future?future.id:'';
+  }else{$('a').value=a;$('b').value=b;}
+}
+function table(cols,rows){return '<table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
+function renderSource(){
+  const pool=state.series.filter(series=>navigationGroup(series)===state.group);
+  syncComparison(state.group,pool);
+  const filtered=filterIndicators(pool,'sourceMajor','sourceMinor',$('search').value).map(({item})=>item);
+  $('sourceTitle').textContent=state.group==='期货合约'?'期货价格':state.group;$('sourceCount').textContent=filtered.length+' 条指标';
+  $('sourceTable').innerHTML=filtered.length?table(['指标','单位','覆盖日期','有效值',''],filtered.map(s=>[
+    esc(s.name)+'<br><small>'+esc([s.code,s.sheet,s.source].filter(Boolean).join(' · '))+'</small>',
+    esc(shownUnit(s)),esc((s.first||'—')+' 至 '+(s.last||'—')),fmt(s.points),
+    '<button data-view="'+esc(s.id)+'">查看走势</button>'
+  ])):'<p class="muted">没有符合条件的指标</p>';
+  $('sourceTable').querySelectorAll('button[data-view]').forEach(btn=>btn.onclick=()=>{$('a').value=btn.dataset.view;$('b').value='';$('taxA').value='';$('taxB').value='';show('analysis');});
+}
+const comparisonState={category:'',groups:[],request:0,rows:[],records:[],title:'',unit:'',selected:new Set(),periods:[]};
+function comparisonGroups(category,items){
+  const byCodes=codes=>items.filter(s=>codes.includes(Number(s.code.split(':').at(-1))));
+  if(category==='全球消费')return [
+    {label:'国家及主要经济体',items:byCodes([4,5,6,7,8,9,10,13,14,17,18])},
+    {label:'区域合计',items:byCodes([3,12,16])},
+    {label:'其他地区',items:byCodes([11,15,19])}
+  ];
+  if(category==='全球平衡')return [
+    {label:'供应、需求及库存',items:byCodes([16,18,20,21])},
+    {label:'同比及库消比',items:byCodes([17,19,22])}
+  ];
+  if(category==='全球产量')return [{label:'国家及地区',items}];
+  const groups=new Map();
+  for(const item of items){
+    const label=category==='种植开割'?item.name.split(':')[1]:item.sheet.split('/')[1];
+    if(!groups.has(label))groups.set(label,[]);
+    groups.get(label).push(item);
+  }
+  return [...groups].map(([label,items])=>({label,items}));
+}
+function comparisonName(item,category){
+  if(category==='全球消费')return item.name.replace(/^橡胶消费量\s*/, '');
+  if(category==='全球产量')return item.name.replace(/^天然橡胶产量\s*/, '');
+  if(category==='种植开割')return item.name.split(':')[0];
+  if(category==='泰国降雨')return item.name.replace(/^泰国\s*/,'').replace(/\s*累计降雨量$/,'');
+  return item.name;
+}
+function syncComparison(category,items){
+  const panel=$('comparisonPanel');panel.hidden=!basicNavigation.includes(category);
+  if(panel.hidden){comparisonState.category='';comparisonState.request++;return;}
+  if(comparisonState.category===category)return;
+  comparisonState.category=category;
+  comparisonState.selected=new Set();
+  comparisonState.groups=comparisonGroups(category,items).filter(group=>group.items.length);
+  $('comparisonGroup').replaceChildren(...comparisonState.groups.map((g,index)=>new Option(g.label,String(index))));
+  if(category==='泰国降雨'){
+    const index=comparisonState.groups.findIndex(g=>g.label==='南部东海岸');
+    if(index>=0)$('comparisonGroup').value=String(index);
+  }
+  $('comparisonGroupField').hidden=comparisonState.groups.length<2;
+  loadComparison();
+}
+async function loadComparison(){
+  const request=++comparisonState.request,category=comparisonState.category;
+  const group=comparisonState.groups[Number($('comparisonGroup').value)];
+  comparisonState.rows=[];comparisonState.records=[];comparisonState.periods=[];
+  $('comparisonChoices').replaceChildren();$('comparisonDateField').hidden=true;$('comparisonAddPeriod').hidden=true;
+  $('comparisonExport').disabled=true;$('comparisonCanvas').hidden=true;
+  $('comparisonStatus').textContent='正在读取数据…';
+  $('comparisonTitle').textContent=category+'横向对比';
+  if(!group?.items.length){$('comparisonStatus').textContent='暂无可比较的指标。';return;}
+  try{
+    const records=[];
+    for(let offset=0;offset<group.items.length;offset+=6){
+      const batch=await Promise.all(group.items.slice(offset,offset+6).map(async item=>{
+        const result=await api('/api/series?'+csvURL({a:item.id}));
+        return {item,points:new Map(result.points.filter(([,value])=>Number.isFinite(value)))};
+      }));
+      if(request!==comparisonState.request)return;
+      records.push(...batch);
+    }
+    comparisonState.records=records;
+    comparisonState.annual=group.items.every(isAnnualSeries);
+    const dates=[...new Set(records.flatMap(record=>[...record.points.keys()]))].sort().reverse();
+    comparisonState.dates=dates;
+    const selector=$('comparisonPeriod');
+    selector.replaceChildren(...dates.map(date=>new Option(comparisonState.annual?date.slice(0,4)+'年':date,date)));
+    $('comparisonDateField').hidden=comparisonState.annual;
+    $('comparisonAddPeriod').hidden=comparisonState.annual;
+    const selected=[...comparisonState.selected].filter(date=>dates.includes(date));
+    comparisonState.selected=new Set(selected.length?selected:dates.slice(0,3));
+    renderComparisonChoices();
+    const unit=group.items[0].unit;
+    comparisonState.unit=unit&&group.items.every(s=>s.unit===unit)?unit:'单位待确认';
+    updateComparison();
+  }catch(error){
+    if(request===comparisonState.request)$('comparisonStatus').textContent=error.message;
+  }
+}
+function periodLabel(date){return comparisonState.annual?date.slice(0,4)+'年':date;}
+function renderComparisonChoices(){
+  const choices=$('comparisonChoices');choices.replaceChildren();
+  if(comparisonState.annual){
+    for(const date of comparisonState.dates){
+      const label=document.createElement('label'),box=document.createElement('input');
+      box.type='checkbox';box.checked=comparisonState.selected.has(date);
+      box.onchange=()=>{if(box.checked)comparisonState.selected.add(date);else comparisonState.selected.delete(date);updateComparison();};
+      label.append(box,periodLabel(date));choices.append(label);
+    }
+  }else{
+    for(const date of [...comparisonState.selected].sort()){
+      const button=document.createElement('button');button.type='button';button.className='comparison-date-chip';
+      button.textContent=date+' ×';button.setAttribute('aria-label','移除 '+date);
+      button.onclick=()=>{comparisonState.selected.delete(date);renderComparisonChoices();updateComparison();};choices.append(button);
+    }
+  }
+}
+function comparisonPeriods(dates,annual){
+  return dates.map((date,index)=>({date,label:annual?date.slice(0,4)+'年':date,
+    color:annual?seasonColor(Number(date.slice(0,4))):(['#527A96','#cd681e','#176f49','#875194','#bd8b00','#b53632'][index]||'hsl('+((index*137+285)%360)+' 43% 38%)')}));
+}
+function comparisonRows(records,periods,category){
+  return records.map(({item,points})=>({name:comparisonName(item,category),values:periods.map(p=>points.get(p.date))}))
+    .filter(row=>row.values.some(Number.isFinite))
+    .sort((a,b)=>(b.values.findLast(Number.isFinite)??-Infinity)-(a.values.findLast(Number.isFinite)??-Infinity));
+}
+function updateComparison(){
+  const category=comparisonState.category;
+  const dates=[...comparisonState.selected].sort(),periods=comparisonPeriods(dates,comparisonState.annual);
+  const rows=comparisonRows(comparisonState.records,periods,category);
+  comparisonState.rows=rows;comparisonState.periods=periods;
+  const group=comparisonState.groups[Number($('comparisonGroup').value)];
+  comparisonState.title=category+'对比'+(comparisonState.groups.length>1?' · '+group.label:'');
+  $('comparisonTitle').textContent=comparisonState.title;
+  const missing=comparisonState.records.length*periods.length-rows.reduce((sum,r)=>sum+r.values.filter(Number.isFinite).length,0);
+  $('comparisonStatus').textContent=rows.length?(comparisonState.unit+(missing?' · '+missing+' 个指标日期无数据':'')):(dates.length?'所选日期暂无有效数据。':'请选择至少一个年份或日期。');
+  $('comparisonCanvas').hidden=!rows.length;
+  $('comparisonExport').disabled=!rows.length;
+  drawComparison();
+}
+function comparisonLegendRows(ctx,width,periods){
+  const lines=[];let entries=[],used=0;
+  for(const p of periods){
+    const size=ctx.measureText(p.label).width+34;
+    if(entries.length&&used+size>width-20){lines.push({entries,used});entries=[];used=0;}
+    entries.push({p,size});used+=size;
+  }
+  if(entries.length)lines.push({entries,used});
+  return lines;
+}
+const comparisonBarStep=22,comparisonGroupGap=12;
+function comparisonHeight(ctx,width,rows,periods,top=14){
+  ctx.font='12px '+chartFont;
+  return top+rows.length*(periods.length*comparisonBarStep+comparisonGroupGap)+comparisonLegendRows(ctx,width,periods).length*24+18;
+}
+function drawComparisonBars(ctx,width,rows,periods,top=14){
+  if(!rows.length||!periods.length)return;
+  const groupHeight=periods.length*comparisonBarStep+comparisonGroupGap;
+  const chartBottom=top+rows.length*groupHeight-comparisonGroupGap;
+  const titleFont=width<500?11:13;
+  ctx.font=titleFont+'px '+chartFont;
+  const labelWidth=Math.min(Math.max(...rows.map(r=>ctx.measureText(r.name).width))+18,width*.42);
+  const values=rows.flatMap(r=>r.values.filter(Number.isFinite)),min=Math.min(0,...values),max=Math.max(0,...values);
+  const span=max-min||1;
+  const left=labelWidth,right=Math.max(left+55,width-65),plot=right-left;
+  const x=value=>left+(value-min)/span*plot,zero=x(0);
+  ctx.strokeStyle='#dbe3e9';ctx.beginPath();ctx.moveTo(zero,top);ctx.lineTo(zero,chartBottom);ctx.stroke();
+  rows.forEach((row,i)=>{
+    const groupTop=top+i*groupHeight;
+    ctx.fillStyle='#405766';ctx.textAlign='right';ctx.textBaseline='middle';
+    ctx.fillText(row.name,left-9,groupTop+periods.length*comparisonBarStep/2,labelWidth-12);
+    row.values.forEach((value,index)=>{
+      const y=groupTop+index*comparisonBarStep+2;
+      if(Number.isFinite(value)){
+        const end=x(value),barWidth=Math.max(1,Math.abs(end-zero));
+        ctx.fillStyle=periods[index].color;ctx.fillRect(Math.min(zero,end),y,barWidth,17);
+        ctx.fillStyle='#36434c';ctx.textAlign='left';ctx.fillText(fmt(value),value>=0?end+6:zero+6,y+8.5,65);
+      }else{
+        ctx.fillStyle='#89939b';ctx.textAlign='left';ctx.fillText('—',zero+6,y+8.5);
+      }
+    });
+  });
+  ctx.font='12px '+chartFont;
+  comparisonLegendRows(ctx,width,periods).forEach((line,i)=>{
+    let x=(width-line.used)/2;
+    const y=chartBottom+22+i*24;
+    for(const {p,size} of line.entries){
+      ctx.fillStyle=p.color;ctx.fillRect(x,y-5,13,10);
+      ctx.fillStyle='#405766';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(p.label,x+18,y);x+=size;
+    }
+  });
+}
+async function drawComparison(){
+  const canvas=$('comparisonCanvas'),{rows,periods}=comparisonState;
+  if(!rows.length||canvas.hidden||$('comparisonPanel').hidden||state.page!=='source')return;
+  if(document.fonts)await document.fonts.load('400 13px '+chartFont,rows.map(r=>r.name).join('')).catch(()=>{});
+  if(rows!==comparisonState.rows||canvas.hidden||state.page!=='source')return;
+  const width=canvas.clientWidth,scale=window.devicePixelRatio||1;
+  if(!width)return;
+  const height=comparisonHeight(canvas.getContext('2d'),width,rows,periods);
+  canvas.style.height=height+'px';canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);drawComparisonBars(ctx,width,rows,periods);
+}
+$('comparisonGroup').onchange=loadComparison;
+$('comparisonAddPeriod').onclick=()=>{
+  const date=$('comparisonPeriod').value;if(!date)return;
+  comparisonState.selected.add(date);renderComparisonChoices();updateComparison();
+};
+$('comparisonExport').onclick=async()=>{
+  const {rows,title,unit,periods}=comparisonState;if(!rows.length)return;
+  if(document.fonts)await Promise.all([document.fonts.load('700 24px '+chartFont,title),document.fonts.load('400 13px '+chartFont,rows.map(r=>r.name).join(''))]).catch(()=>{});
+  const canvas=document.createElement('canvas'),width=1000;
+  const height=comparisonHeight(canvas.getContext('2d'),width-40,rows,periods,76);
+  const scale=Math.min(2,Math.sqrt(16000000/(width*height)));
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+  ctx.font='700 24px '+chartFont;ctx.fillStyle='#303840';ctx.textAlign='center';ctx.fillText(title,width/2,35,width-30);
+  ctx.font='13px '+chartFont;ctx.fillStyle='#66727d';ctx.fillText(unit,width/2,60);
+  ctx.save();ctx.translate(20,0);drawComparisonBars(ctx,width-40,rows,periods,76);ctx.restore();
+  canvas.toBlob(blob=>downloadFile(blob,safeName(title+' '+periods.map(p=>p.label).join('_'))+'.png'),'image/png');
+};
+new ResizeObserver(drawComparison).observe($('comparisonCanvas'));
+
+
+function stat(label,value,style=''){return '<div class="stat"><span>'+esc(label)+'</span><strong class="'+style+'">'+esc(value)+'</strong></div>';}
+const chartFont='Inter, "Noto Sans SC", -apple-system, sans-serif';
+function loadChartFonts(layout){
+  if(!layout?.valid||!document.fonts)return Promise.resolve();
+  const text=[layout.title,layout.period,layout.unit,layout.footnote,...layout.series.map(s=>s.label),'历史同期 历史走势 0123456789−.,%/'].join(' ');
+  return Promise.all([document.fonts.load('400 14px '+chartFont,text),document.fonts.load('700 28px '+chartFont,layout.title)]).catch(()=>{});
+}
+const trendColor='#527A96';
+const standardYearColors={2026:'#b53632',2025:'#cd681e',2024:'#203b76',2023:'#176f49',2022:'#bd8b00'};
+const otherYearColors=['#875194','#3d7888','#805c46','#9e4662','#597974','#6c637e'];
+const dayMs=86400000;
+const pad=value=>String(value).padStart(2,'0');
+const nominalStart=Date.UTC(2000,0,1);
+const ordinal=monthDay=>(Date.parse('2000-'+monthDay+'T00:00:00Z')-nominalStart)/dayMs;
+const dateOrdinal=day=>Date.parse(day+'T00:00:00Z')/dayMs;
+const dayLabel=position=>new Date(nominalStart+(position%366)*dayMs).toISOString().slice(5,10);
+const dateLabel=position=>new Date(position*dayMs).toISOString().slice(0,10);
+
+function shortName(series){
+  if(!series)return '';
+  if(series.category==='基本面')return series.name;
+  const name=series.name.replace(/[（(][日周月年][）)]$/,'');
+  const parts=name.split(/[:：]/).map(part=>part.trim()).filter(Boolean);
+  if(series.category==='期货合约'){
+    const product= name.includes('丁二烯橡胶')?'BR':/20#|20号胶|标准胶/.test(name)?'NR':name.includes('天然橡胶')?'RU':'';
+    const month=name.match(/(\d{2,4})合约/);
+    if(product&&(month||name.includes('主力')))return product+' '+(month?month[1]+(month[1].length===2?'月':''):'主力');
+  }
+  if(series.category==='汇率持仓'){
+    if(name.includes('持仓量'))return name.includes('INE20')?'NR 持仓':name.includes('天然橡胶')?'RU 持仓':/BR|顺丁|丁二烯/.test(name)?'BR 持仓':'汇总持仓';
+    const pair=name.includes('美元')?'美元兑人民币':name.includes('泰')?'人民币兑泰铢':'';
+    if(pair)return pair+(name.includes('中间价')?'中间价':'即期');
+  }
+  const currency=name.includes('美元')||series.unit==='美元/吨'?'美元':/人民币价/.test(name)?'人民币':'';
+  if(/STR\s*20\s*MIX/i.test(name)){
+    const basis=name.includes('远期')?(name.includes('低端')?'远期低端':'远期'):name.includes('CIF')?' CIF':'';
+    return '泰混'+basis+(currency||(series.unit==='元/吨'?'人民币':''));
+  }
+  if(/SMR\s*20\s*MIX/i.test(name)){
+    const basis=name.includes('远期')?'远期':name.includes('CIF')?' CIF':'';
+    return '马混'+basis+(currency||(series.unit==='元/吨'?'人民币':''));
+  }
+  const grade=parts.find(p=>/^(?:[A-Z]{2,}\s*\d.*?|\d{4}[A-Z]?|\d{1,2}#)$/.test(p));
+  const material=parts.find(p=>/全乳|烟片|胶水|杯胶|生胶片|胶块|园凝胶/.test(p));
+  const qualifier=parts.find(p=>/远期|低端|出厂|CIF|FOB/.test(p))?.replace(/人民币价|市场|现货|价格|价/g,'');
+  const place=parts.at(-1)?.replace('中国主港地区','中国主港').replace('青岛保税区','青岛保税').replace('西双版纳州','西双版纳');
+  const product=grade||material||parts[0];
+  const specifics=product===place?'':place;
+  return [...new Set([product,specifics,qualifier,currency].filter(Boolean))].join(' ');
+}
+
+function chartName(){
+  const get=id=>state.series.find(s=>s.id===$(id).value);
+  const a=get('a'),b=get('b');
+  let left=shortName(a),right=shortName(b);
+  if(left&&left===right&&a?.id!==b?.id){
+    const getSuffix=s=>s.code||s.sheet;
+    left+='（'+getSuffix(a)+'）';
+    right+='（'+getSuffix(b)+'）';
+  }
+  return left?(right?left+' − '+right:left):'选择指标';
+}
+
+function prepareMonthDay(){
+  for(const prefix of ['from','to']){
+    const month=$(prefix+'Month'),day=$(prefix+'Day');
+    month.innerHTML=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'月</option>').join('');
+    month.value=prefix==='from'?'1':'12';
+    updateDays(prefix);
+    day.value=prefix==='from'?'1':'31';
+    month.onchange=()=>{updateDays(prefix);loadChart();};
+    day.onchange=loadChart;
+  }
+}
+function updateDays(prefix){
+  const month=Number($(prefix+'Month').value),control=$(prefix+'Day');
+  const days=new Date(Date.UTC(2000,month,0)).getUTCDate();
+  const selected=Math.min(Number(control.value)||1,days);
+  control.innerHTML=Array.from({length:days},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'日</option>').join('');
+  control.value=selected;
+}
+function seasonWindow(){
+  const monthDay=prefix=>pad($(prefix+'Month').value)+'-'+pad($(prefix+'Day').value);
+  const start=ordinal(monthDay('from')),end=ordinal(monthDay('to'));
+  return {start,end:end<start?end+366:end,wrap:end<start};
+}
+function seasonGroups(points,range){
+  const result=new Map();
+  for(const [date,value] of points){
+    let year=Number(date.slice(0,4)),x=ordinal(date.slice(5));
+    if(range.wrap&&x<range.start){x+=366;year--;}
+    if(x<range.start||x>range.end)continue;
+    if(!result.has(year))result.set(year,[]);
+    result.get(year).push({date,x,value});
+  }
+  for(const [year,items] of result){
+    if(!items.some(p=>p.value!=null))result.delete(year);
+    else items.sort((a,b)=>a.x-b.x);
+  }
+  return result;
+}
+function yearLabel(year,range){return range.wrap?year+'–'+String(year+1).slice(-2):String(year);}
+function seasonColor(year){
+  const offset=year<2022?2021-year:year-2027;
+  return standardYearColors[year]||otherYearColors[offset]||
+    'hsl('+((offset*137+285)%360)+' 43% 38%)';
+}
+function showYears(years,range){
+  const choices=$('yearOptions');
+  choices.replaceChildren();
+  for(const year of years){
+    const label=document.createElement('label'),box=document.createElement('input');
+    box.type='checkbox';box.checked=state.years.has(year);
+    box.onchange=()=>{
+      state.yearChoice='manual';
+      state.manualKey=state.seasonalKey;
+      if(box.checked)state.years.add(year);else state.years.delete(year);
+      if(state.seasonalData)applyChart(state.seasonalData);
+    };
+    label.append(box,yearLabel(year,range));choices.append(label);
+  }
+  for(const id of ['allYears','recentYears','clearYears'])$(id).disabled=!years.length;
+  if(!years.length)choices.textContent='这段时间暂无数据';
+}
+function switchYears(choice){
+  state.yearChoice=choice;
+  if(choice==='manual'){state.manualKey=state.seasonalKey;state.years.clear();}
+  if(state.seasonalData)applyChart(state.seasonalData);
+}
+
+function isAnnualSeries(series){
+  if(!series?.first||!series.last||series.points<2)return false;
+  const span=(Date.parse(series.last)-Date.parse(series.first))/86400000;
+  return span/(series.points-1)>=300;
+}
+function updateHistoryRange(){
+  const selected=[getSeries('a'),getSeries('b')].filter(Boolean);
+  const key=selected.map(s=>s.id).sort().join('/');
+  if(key===state.historySelectionKey)return;
+  state.historySelectionKey=key;
+  const annual=selected.filter(isAnnualSeries);
+  if(annual.length){
+    if(!state.annualRangeActive)state.regularHistoryRange={from:$('from').value,to:$('to').value};
+    const starts=annual.map(s=>s.first).sort(),ends=annual.map(s=>s.last).sort();
+    $('from').value=starts[0];
+    $('to').value=ends.at(-1);
+    $('mode').value='trend';
+    state.annualRangeActive=true;
+  }else if(state.annualRangeActive){
+    $('from').value=state.regularHistoryRange?.from||twoYears;
+    $('to').value=state.regularHistoryRange?.to||today;
+    state.annualRangeActive=false;
+  }
+}
+async function loadChart(){
+  updateHistoryRange();
+  const request=++state.request,season=$('mode').value==='season';
+  $('historyRange').hidden=season;$('seasonRange').hidden=!season;
+  state.chart=null;state.layout=null;state.hover=null;$('tip').style.display='none';
+  $('export').disabled=true;$('exportPng').disabled=true;updateLegend([]);
+  $('chartFootnote').hidden=true;$('chartFootnote').textContent='';
+  $('chartTitle').textContent=chartName();
+  $('stats').innerHTML=stat('最新有效值','—')+stat('最新有效日期','—','date')+stat('缺值日','—');
+  draw();
+  const a=$('a').value,b=$('b').value,key=a+'/'+b;
+  const aSeries=getSeries('a'),bSeries=getSeries('b');
+  updatePickerButtons(aSeries,bSeries);
+  const pricing=pricingOptions(aSeries,bSeries);
+  const dataKey=JSON.stringify([a,b,pricing]);
+  if(state.seasonalDataKey!==dataKey){state.seasonalData=null;state.seasonalDataKey=dataKey;}
+  if(season&&state.seasonalKey!==key){
+    state.seasonalKey=key;state.seasonalData=null;
+    if(state.yearChoice==='manual'&&state.manualKey!==key){state.yearChoice='recent';state.years.clear();}
+    showYears([],seasonWindow());
+  }
+  if(!a){$('chartNote').textContent='请选择至少一条指标。';return;}
+  if(!season&&$('from').value&&$('to').value&&$('from').value>$('to').value){
+    $('chartNote').textContent='开始日期须早于或等于结束日期。';return;
+  }
+  if(season&&state.seasonalData){applyChart(state.seasonalData);return;}
+  $('chartNote').textContent='正在读取数据…';
+  const params=season?{a,b,...pricing}:{a,b,...pricing,start:$('from').value,end:$('to').value};
+  try{
+    const result=await api('/api/series?'+csvURL(params));
+    if(request!==state.request)return;
+    if(season)state.seasonalData=result;
+    applyChart(result);
+  }catch(err){
+    if(request===state.request){$('chartNote').textContent=err.message;if(season)showYears([],seasonWindow());}
+  }
+}
+function applyChart(result){
+  const season=$('mode').value==='season',title=chartName();
+  const annual=!season&&[getSeries('a'),getSeries('b')].some(isAnnualSeries);
+  let series,range,points,period;
+  if(season){
+    range=seasonWindow();
+    const groups=seasonGroups(result.points,range);
+    const years=[...groups.keys()].sort((a,b)=>b-a);
+    if(state.yearChoice!=='manual')state.years=new Set(state.yearChoice==='all'?years:years.slice(0,5));
+    showYears(years,range);
+    series=years.flatMap(year=>state.years.has(year)?[{label:yearLabel(year,range),color:seasonColor(year),items:groups.get(year)}]:[]).reverse();
+    points=series.flatMap(s=>s.items.map(p=>[p.date,p.value])).sort((a,b)=>a[0].localeCompare(b[0]));
+    period=dayLabel(range.start)+' 至 '+dayLabel(range.end)+(range.wrap?'（跨年）':'');
+  }else{
+    points=result.points;
+    const items=points.map(([date,value])=>({date,value,x:annual?Number(date.slice(0,4)):dateOrdinal(date)}));
+    series=[{label:title,color:trendColor,items}];
+    range={start:items[0]?.x??0,end:items.at(-1)?.x??0};
+    period=items.length?(annual?items[0].date.slice(0,4)+' 至 '+items.at(-1).date.slice(0,4):items[0].date+' 至 '+items.at(-1).date):'';
+  }
+  const valid=points.filter(p=>p[1]!=null);
+  const last=valid.at(-1),missing=points.length-valid.length;
+  state.chart={...result,points};
+  const fxMissing=new Set(result.fx_missing_days||[]);
+  const missingRates=points.filter(([day])=>fxMissing.has(day)).length;
+  const basis=(result.basis||[]).join(' · ');
+  const notes=[missing?'缺值处连接相邻有效点':'',missingRates?missingRates+' 天缺同日汇率':'',basis].filter(Boolean);
+  const footnote=valid.length&&notes.length?'* '+notes.join(' · '):'';
+  state.layout={series,range,title,period,season,annual,unit:result.unit,valid:valid.length,basis,footnote};
+  $('chartFootnote').hidden=!footnote;
+  $('chartFootnote').textContent=footnote;
+  $('stats').innerHTML=stat('最新有效值'+(result.unit?' · '+result.unit:''),fmt(last?.[1]))+stat('最新有效日期',last?.[0]||'—','date')+stat('缺值日',fmt(missing));
+  $('chartNote').textContent=valid.length?period:missingRates?'所选区间缺少同日汇率，无法计算。':season&&!series.length?'请选择有数据的年份。':'所选区间没有可画的有效值。';
+  $('export').disabled=!valid.length;$('exportPng').disabled=!valid.length;
+
+  updateLegend(valid.length?series:[]);draw();
+}
+function updateLegend(series){
+  $('chartLegend').replaceChildren();
+  for(const s of series){
+    const entry=document.createElement('span'),line=document.createElement('span');
+    entry.className='legend-item';line.className='legend-line';line.style.background=s.color;
+    entry.append(line,s.label);$('chartLegend').append(entry);
+  }
+}
+
+function chartTicks(start,end,n){
+  if(start===end)return [start];
+  const count=Math.min(n,end-start+1);
+  return Array.from({length:count},(_,i)=>Math.round(start+(end-start)*i/(count-1)));
+}
+function renderPlot(ctx,w,h,layout){
+  if(!layout?.valid)return [];
+  const {series,range,season,unit}=layout;
+  const samples=series.flatMap(s=>s.items.filter(p=>p.value!=null).map(p=>p.value));
+  let low=Math.min(...samples),high=Math.max(...samples);
+  const spread=high-low;
+  const estimate=(spread||Math.abs(high)*.1||1)/4,magnitude=10**Math.floor(Math.log10(estimate));
+  const factor=[1,2,2.5,5,10].find(v=>v*magnitude>=estimate)||10;
+  const step=factor*magnitude;
+  if(!spread){low-=step;high+=step;}
+  const bottomTick=Math.floor(low/step),topTick=Math.ceil(high/step);
+  low=bottomTick*step;high=topTick*step;
+  const labels=Array.from({length:topTick-bottomTick+1},(_,i)=>fmt((bottomTick+i)*step));
+  ctx.font='11px '+chartFont;
+  const left=Math.max(48,Math.ceil(Math.max(...labels.map(v=>ctx.measureText(v).width)))+13);
+  const right=w-13,top=unit?29:17,bottom=h-30;
+  const x=value=>range.start===range.end?(left+right)/2:left+(value-range.start)/(range.end-range.start)*(right-left);
+  const y=value=>bottom-(value-low)/(high-low)*(bottom-top);
+  ctx.lineWidth=1;
+  if(unit){ctx.textAlign='left';ctx.fillStyle='#546b61';ctx.fillText(unit,left,13);}
+  for(let i=0;i<labels.length;i++){
+    const sy=y((bottomTick+i)*step);
+    ctx.strokeStyle=bottomTick+i===0?'#a6bab0':'#e7eee8';
+    ctx.beginPath();ctx.moveTo(left,sy);ctx.lineTo(right,sy);ctx.stroke();
+    ctx.fillStyle='#546b61';ctx.textAlign='right';ctx.fillText(labels[i],left-8,sy+4);
+  }
+  const ticks=chartTicks(range.start,range.end,w<475?3:w<790?5:7);
+  ticks.forEach((d,i)=>{
+    ctx.textAlign=ticks.length===1?'center':i===0?'left':i===ticks.length-1?'right':'center';
+    ctx.fillText(season?dayLabel(d):layout.annual?String(d):dateLabel(d),x(d),bottom+21);
+  });
+  const marks=[];
+  for(const s of series){
+    ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=2.5;ctx.beginPath();
+    let prior=null,bridgesMissing=false;
+    const isolated=[];
+    for(const p of s.items){
+      if(p.value==null){bridgesMissing=true;continue;}
+      const item={...p,px:x(p.x),py:y(p.value),single:!prior,previous:prior,bridgesMissing};
+      if(prior){ctx.lineTo(item.px,item.py);prior.single=false;}
+      else ctx.moveTo(item.px,item.py);
+      prior=item;bridgesMissing=false;marks.push(item);
+    }
+    if(prior?.single)isolated.push(prior);
+    ctx.stroke();
+    for(const item of isolated){ctx.beginPath();ctx.arc(item.px,item.py,2.6,0,Math.PI*2);ctx.fill();}
+  }
+  return marks;
+}
+async function draw(){
+  const layout=state.layout;
+  if(layout?.valid)await loadChartFonts(layout);
+  if(layout!==state.layout)return;
+  const canvas=$('chart'),w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const scale=window.devicePixelRatio||1;
+  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+  state.hover=renderPlot(ctx,w,h,state.layout);
+}
+function wrapLegend(ctx,series,width){
+  ctx.font='14px '+chartFont;
+  const rows=[];
+  let row=[],used=0;
+  for(const s of series){
+    const size=ctx.measureText(s.label).width+36;
+    if(used+size>width&&row.length){rows.push({entries:row,used});row=[];used=0;}
+    row.push({s,size});used+=size;
+  }
+  if(row.length)rows.push({entries:row,used});
+  return rows;
+}
+function createImage(layout){
+  const canvas=document.createElement('canvas');
+  const w=1220,padding=30,plotY=104,plotHeight=488;
+  const rows=wrapLegend(canvas.getContext('2d'),layout.series,w-2*padding);
+  const legendEnd=plotY+plotHeight+rows.length*25;
+  const h=legendEnd+(layout.footnote?41:24),scale=2;
+  canvas.width=w*scale;canvas.height=h*scale;
+  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#20302b';
+  ctx.textAlign='center';ctx.font='700 28px '+chartFont;ctx.fillText(layout.title,w/2,48,w-2*padding);
+  ctx.font='15px '+chartFont;ctx.fillStyle='#546b61';
+  ctx.fillText((layout.season?'历史同期 · ':'历史走势 · ')+layout.period,w/2,76,w-2*padding);
+  ctx.textAlign='left';
+  ctx.save();ctx.translate(padding,plotY);renderPlot(ctx,w-2*padding,plotHeight,layout);ctx.restore();
+  ctx.font='14px '+chartFont;
+  rows.forEach((row,i)=>{
+    let x=(w-row.used)/2;
+    const y=plotY+plotHeight+13+i*25;
+    for(const {s,size} of row.entries){
+      ctx.fillStyle=s.color;ctx.fillRect(x,y-6,19,3);
+      ctx.fillStyle='#39594b';ctx.fillText(s.label,x+25,y);x+=size;
+    }
+  });
+  if(layout.footnote){
+    ctx.font='12px '+chartFont;ctx.fillStyle='#546b61';
+    ctx.fillText(layout.footnote,padding,legendEnd+18,w-2*padding);
+  }
+  return canvas;
+}
+function downloadFile(blob,name){
+  if(!blob)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function safeName(title){return title.replace(/[\\/:*?"<>|]/g,'-').slice(0,100);}
+function pointOnCurve(marks,x,y){
+  const radius=8;
+  let best=null,closest=radius**2;
+  for(const point of marks){
+    const previous=point.previous||point;
+    const dx=point.px-previous.px,dy=point.py-previous.py;
+    const lengthSquared=dx*dx+dy*dy;
+    const t=lengthSquared?Math.max(0,Math.min(1,((x-previous.px)*dx+(y-previous.py)*dy)/lengthSquared)):1;
+    const distance=(x-previous.px-t*dx)**2+(y-previous.py-t*dy)**2;
+    if(distance>closest)continue;
+    const actual=t<.5?previous:point;
+    if(point.bridgesMissing&&((x-actual.px)**2+(y-actual.py)**2)>radius**2)continue;
+    closest=distance;
+    best=actual;
+  }
+  return best;
+}
+$('chart').onpointermove=event=>{
+  const tip=$('tip'),marks=state.hover;
+  const box=$('chart').getBoundingClientRect(),panel=$('chartPanel').getBoundingClientRect();
+  const best=pointOnCurve(marks||[],event.clientX-box.left,event.clientY-box.top);
+  if(!best){tip.style.display='none';return;}
+  $('tipDate').textContent=state.layout.annual?best.date.slice(0,4):best.date;
+  $('tipValue').textContent=($('b').value?'价差 ':'数值 ')+fmt(best.value)+
+    (state.layout.unit?' '+state.layout.unit:'');
+  tip.style.display='block';
+  tip.style.left=Math.max(8,Math.min(event.clientX-panel.left+12,panel.width-tip.offsetWidth-8))+'px';
+  tip.style.top=Math.max(8,event.clientY-panel.top-tip.offsetHeight-9)+'px';
+};
+$('chart').onpointerleave=()=>{$('tip').style.display='none';};
+new ResizeObserver(draw).observe($('chart'));
+$('search').oninput=renderSource;
+$('sourceMajor').onchange=()=>{$('sourceMinor').value='';renderSource();};
+$('sourceMinor').onchange=renderSource;
+$('swap').onclick=()=>{if($('b').value){
+  const a=$('a').value,taxA=$('taxA').value;
+  $('a').value=$('b').value;$('b').value=a;
+  $('taxA').value=$('taxB').value;$('taxB').value=taxA;
+  loadChart();
+}};
+for(const id of ['from','to','mode','fxEnabled','fxSeries','taxTarget','taxA','taxB','vatRate'])$(id).onchange=loadChart;
+$('allYears').onclick=()=>switchYears('all');
+$('recentYears').onclick=()=>switchYears('recent');
+$('clearYears').onclick=()=>switchYears('manual');
+prepareMonthDay();
+$('exportPng').onclick=async()=>{
+ const layout=state.layout;
+ if(!layout?.valid)return;
+ await loadChartFonts(layout);
+ const title=safeName(layout.title), kind=layout.season?'历史同期':'走势';
+ createImage(layout).toBlob(blob=>downloadFile(blob,title+'-'+kind+'.png'),'image/png');
+};
+$('export').onclick=()=>{if(!state.chart)return;
+ const blob=new Blob(['\ufeff日期,数值\n'+state.chart.points.map(([d,v])=>d+','+(v??'')).join('\n')],{type:'text/csv;charset=utf-8'});
+ downloadFile(blob,safeName(state.layout.title)+'.csv');
+};
+async function openSnapshot(){
+  try{
+    snapshot=await downloadSnapshot();
+    $('snapshotDate').textContent='只读分享版 · 数据最晚 '+snapshot.last;
+    $('from').value=snapshot.last.replace(/^\d{4}/,y=>Number(y)-2).replace(/(\d{4})-02-29$/,'$1-02-28');
+    $('to').value=snapshot.last;
+    await refresh(true);show('analysis');
+  }catch(error){$('snapshotDate').textContent='数据载入失败，请刷新。';$('chartNote').textContent=error.message;}
+}
+openSnapshot();
+</script>
+</body>
+</html>
